@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>None</string>
+			<key>CFBundleURLName</key>
+			<string>auth0</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+		<key>NSExceptionDomains</key>
+		<dict>
+			<key>localhost</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+			</dict>
+		</dict>
+	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>HiveJournal would like to access the camera to add photos to notes.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>HiveJournal would like to access Location Services to assist with time zone and and note location tagging.</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>HiveJournal would like to access Location Services to assist with time zone and and note location tagging.</string>
+	<key>NSLocationUsageDescription</key>
+	<string>HiveJournal would like to access Location Services to assist with time zone and and note location tagging.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>HiveJournal would like to access Location Services to assist with time zone and and note location tagging.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>HiveJournal would like to use the microphone to allow recording of audio notes.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>HiveJournal would like to access your photos to add to notes.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>HiveJournal would like to access photos from your photo gallery.</string>
+	<key>NSUserActivityTypes</key>
+	<array>
+		<string>CreateNoteIntent</string>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER).actionType1</string>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER).actionType2</string>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER).actionType3</string>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER).actionType4</string>
+		<string>CreateNoteIntent</string>
+	</array>
+	<key>UIAppFonts</key>
+	<array>
+		<string>PremiumUltra1.ttf</string>
+		<string>PremiumUltra2.ttf</string>
+		<string>PremiumUltra3.ttf</string>
+		<string>PremiumUltra4.ttf</string>
+		<string>PremiumUltra5.ttf</string>
+		<string>SpecialElite-Regular.ttf</string>
+		<string>AntDesign.ttf</string>
+		<string>Entypo.ttf</string>
+		<string>EvilIcons.ttf</string>
+		<string>Feather.ttf</string>
+		<string>FontAwesome.ttf</string>
+		<string>FontAwesome5_Brands.ttf</string>
+		<string>FontAwesome5_Regular.ttf</string>
+		<string>FontAwesome5_Solid.ttf</string>
+		<string>Fontisto.ttf</string>
+		<string>Foundation.ttf</string>
+		<string>Ionicons.ttf</string>
+		<string>MaterialCommunityIcons.ttf</string>
+		<string>MaterialIcons.ttf</string>
+		<string>Octicons.ttf</string>
+		<string>SimpleLineIcons.ttf</string>
+		<string>Zocial.ttf</string>
+		<string>PremiumUltra26.ttf</string>
+		<string>arlrdbd.ttf</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>armv7</string>
+	</array>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+	</array>
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<false/>
+</dict>
+</plist>

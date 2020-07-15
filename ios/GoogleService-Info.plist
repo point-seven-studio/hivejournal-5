@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>394602706107-8tc6ditbc65aht8062ofghgnr5odsioq.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.394602706107-8tc6ditbc65aht8062ofghgnr5odsioq</string>
+	<key>API_KEY</key>
+	<string>AIzaSyCKXPzuyCGBeSe0q4F8pUyVV14E2VFENag</string>
+	<key>GCM_SENDER_ID</key>
+	<string>394602706107</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.hivejournal.mobile2</string>
+	<key>PROJECT_ID</key>
+	<string>hivejournal42</string>
+	<key>STORAGE_BUCKET</key>
+	<string>hivejournal42.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:394602706107:ios:fdfa0c992fa430bb</string>
+	<key>DATABASE_URL</key>
+	<string>https://hivejournal42.firebaseio.com</string>
+</dict>
+</plist>
