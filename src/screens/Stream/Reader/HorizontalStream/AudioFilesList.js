@@ -14,7 +14,7 @@ export default class AudioFilesList extends React.Component {
     filepath: '',
   };
 
-  onPlay = file => {
+  onPlay = (file) => {
     this.setState({
       filepath: file,
     });

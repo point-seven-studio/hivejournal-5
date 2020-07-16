@@ -45,6 +45,7 @@ class Profile extends React.Component {
     //     }),
     //   ],
     // });
+
     const resetAction = StackActions.replace('Settings', {logout: true});
     obj.props.navigation.dispatch(resetAction);
   }

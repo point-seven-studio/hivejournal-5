@@ -15,6 +15,7 @@ import Utils from '../utils';
 import Colors from '../constants/Colors';
 import SearchModal from './SearchModal';
 import {CommonActions} from '@react-navigation/native';
+import * as RootNavigation from '../navigation/RootNavigation';
 
 const toggleTagsIcon = require('../../assets/icons/blue_arrow_hive_down.png');
 const backgroundAnim = require('../../assets/icons/triangle-pulsing-2.gif');
@@ -40,10 +41,7 @@ export default class FooterTrigger extends React.Component {
   componentDidMount() {
     this.mount = true;
     global.eventEmitter.addListener('NEW_TAB', () => {
-      // this.props.rootNavigation.setParams({
-      //   footer: false,
-      // });
-      this.props.navigation.dispatch(CommonActions.setParams({footer: false}));
+      RootNavigation.setVisibleFooter(false);
 
       this.rotateValue = new Animated.Value(1);
       Animated.timing(this.rotateValue, {
@@ -111,21 +109,14 @@ export default class FooterTrigger extends React.Component {
 
   toggleFooter = () => {
     console.log(this.props);
-    let currentVal = this.props.rootProps.route.params?.footer ?? false;
-    // currentVal = typeof currentVal !== 'undefined' ? currentVal : false;
-
+    let currentVal = RootNavigation.getVisibleFooter();
     Animated.timing(this.rotateValue, {
       toValue: currentVal ? 1 : 0,
       duration: 300,
       useNativeDriver: true,
     }).start();
 
-    // this.props.rootNavigation.setParams({
-    //   footer: !currentVal,
-    // });
-    this.props.rootProps.navigation.setParams({
-      footer: !currentVal,
-    });
+    RootNavigation.setVisibleFooter(!currentVal);
   };
 
   onShowAll = () => {
@@ -152,7 +143,6 @@ export default class FooterTrigger extends React.Component {
     const {
       screen,
       isOpenedOwnNote,
-      rootProps,
       mode,
       editMode,
       tags,
@@ -166,7 +156,7 @@ export default class FooterTrigger extends React.Component {
       inputRange: [0, 1],
       outputRange: ['0deg', '180deg'],
     });
-    let currentVal = rootProps?.route.params?.footer ?? false;
+    let currentVal = RootNavigation.getVisibleFooter();
     console.log(currentVal);
     let isTodoFocus = screen === 'todo';
     // screen === 'stream' &&
@@ -187,10 +177,9 @@ export default class FooterTrigger extends React.Component {
               justifyContent: 'center',
             }}>
             {/* <Text>hi</Text> */}
-            {
-              /*this.props.rootNavigation.getParam('footer')*/ false && (
-                <>
-                  {/* <View>
+            {RootNavigation.getVisibleFooter() && (
+              <>
+                {/* <View>
                   {mode === 1 && (
                     <TouchableOpacity
                       style={styles.leftIconButtonCompose}
@@ -202,66 +191,65 @@ export default class FooterTrigger extends React.Component {
                     </TouchableOpacity>
                   )}
                 </View> */}
-                  <View style={{marginHorizontal: 5}}>
-                    <TouchableOpacity
-                      style={styles.leftIconButtonCompose}
-                      onPress={() => this.onModeButtonTap(2)}>
-                      {mode === 1 && (
-                        <Image
-                          source={featherIconBlue}
-                          style={[
-                            styles.leftIconBlue,
-                            // this.props.rootNavigation.getParam('footer')
-                            //   ? {opacity: 1}
-                            //   : {opacity: 0},
-                          ]}
-                        />
-                      )}
-                      {mode === 2 && (
-                        <Image
-                          source={featherIconGray}
-                          style={[
-                            styles.leftIconGray,
-                            // this.props.rootNavigation.getParam('footer')
-                            //   ? {opacity: 1}
-                            //   : {opacity: 0},
-                          ]}
-                        />
-                      )}
-                    </TouchableOpacity>
-                  </View>
-                  <View style={{maxHeight: 50, maxWidth: 50}}>
-                    <TouchableOpacity
-                      style={[styles.leftIconButtonRead]}
-                      onPress={() => this.onModeButtonTap(1)}>
-                      {mode === 2 && (
-                        <Image
-                          source={bookOpenIconBlue}
-                          style={[
-                            styles.leftIconBlue,
-                            // this.props.rootNavigation.getParam('footer')
-                            //   ? {opacity: 1}
-                            //   : {opacity: 0},
-                          ]}
-                        />
-                      )}
+                <View style={{marginHorizontal: 5}}>
+                  <TouchableOpacity
+                    style={styles.leftIconButtonCompose}
+                    onPress={() => this.onModeButtonTap(2)}>
+                    {mode === 1 && (
+                      <Image
+                        source={featherIconBlue}
+                        style={[
+                          styles.leftIconBlue,
+                          // RootNavigation.getVisibleFooter()
+                          //   ? {opacity: 1}
+                          //   : {opacity: 0},
+                        ]}
+                      />
+                    )}
+                    {mode === 2 && (
+                      <Image
+                        source={featherIconGray}
+                        style={[
+                          styles.leftIconGray,
+                          // RootNavigation.getVisibleFooter()
+                          //   ? {opacity: 1}
+                          //   : {opacity: 0},
+                        ]}
+                      />
+                    )}
+                  </TouchableOpacity>
+                </View>
+                <View style={{maxHeight: 50, maxWidth: 50}}>
+                  <TouchableOpacity
+                    style={[styles.leftIconButtonRead]}
+                    onPress={() => this.onModeButtonTap(1)}>
+                    {mode === 2 && (
+                      <Image
+                        source={bookOpenIconBlue}
+                        style={[
+                          styles.leftIconBlue,
+                          // RootNavigation.getVisibleFooter()
+                          //   ? {opacity: 1}
+                          //   : {opacity: 0},
+                        ]}
+                      />
+                    )}
 
-                      {mode === 1 && (
-                        <Image
-                          source={bookOpenIconGray}
-                          style={[
-                            styles.leftIconGray,
-                            // this.props.rootNavigation.getParam('footer')
-                            //   ? {opacity: 1}
-                            //   : {opacity: 0},
-                          ]}
-                        />
-                      )}
-                    </TouchableOpacity>
-                  </View>
-                </>
-              )
-            }
+                    {mode === 1 && (
+                      <Image
+                        source={bookOpenIconGray}
+                        style={[
+                          styles.leftIconGray,
+                          // RootNavigation.getVisibleFooter()
+                          //   ? {opacity: 1}
+                          //   : {opacity: 0},
+                        ]}
+                      />
+                    )}
+                  </TouchableOpacity>
+                </View>
+              </>
+            )}
           </View>
         )}
         <View style={styles.container}>

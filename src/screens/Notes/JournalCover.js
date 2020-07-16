@@ -221,7 +221,6 @@ export default class JournalCover extends React.Component {
           ]}>
           <EditTagType
             tags={tags}
-            rootNav={this.props.rootNav}
             selected={selectedJournal}
             onClose={this.onCloseModal}
             setSettings={this.props.setSettings}

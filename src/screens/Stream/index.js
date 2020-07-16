@@ -36,6 +36,7 @@ import JournalCover from '../Notes/JournalCover';
 import Colors from '../../constants/Colors';
 import GifLoader from '../../widgets/GifLoader';
 import Doorways from './Doorways';
+import * as RootNavigation from '../../navigation/RootNavigation';
 
 const clouds_bg = require('../../../assets/images/clouds.png');
 
@@ -574,7 +575,7 @@ class StreamScreen extends React.Component {
       },
       () => {
         this.onSelectCover(this.state.selectedTagIndex);
-        this.props.props.screenProps.rootNavigation.navigate('FeedStack');
+        RootNavigation.navigate('FeedStack');
       },
     );
   };
@@ -701,12 +702,7 @@ class StreamScreen extends React.Component {
       tags,
       fontSize,
     } = this.props;
-    // let isVisibleFooter = this.props.props.screenProps.rootNavigation.getParam(
-    //   'footer',
-    // );
-    let isVisibleFooter = false;
-    isVisibleFooter =
-      typeof isVisibleFooter !== 'undefined' ? isVisibleFooter : false;
+    let isVisibleFooter = RootNavigation.getVisibleFooter();
 
     let filteredNotes = mongoNotes;
     if (failedQueue && failedQueue.length > 0) {
@@ -750,12 +746,7 @@ class StreamScreen extends React.Component {
     }
 
     let cloudsOpacity = this._getCloudsOpacity();
-    let visibleFooter = false;
-    // this.props.props.screenProps.rootNavigation.getParam(
-    //   'footer',
-    // );
-    visibleFooter =
-      typeof visibleFooter !== 'undefined' ? visibleFooter : false;
+    let visibleFooter = RootNavigation.getVisibleFooter();
 
     let visibleVideo = true;
     if (mongoNotes && mongoNotes.length > 0) {
@@ -907,8 +898,6 @@ class StreamScreen extends React.Component {
                 isFirstVisit={isFirstVisit}
                 tags={tags}
                 from="stream"
-                rootNav={null}
-                // rootNav={this.props.props.screenProps.rootNavigation}
                 index={selectedTagIndex}
                 onPress={this.onSelectCover}
                 onChange={this.onChangeCover}
@@ -928,8 +917,6 @@ class StreamScreen extends React.Component {
                 searchText={searchText}
                 searchTags={searchTags}
                 isOpenedOwnNote={note ? true : false}
-                rootNavigation={null}
-                // rootNavigation={this.props.props.screenProps.rootNavigation}
                 mode={footerMode}
                 editMode={editMode}
                 color={fontColor}

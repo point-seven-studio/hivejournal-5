@@ -14,6 +14,7 @@ import SettingConstants from '../../constants/SettingConstants';
 import DummyData from '../../constants/DummyData';
 import {styles, selectStyle, selectTextInputStyle} from './_styles';
 import Utils from '../../utils';
+import * as RootNavigation from '../../navigation/RootNavigation';
 
 let SELECT_HOPE_LABELS = [];
 let SELECT_ENERGY_LABELS = [];
@@ -171,7 +172,7 @@ class FlowJourney extends React.Component {
   };
 
   onNewFlowLog = () => {
-    this.props.screenProps.rootNavigation.navigate('Flow');
+    RootNavigation.navigate('Flow');
   };
 
   render() {
@@ -190,7 +191,7 @@ class FlowJourney extends React.Component {
           </View>
           <Switch
             value={flowJourney.enabled}
-            onValueChange={value => {
+            onValueChange={(value) => {
               this._setValue('enabled', value);
             }}
           />
@@ -204,7 +205,7 @@ class FlowJourney extends React.Component {
           <View>
             <RNPickerSelect
               items={SELECT_HOPE_LABELS}
-              onValueChange={value => {
+              onValueChange={(value) => {
                 this.props.setSettings({
                   type: 'FLOW_LABELS',
                   value: {hope: value, energy: flowLabels.energy},
@@ -224,7 +225,7 @@ class FlowJourney extends React.Component {
           <View>
             <RNPickerSelect
               items={SELECT_ENERGY_LABELS}
-              onValueChange={value => {
+              onValueChange={(value) => {
                 this.props.setSettings({
                   type: 'FLOW_LABELS',
                   value: {hope: flowLabels.hope, energy: value},
@@ -263,7 +264,7 @@ class FlowJourney extends React.Component {
           </View>
           <RNPickerSelect
             items={SELECT_DESCRIPTION_PACKS}
-            onValueChange={value => {
+            onValueChange={(value) => {
               this.props.setSettings({
                 type: 'FLOW_DESCRIPTION_PACK',
                 value: value,
@@ -360,7 +361,7 @@ class FlowJourney extends React.Component {
               </View>
               <Switch
                 value={flowJourney.override}
-                onValueChange={value => {
+                onValueChange={(value) => {
                   this._setValue('override', value);
                   setTimeout(() => {
                     this.changeOverrides();
@@ -382,7 +383,7 @@ class FlowJourney extends React.Component {
               disabled={!overridesEnabled}
               placeholder={{}}
               items={SELECT_CLOUDS_MULTIPLIER}
-              onValueChange={value => {
+              onValueChange={(value) => {
                 this._setValue('cloudsMultiplier', value);
               }}
               style={selectStyle}
@@ -421,7 +422,7 @@ class FlowJourney extends React.Component {
                 ? Utils.toTimezone(flowJourney.timeSinceLastFlowEntry, location)
                 : null
             }
-            onDateChange={saved => {
+            onDateChange={(saved) => {
               this._setValue('timeSinceLastFlowEntry', Utils.toUTC(saved));
             }}
           />
@@ -438,7 +439,7 @@ class FlowJourney extends React.Component {
             value={flowJourney.cloudsStartAfterHours.toString()}
             style={[styles.snoozeText, !overridesEnabled && styles.readOnly]}
             editable={overridesEnabled}
-            onChangeText={v => {
+            onChangeText={(v) => {
               this._setValue('cloudsStartAfterHours', v);
             }}
           />
@@ -455,7 +456,7 @@ class FlowJourney extends React.Component {
             value={flowJourney.cloudsFullAfterHours.toString()}
             style={[styles.snoozeText, !overridesEnabled && styles.readOnly]}
             editable={overridesEnabled}
-            onChangeText={v => {
+            onChangeText={(v) => {
               this._setValue('cloudsFullAfterHours', v);
             }}
           />
@@ -465,7 +466,7 @@ class FlowJourney extends React.Component {
   }
 }
 
-const mapStateToProps = state => {
+const mapStateToProps = (state) => {
   return {
     flowLabels: state.SettingReducer.flowLabels,
     flowDescriptionPack: state.SettingReducer.flowDescriptionPack,
@@ -476,14 +477,11 @@ const mapStateToProps = state => {
   };
 };
 
-const mapDispatchToProps = dispatch => {
+const mapDispatchToProps = (dispatch) => {
   return {
-    setSettings: req =>
+    setSettings: (req) =>
       dispatch(SettingActions.setSettings(req.type, req.value)),
   };
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(FlowJourney);
+export default connect(mapStateToProps, mapDispatchToProps)(FlowJourney);

@@ -44,6 +44,7 @@ import FooterTrigger from '../../widgets/FooterTrigger';
 import PhoneNumber from './PhoneNumber';
 import Colors from '../../constants/Colors';
 import ShortcutsConstants from '../../constants/Shortcuts';
+import * as RootNavigation from '../../navigation/RootNavigation';
 
 const avatarIcon = require('../../../assets/icons/avatar.png');
 // const auth0 = new Auth0(ApiConstants.getAuthApi());
@@ -210,7 +211,7 @@ class SettingsScreen extends React.Component {
         this.props.resetMongo();
         this.props.setSettings({type: 'RESET'});
         global.eventEmitter.emit('LOGOUT', {});
-        this.props.screenProps.rootNavigation.navigate('FeedStack');
+        RootNavigation.navigate('FeedStack');
       },
     );
     // auth0.webAuth.clearSession();
@@ -274,7 +275,8 @@ class SettingsScreen extends React.Component {
       this.props.navigation.navigate('TagsWithoutAnim', {isCreating: true});
     });
 
-    if (false /*this.props.navigation.getParam('logout') === true*/) {
+    // if (this.props.navigation.getParam('logout') === true) {
+    if ((this.props.route.params?.logout ?? false) === true) {
       this.handleLogOut();
     }
 
@@ -697,7 +699,6 @@ class SettingsScreen extends React.Component {
             <FooterTrigger
               screen="settings"
               flowJourney={this.props.flowJourney}
-              // rootNavigation={this.props.screenProps.rootNavigation}
             />
           </View>
         </SafeAreaView>

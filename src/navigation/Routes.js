@@ -37,6 +37,8 @@ import FlowScreen from '../screens/Flow';
 import FlowJourney from '../screens/Settings/FlowJourney';
 import InitialScreen from '../screens/InitialScreen';
 import Colors from '../constants/Colors';
+import {navigationRef} from './RootNavigation';
+import * as RootNavigation from './RootNavigation';
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -48,14 +50,14 @@ YellowBox.ignoreWarnings([
 YellowBox.ignoreWarnings(['Class RCTCxxModule']);
 
 const onTabClick = (navigation, route) => {
-  console.log(navigation, route);
-  global.eventEmitter.emit('NEW_TAB', navigation.state.routeName);
-  AsyncStorage.setItem('CURRENT_TAB', navigation.state.routeName);
-  // console.log(navigation.state);
-  if (navigation.state.key === 'SettingsStack') {
-    navigation.setParams({
-      footer: true,
-    });
+  console.log(route);
+  let routeName = route.name;
+  console.log('NEW TAB = ', route.name);
+  global.eventEmitter.emit('NEW_TAB', routeName);
+  AsyncStorage.setItem('CURRENT_TAB', routeName);
+
+  if (routeName === 'SettingsStack') {
+    RootNavigation.setVisibleFooter(true);
     // } else {
     //   navigation.setParams({
     //     footer: false,
@@ -100,10 +102,7 @@ function FeedStackScreen() {
 
 function SettingsStackScreen() {
   return (
-    <Stack.Navigator
-      screenOptions={({route, navigation}) => ({
-        rootNavigation: navigation,
-      })}>
+    <Stack.Navigator>
       <Stack.Screen name="Settings" component={SettingsScreen} />
       <Stack.Screen name="Passcode" component={Passcode} />
       <Stack.Screen name="Journeys" component={Journeys} />
@@ -220,9 +219,7 @@ function TabScreen() {
             onTabClick(navigation, route);
           },
         })}
-        options={({navigation, route}) => ({
-          tabBarVisible: route.params?.footer ?? false,
-        })}
+        options={{tabBarVisible: RootNavigation.getVisibleFooter()}}
       />
       <Tab.Screen
         name="Flow"
@@ -232,22 +229,17 @@ function TabScreen() {
             onTabClick(navigation, route);
           },
         })}
-        options={({navigation, route}) => ({
-          tabBarVisible: route.params?.footer ?? false,
-        })}
+        options={{tabBarVisible: RootNavigation.getVisibleFooter()}}
       />
       <Tab.Screen
         name="FeedStack"
         component={FeedStackScreen}
         listeners={({navigation, route}) => ({
           tabPress: (e) => {
-            console.log(navigation, route);
-            onTabClick(navigation);
+            onTabClick(navigation, route);
           },
         })}
-        options={({navigation, route}) => ({
-          tabBarVisible: true,
-        })}
+        options={{tabBarVisible: RootNavigation.getVisibleFooter()}}
       />
       <Tab.Screen
         name="ToDo"
@@ -257,14 +249,10 @@ function TabScreen() {
             onTabClick(navigation, route);
           },
         })}
-        options={({navigation, route}) => ({
-          tabBarVisible: route.params?.footer ?? false,
-        })}
+        options={{tabBarVisible: RootNavigation.getVisibleFooter()}}
       />
       <Tab.Screen
-        options={({navigation, route}) => ({
-          tabBarVisible: route.params?.footer ?? false,
-        })}
+        options={{tabBarVisible: RootNavigation.getVisibleFooter()}}
         listeners={({navigation, route}) => ({
           tabPress: (e) => {
             onTabClick(navigation, route);
@@ -279,7 +267,7 @@ function TabScreen() {
 
 export default function Routes() {
   return (
-    <NavigationContainer>
+    <NavigationContainer ref={navigationRef}>
       <Stack.Navigator>
         <Stack.Screen
           name="TabScreen"

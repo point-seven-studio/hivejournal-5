@@ -15,7 +15,7 @@ class ToDoScreen extends React.Component {
     this.journalCoverRef.toggleJournalSelector();
   };
 
-  onSelectCover = index => {
+  onSelectCover = (index) => {
     this.journalCoverRef.hideJournalSelector();
     global.eventEmitter.emit('CAME_FROM_TODO', {index});
     this.props.navigation.navigate('FeedStack');
@@ -35,11 +35,10 @@ class ToDoScreen extends React.Component {
           </View>
           <JournalCover
             selectorStyle={{marginTop: 0}}
-            ref={ref => (this.journalCoverRef = ref)}
+            ref={(ref) => (this.journalCoverRef = ref)}
             isFirstVisit={false}
             tags={tags}
             from="todo"
-            rootNav={this.props.navigation}
             index={2}
             onPress={this.onSelectCover}
             // onChange={this.onChangeCover}
@@ -51,7 +50,6 @@ class ToDoScreen extends React.Component {
             flowJourney={this.props.flowJourney}
             defaultJournal="todo"
             isOpenedOwnNote={false}
-            rootNavigation={this.props.navigation}
             mode={2}
             editMode={false}
             color={Colors.scheme.blue}
@@ -63,7 +61,7 @@ class ToDoScreen extends React.Component {
   }
 }
 
-const mapStateToProps = state => {
+const mapStateToProps = (state) => {
   return {
     tags: state.SettingReducer.tags,
     todoNotes: state.MongoReducer.todoNotes,
@@ -78,24 +76,21 @@ const mapStateToProps = state => {
   };
 };
 
-const mapDispatchToProps = dispatch => {
+const mapDispatchToProps = (dispatch) => {
   return {
-    updateNoteParam: req =>
+    updateNoteParam: (req) =>
       dispatch(MongoActions.updateNoteParam(req.note_id, req.param, req.cb)),
-    unArchiveNote: req =>
+    unArchiveNote: (req) =>
       dispatch(MongoActions.unArchiveNote(req.note_id, req.cb)),
-    archiveNote: req => dispatch(MongoActions.archiveNote(req.data, req.cb)),
-    createNote: req => dispatch(MongoActions.createNote(req.data, req.cb)),
-    getToDoNotes: req =>
+    archiveNote: (req) => dispatch(MongoActions.archiveNote(req.data, req.cb)),
+    createNote: (req) => dispatch(MongoActions.createNote(req.data, req.cb)),
+    getToDoNotes: (req) =>
       dispatch(MongoActions.getToDoNotes(req.page, req.cb, req.size)),
-    updateTodoSort: req =>
+    updateTodoSort: (req) =>
       dispatch(MongoActions.updateTodoSort(req.data, req.cb)),
-    setSettings: req =>
+    setSettings: (req) =>
       dispatch(SettingActions.setSettings(req.type, req.value)),
   };
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(ToDoScreen);
+export default connect(mapStateToProps, mapDispatchToProps)(ToDoScreen);

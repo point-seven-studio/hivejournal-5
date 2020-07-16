@@ -17,6 +17,7 @@ import {styles, selectStyle, selectTextInputStyle} from '../_styles';
 import {SettingActions} from '../../../actions';
 import Tags from '../../../constants/Tags';
 import SelectOthers from '../Tags/SelectOthers';
+import * as RootNavigation from '../../../navigation/RootNavigation';
 // const deleteIcon = require('../../../../assets/icons/delete.png');
 
 class EditTagType extends React.Component {
@@ -48,7 +49,8 @@ class EditTagType extends React.Component {
     };
 
     if (props.navigation) {
-      index = props.navigation.getParam('index');
+      // index = props.navigation.getParam('index');
+      index = props.route.params?.index ?? 0;
     }
 
     if (props.selected >= 0) {
@@ -263,9 +265,7 @@ class EditTagType extends React.Component {
     const {navigation} = this.props;
     const isModal = typeof navigation === 'undefined';
     if (isModal) {
-      // rootNav
-      const {rootNav} = this.props;
-      rootNav.navigate('Settings');
+      RootNavigation.navigate('Settings');
       global.eventEmitter.emit('TO_PASSCODE');
       setTimeout(() => {
         this.props.onClose();

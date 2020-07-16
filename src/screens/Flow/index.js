@@ -29,6 +29,7 @@ import FooterTrigger from '../../widgets/FooterTrigger';
 import Grids from './Grids';
 import styles from './_styles';
 import Colors from '../../constants/Colors';
+import * as RootNavigation from '../../navigation/RootNavigation';
 
 const hex1 = require('../../../assets/icons/blue_hex.png');
 const hex2 = require('../../../assets/icons/orange_hex.png');
@@ -521,9 +522,7 @@ class FlowScreen extends React.Component {
       return <Login />;
     }
 
-    let visibleFooter = false; //this.props.navigation.getParam('footer');
-    visibleFooter =
-      typeof visibleFooter !== 'undefined' ? visibleFooter : false;
+    let visibleFooter = RootNavigation.getVisibleFooter();
     let scaleRows = [];
     SCALES.forEach((v, i) => {
       let isInt = v - parseInt(v, 10) === 0;
@@ -688,7 +687,6 @@ class FlowScreen extends React.Component {
               <FooterTrigger
                 screen="flow"
                 flowJourney={this.props.flowJourney}
-                rootNavigation={this.props.navigation}
               />
             </View>
           </View>

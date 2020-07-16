@@ -12,7 +12,8 @@ class InputPinCode extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      confirmed: props.navigation.getParam('new'),
+      // confirmed: props.navigation.getParam('new'),
+      confirmed: props.route.params?.new ?? false,
     };
   }
 
@@ -41,7 +42,7 @@ class InputPinCode extends React.Component {
             stylePinCodeCircle={{opacity: 1}}
             onClickButtonLockedPage={() => {}}
             touchIDDisabled={true}
-            storePin={code => {
+            storePin={(code) => {
               let data = JSON.parse(JSON.stringify(passcode));
               data.enabled = true;
               data.number = code;
@@ -62,7 +63,7 @@ class InputPinCode extends React.Component {
             stylePinCodeColorSubtitle={'black'}
             stylePinCodeCircle={{opacity: 1}}
             onClickButtonLockedPage={() => {}}
-            handleResultEnterPin={result => {
+            handleResultEnterPin={(result) => {
               if (result === passcode.number) {
                 this.setState({
                   confirmed: true,
@@ -76,21 +77,17 @@ class InputPinCode extends React.Component {
   }
 }
 
-const mapStateToProps = state => {
+const mapStateToProps = (state) => {
   return {
     passcode: state.SettingReducer.passcode,
   };
 };
 
-const mapDispatchToProps = dispatch => {
+const mapDispatchToProps = (dispatch) => {
   return {
-    setSettings: req =>
+    setSettings: (req) =>
       dispatch(SettingActions.setSettings(req.type, req.value)),
   };
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(InputPinCode);
-
+export default connect(mapStateToProps, mapDispatchToProps)(InputPinCode);

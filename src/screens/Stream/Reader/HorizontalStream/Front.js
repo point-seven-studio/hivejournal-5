@@ -34,6 +34,7 @@ import frontStyles from './_styles';
 import AudioFilesList from './AudioFilesList';
 import LoadingOverlay from '../../../../widgets/LoadingOverlay';
 import FontEdit from '../../../Settings/FontEdit';
+import * as RootNavigation from '../../../../navigation/RootNavigation';
 
 const ellipsesIcon = require('../../../../../assets/icons/dots3.png');
 const soundFileIcon = require('../../../../../assets/icons/sound-file_icon.png');
@@ -57,7 +58,7 @@ export default class Front extends React.Component {
       keyboardShown: false,
       isShowTagsModal: false,
       selectedMainTag: props.item.note.main_tag,
-      updatedTagIndex: props.tags.findIndex(item => {
+      updatedTagIndex: props.tags.findIndex((item) => {
         return item.type === props.item.note.main_tag;
       }),
       audioFiles: [],
@@ -99,14 +100,14 @@ export default class Front extends React.Component {
 
   componentDidMount() {
     this._getAudioFiles();
-    global.eventEmitter.addListener('COLOR_CHANGED', data => {
+    global.eventEmitter.addListener('COLOR_CHANGED', (data) => {
       this.setState({
         selectedColor:
           typeof data.color !== 'undefined' ? data.color : Colors.scheme.blue,
       });
     });
 
-    global.eventEmitter.addListener('BACKGROUND_CHANGED', data => {
+    global.eventEmitter.addListener('BACKGROUND_CHANGED', (data) => {
       this.setState({
         selectedBackground: data.background,
       });
@@ -178,7 +179,7 @@ export default class Front extends React.Component {
     this.props.updateNoteImage({
       note_id: this.props.item._id,
       image_url: '',
-      cb: res => {
+      cb: (res) => {
         console.log(res);
       },
     });
@@ -222,13 +223,13 @@ export default class Front extends React.Component {
     this.props.setLoading(true);
     this.props.createNote({
       data: selectedNote,
-      cb: r => {
+      cb: (r) => {
         console.log(r);
         this.props.archiveNote({
           data: {
             _id: item._id,
           },
-          cb: _res => {
+          cb: (_res) => {
             console.log(_res);
             global.eventEmitter.emit('NOTE_CREATED', {});
             this.props.setLoading(false);
@@ -244,9 +245,9 @@ export default class Front extends React.Component {
     this.onToggleEdit();
   };
 
-  _getMainTag = tagName => {
+  _getMainTag = (tagName) => {
     let ret = 'j';
-    this.props.tags.forEach(item => {
+    this.props.tags.forEach((item) => {
       if (item.type === tagName) {
         ret = item.short;
       }
@@ -270,7 +271,7 @@ export default class Front extends React.Component {
     }, 100);
   };
 
-  onSelectTag = index => {
+  onSelectTag = (index) => {
     this.setState({
       updatedTagIndex: index,
       selectedMainTag: this.props.tags[index].type,
@@ -340,11 +341,7 @@ export default class Front extends React.Component {
       selectedFontSize = item.note.font_size;
     }
 
-    let isVisibleFooter = this.props.props.screenProps.rootNavigation.getParam(
-      'footer',
-    );
-    isVisibleFooter =
-      typeof isVisibleFooter !== 'undefined' ? isVisibleFooter : false;
+    let isVisibleFooter = RootNavigation.getVisibleFooter();
 
     let verticalOffset = isVisibleFooter ? 68 : 20;
     if (Utils.getInsetBottom() > 0) {
@@ -438,7 +435,7 @@ export default class Front extends React.Component {
                     paddingHorizontal: 10,
                   }}>
                   <TextInput
-                    ref={ref => {
+                    ref={(ref) => {
                       this.noteTextInput = ref;
                     }}
                     multiline={true}
@@ -449,7 +446,7 @@ export default class Front extends React.Component {
                       color: selectedColor,
                       height: '100%',
                     }}
-                    onChangeText={v => {
+                    onChangeText={(v) => {
                       this.setState({inputNoteText: v});
                     }}
                   />
@@ -517,7 +514,7 @@ export default class Front extends React.Component {
                     <View style={styles.childTags}>
                       {item.note.note_tags &&
                         item.note.note_tags.length > 0 &&
-                        [...new Set(item.note.note_tags)].map(entry => {
+                        [...new Set(item.note.note_tags)].map((entry) => {
                           return (
                             <Text
                               key={`entry-${entry}`}
@@ -698,7 +695,6 @@ export default class Front extends React.Component {
         <AudioFilesList
           visible={audioModalVisible}
           files={audioFiles}
-          navigation={this.props.props.screenProps.rootNavigation}
           onClose={this.onToggleAudioModal}
         />
       </KeyboardAvoidingView>

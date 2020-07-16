@@ -87,7 +87,7 @@ class Tags extends React.Component {
   onContentSizeChange = (contentWidth, contentHeight) => {
     // Save the content height in state
     this.setState({containerHeight: contentHeight});
-    if (/*this.props.navigation.getParam('isCreating')*/ false) {
+    if (this.props.route.params?.isCreating ?? false) {
       this.scrollView.scrollTo({y: contentHeight, animated: false});
       this.props.navigation.setParams({isCreating: false});
     }

@@ -57,7 +57,8 @@ class EditFlow extends React.Component {
 
   constructor(props) {
     super(props);
-    let index = props.navigation.getParam('index');
+    // let index = props.navigation.getParam('index');
+    let index = props.route.params?.index ?? 0;
     let data = props.tags[index];
     let positions = [];
     if (typeof data.positions === 'undefined' || data.positions.length === 0) {
@@ -101,7 +102,7 @@ class EditFlow extends React.Component {
     });
   };
 
-  onChangeNewTag = t => {
+  onChangeNewTag = (t) => {
     this.setState({
       newTag: t,
     });
@@ -163,7 +164,7 @@ class EditFlow extends React.Component {
     this.props.setSettings({type: 'TAGS', value: data});
   };
 
-  onDeleteTag = index => {
+  onDeleteTag = (index) => {
     let positions = JSON.parse(JSON.stringify(this.state.positions));
     let childTags = JSON.parse(JSON.stringify(this.state.childTags));
     positions.splice(index, 1);
@@ -204,7 +205,8 @@ class EditFlow extends React.Component {
       maxValue,
       type,
     } = this.state;
-    let index = navigation.getParam('index');
+    // let index = navigation.getParam('index');
+    let index = this.props.route.params?.index ?? 0;
     let data = tags[index];
     console.log(data, positions);
     let satisfactions = [];
@@ -240,7 +242,7 @@ class EditFlow extends React.Component {
                 <RNPickerSelect
                   placeholder={{}}
                   items={SELECT_FLOW_TYPES}
-                  onValueChange={v => {
+                  onValueChange={(v) => {
                     this.setState({type: v});
                   }}
                   value={type}
@@ -269,7 +271,7 @@ class EditFlow extends React.Component {
                 <RNPickerSelect
                   placeholder={{}}
                   items={SELECT_MIN_MAX}
-                  onValueChange={v => {
+                  onValueChange={(v) => {
                     this.setState({minValue: v});
                   }}
                   value={minValue}
@@ -287,7 +289,7 @@ class EditFlow extends React.Component {
                 <RNPickerSelect
                   placeholder={{}}
                   items={SELECT_MIN_MAX}
-                  onValueChange={v => {
+                  onValueChange={(v) => {
                     this.setState({maxValue: v});
                   }}
                   value={maxValue}
@@ -356,7 +358,7 @@ class EditFlow extends React.Component {
                               <RNPickerSelect
                                 placeholder={{}}
                                 items={SELECT_MIN_MAX}
-                                onValueChange={v =>
+                                onValueChange={(v) =>
                                   this.onChangeMin(v, idx, 'min')
                                 }
                                 value={positions[idx].min}
@@ -371,7 +373,7 @@ class EditFlow extends React.Component {
                               <RNPickerSelect
                                 placeholder={{}}
                                 items={SELECT_MIN_MAX}
-                                onValueChange={v =>
+                                onValueChange={(v) =>
                                   this.onChangeMin(v, idx, 'max')
                                 }
                                 value={positions[idx].max}
@@ -405,20 +407,17 @@ class EditFlow extends React.Component {
   }
 }
 
-const mapStateToProps = state => {
+const mapStateToProps = (state) => {
   return {
     tags: state.SettingReducer.tags,
   };
 };
 
-const mapDispatchToProps = dispatch => {
+const mapDispatchToProps = (dispatch) => {
   return {
-    setSettings: req =>
+    setSettings: (req) =>
       dispatch(SettingActions.setSettings(req.type, req.value)),
   };
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(EditFlow);
+export default connect(mapStateToProps, mapDispatchToProps)(EditFlow);

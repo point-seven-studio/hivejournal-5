@@ -52,6 +52,7 @@ import Colors from '../../constants/Colors';
 import JournalLocker from './JournalLocker';
 import frontStyles from '../Stream/Reader/HorizontalStream/_styles';
 import FontEdit from '../../screens/Settings/FontEdit';
+import * as RootNavigation from '../../navigation/RootNavigation';
 
 const ellipsesIcon = require('../../../assets/icons/dots3.png');
 const closeIcon = require('../../../assets/icons/circle-plus.png');
@@ -1076,7 +1077,7 @@ class NotesScreen extends React.Component {
   };
 
   _visitTodoList = () => {
-    this.props.props.screenProps.rootNavigation.navigate('ToDo');
+    RootNavigation.navigate('ToDo');
   };
 
   onSelectCover = (index, isFromSelect) => {
@@ -1118,7 +1119,7 @@ class NotesScreen extends React.Component {
     }
 
     if (footerMode === 2) {
-      this.props.props.screenProps.rootNavigation.navigate('HomeStack');
+      RootNavigation.navigate('HomeStack');
       global.eventEmitter.emit('TO_FIRST_OWN_NOTE', {index: index});
     }
 
@@ -1199,7 +1200,7 @@ class NotesScreen extends React.Component {
       },
       () => {
         if (mode === 1) {
-          this.props.props.screenProps.rootNavigation.navigate('HomeStack');
+          RootNavigation.navigate('HomeStack');
           global.eventEmitter.emit('TO_FIRST_OWN_NOTE', {
             index: this.state.selectedTagIndex,
           });
@@ -1316,13 +1317,7 @@ class NotesScreen extends React.Component {
     const w = Dimensions.get('window').width;
     const h = Dimensions.get('window').height; //- (Utils.nativeBaseDoesHeaderCorrectlyAlready() ? 60 : 0)
     let ht = h - 100 - 70;
-    // let isVisibleFooter = this.props.props.screenProps.rootNavigation.getParam(
-    //   'footer',
-    // );
-    let isVisibleFooter = false;
-    isVisibleFooter =
-      typeof isVisibleFooter !== 'undefined' ? isVisibleFooter : false;
-
+    let isVisibleFooter = RootNavigation.getVisibleFooter();
     let verticalOffset = isVisibleFooter ? 68 : 20;
     if (Utils.getInsetBottom() > 0) {
       verticalOffset = isVisibleFooter ? 90 : 42;
@@ -1638,8 +1633,6 @@ class NotesScreen extends React.Component {
                 isFirstVisit={isFirstVisit}
                 tags={tags}
                 from="notes"
-                rootNav={null}
-                // rootNav={this.props.props.screenProps.rootNavigation}
                 index={selectedTagIndex}
                 onPress={this.onSelectCover}
                 onChange={this.onChangeCover}
@@ -1651,8 +1644,6 @@ class NotesScreen extends React.Component {
               <FooterTrigger
                 ref="footerTrigger"
                 defaultJournal={this.props.tags[selectedTagIndex].type}
-                rootProps={this.props.props}
-                // rootNavigation={this.props.props.screenProps.rootNavigation}
                 flowJourney={this.props.flowJourney}
                 screen="notes"
                 color={fontColor}
