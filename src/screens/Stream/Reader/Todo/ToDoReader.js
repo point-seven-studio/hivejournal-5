@@ -225,13 +225,13 @@ export default class ToDoReader extends React.Component {
       starredData: lists[0].filter((item) => this._filterItems(item)),
       notStarredData: lists[1].filter((item) => this._filterItems(item)),
     });
-    // const {IntentModule} = NativeModules;
-    // IntentModule.saveTodoNotes(
-    //   JSON.stringify({
-    //     starredData: lists[0].filter(item => this._filterItems(item)),
-    //     notStarredData: lists[1].filter(item => this._filterItems(item)),
-    //   }),
-    // );
+    const {IntentModule} = NativeModules;
+    IntentModule.saveTodoNotes(
+      JSON.stringify({
+        starredData: lists[0].filter((item) => this._filterItems(item)),
+        notStarredData: lists[1].filter((item) => this._filterItems(item)),
+      }),
+    );
   };
 
   _getParam = (note) => {

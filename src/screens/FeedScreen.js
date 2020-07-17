@@ -22,20 +22,19 @@ class FeedScreen extends React.Component {
   }
 
   componentWillMount() {
-    AsyncStorage.getItem('ACCESS_TOKEN', (_err, token) => {
-      console.log('*** InitialState accessToken', token);
-      this.props.setAccessToken({
-        value: token ? token : null,
-      });
-    });
-
-    AsyncStorage.getItem('USER', (_err, data) => {
-      if (data) {
-        this.props.setUser({
-          value: JSON.parse(data),
-        });
-      }
-    });
+    // AsyncStorage.getItem('ACCESS_TOKEN', (_err, token) => {
+    //   console.log('*** InitialState accessToken', token);
+    //   this.props.setAccessToken({
+    //     value: token ? token : null,
+    //   });
+    // });
+    // AsyncStorage.getItem('USER', (_err, data) => {
+    //   if (data) {
+    //     this.props.setUser({
+    //       value: JSON.parse(data),
+    //     });
+    //   }
+    // });
   }
 
   componentDidMount() {
@@ -109,30 +108,7 @@ class FeedScreen extends React.Component {
         }
       }
     });
-
-    /*
-    this._refreshTodaysFocusData();
-    setInterval(() => {
-      this._refreshTodaysFocusData();
-    }, 1000 * 30); // 30 seconds
-    */
   }
-
-  /*
-  _refreshTodaysFocusData = () => {
-    this.props.getToDoNotes({
-      page: 1,
-      cb: _res => {
-        let data = JSON.parse(JSON.stringify(_res));
-        data.map(n => (n.note.note_text = Utils.decrypt(n.note.note_text)));
-        const {IntentModule} = NativeModules;
-        IntentModule.saveTodoNotes(JSON.stringify(data));
-        console.log(data);
-      },
-      size: 5,
-    });
-  };
-  */
 
   componentWillUnmount() {
     this.mount = false;
@@ -145,7 +121,7 @@ class FeedScreen extends React.Component {
     }
 
     if (nextAppState === 'active') {
-      // this._syncIntentNotes();
+      this._syncIntentNotes();
     }
   };
 
@@ -173,17 +149,18 @@ class FeedScreen extends React.Component {
     if (this.props.accessToken !== nextProps.accessToken) {
       if (nextProps.accessToken) {
         console.log('*** logged in');
-        // this._syncIntentNotes();
+        this._syncIntentNotes();
       }
     }
   }
 
   _syncIntentNotes = () => {
     AsyncStorage.getItem('USER_ID', (_err, user_id) => {
+      console.log('*** _syncIntentNotes');
       if (user_id) {
         const {IntentModule} = NativeModules;
         const {noteVisibility, screenName, location, tags} = this.props;
-        console.log(user_id);
+        console.log('USER ID = ', user_id);
         IntentModule.saveUserId(user_id);
         IntentModule.getNotes((res) => {
           console.log('** result **');

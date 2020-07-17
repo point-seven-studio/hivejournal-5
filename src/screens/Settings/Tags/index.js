@@ -18,6 +18,7 @@ import {styles} from '../_styles';
 import {SettingActions} from '../../../actions';
 import SelectOthers from './SelectOthers';
 import Colors from '../../../constants/Colors';
+import * as RootNavigation from '../../../navigation/RootNavigation';
 
 const deleteIcon = require('../../../../assets/icons/delete.png');
 const createIcon = require('../../../../assets/icons/plus_orange.png');
@@ -89,7 +90,7 @@ class Tags extends React.Component {
     this.setState({containerHeight: contentHeight});
     if (this.props.route.params?.isCreating ?? false) {
       this.scrollView.scrollTo({y: contentHeight, animated: false});
-      this.props.navigation.setParams({isCreating: false});
+      RootNavigation.setParams({isCreating: false});
     }
   };
 

@@ -79,8 +79,7 @@ const initialState = {
   doorway: 0,
   fcmToken: '',
   tags: Tags,
-  // selectedFont: 'none',
-  selectedFont: false,
+  selectedFont: 'none',
   user: {
     birthdate: '',
     over13: false,

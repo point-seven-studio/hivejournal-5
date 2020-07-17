@@ -116,7 +116,7 @@ class FlowScreen extends React.Component {
   }
 
   _setFlowBorder = () => {
-    this.props.navigation.setParams({
+    RootNavigation.setParams({
       border: Utils.getFlowBorder(this.props.flowJourney),
     });
   };

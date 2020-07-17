@@ -15,6 +15,7 @@ import ModalWrapper from 'react-native-modal-wrapper';
 import {styles} from '../_styles';
 import {SettingActions} from '../../../actions';
 // import Tags from '../../../constants/Tags';
+import * as RootNavigation from '../../../navigation/RootNavigation';
 
 const deleteIcon = require('../../../../assets/icons/delete.png');
 const createIcon = require('../../../../assets/icons/plus_orange.png');
@@ -57,7 +58,6 @@ class EditFlow extends React.Component {
 
   constructor(props) {
     super(props);
-    // let index = props.navigation.getParam('index');
     let index = props.route.params?.index ?? 0;
     let data = props.tags[index];
     let positions = [];
@@ -87,7 +87,7 @@ class EditFlow extends React.Component {
   }
 
   componentDidMount() {
-    this.props.navigation.setParams({onAddTag: this.onAddTag});
+    RootNavigation.setParams({onAddTag: this.onAddTag});
     const {tags} = this.props;
     const {index, positions} = this.state;
     let data = tags[index];
@@ -196,7 +196,7 @@ class EditFlow extends React.Component {
   };
 
   render() {
-    const {tags, navigation} = this.props;
+    const {tags, route} = this.props;
     const {
       positions,
       isOpenedModal,
@@ -205,8 +205,7 @@ class EditFlow extends React.Component {
       maxValue,
       type,
     } = this.state;
-    // let index = navigation.getParam('index');
-    let index = this.props.route.params?.index ?? 0;
+    let index = route.params?.index ?? 0;
     let data = tags[index];
     console.log(data, positions);
     let satisfactions = [];

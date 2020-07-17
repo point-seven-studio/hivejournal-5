@@ -10,6 +10,7 @@ import {SettingActions} from '../../actions';
 import LoadingOverlay from '../../widgets/LoadingOverlay';
 import {styles, selectStyle, selectTextInputStyle} from './_styles';
 import Locker from '../../widgets/Locker';
+import * as RootNavigation from '../../navigation/RootNavigation';
 
 const SELECT_AFTER = [
   {label: 'Immediately', value: 0},
@@ -30,7 +31,7 @@ class Postcode extends React.Component {
       opts.header = null;
     }
     return opts;
-  }
+  };
 
   constructor(props) {
     super(props);
@@ -41,7 +42,7 @@ class Postcode extends React.Component {
 
   componentWillReceiveProps(nextProps) {
     if (this.props.passcode !== nextProps.passcode) {
-      this.props.navigation.setParams({
+      RootNavigation.setParams({
         locked: nextProps.passcode.locked && nextProps.passcode.enabled,
       });
     }
@@ -49,7 +50,7 @@ class Postcode extends React.Component {
 
   componentDidMount() {
     this.mount = true;
-    this.props.navigation.setParams({
+    RootNavigation.setParams({
       locked: this.props.passcode.locked && this.props.passcode.enabled,
     });
   }
@@ -98,7 +99,7 @@ class Postcode extends React.Component {
                 </View>
                 <Switch
                   value={passcode.enabled}
-                  onValueChange={v => {
+                  onValueChange={(v) => {
                     if (v === true) {
                       navigation.navigate('InputPinCode', {new: true});
                     } else {
@@ -128,7 +129,7 @@ class Postcode extends React.Component {
                     <RNPickerSelect
                       placeholder={{}}
                       items={SELECT_AFTER}
-                      onValueChange={v => {
+                      onValueChange={(v) => {
                         this._setValue('after', v);
                       }}
                       value={passcode.after}
@@ -163,7 +164,7 @@ class Postcode extends React.Component {
                     </View>
                     <Switch
                       value={passcode.flowLock}
-                      onValueChange={v => {
+                      onValueChange={(v) => {
                         this._setValue('flowLock', v);
                       }}
                     />
@@ -178,20 +179,17 @@ class Postcode extends React.Component {
   }
 }
 
-const mapStateToProps = state => {
+const mapStateToProps = (state) => {
   return {
     passcode: state.SettingReducer.passcode,
   };
 };
 
-const mapDispatchToProps = dispatch => {
+const mapDispatchToProps = (dispatch) => {
   return {
-    setSettings: req =>
+    setSettings: (req) =>
       dispatch(SettingActions.setSettings(req.type, req.value)),
   };
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(Postcode);
+export default connect(mapStateToProps, mapDispatchToProps)(Postcode);

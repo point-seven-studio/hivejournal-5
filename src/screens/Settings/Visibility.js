@@ -8,6 +8,7 @@ import {styles, selectStyle, selectTextInputStyle} from './_styles';
 import SettingConstants from '../../constants/SettingConstants';
 import {SettingActions} from '../../actions';
 import Locker from '../../widgets/Locker';
+import * as RootNavigation from '../../navigation/RootNavigation';
 
 // const SELECT_NOTE_TYPES = [
 //     { label: 'Standard', value: '' },
@@ -45,15 +46,15 @@ class Visibility extends React.Component {
   };
 
   componentWillReceiveProps(nextProps) {
-    if (this.props.passcode != nextProps.passcode) {
-      this.props.navigation.setParams({
+    if (this.props.passcode !== nextProps.passcode) {
+      RootNavigation.setParams({
         locked: nextProps.passcode.locked && nextProps.passcode.enabled,
       });
     }
   }
 
   componentDidMount() {
-    this.props.navigation.setParams({
+    RootNavigation.setParams({
       locked: this.props.passcode.locked && this.props.passcode.enabled,
     });
   }
@@ -82,7 +83,7 @@ class Visibility extends React.Component {
             <RNPickerSelect
               placeholder={{}}
               items={SettingConstants.SELECT_VISIBLE_USERS}
-              onValueChange={v => {
+              onValueChange={(v) => {
                 this._setValue('standard', 0, v);
               }}
               style={selectStyle}
@@ -103,7 +104,7 @@ class Visibility extends React.Component {
             <RNPickerSelect
               placeholder={{}}
               items={SettingConstants.SELECT_VISIBLE_USERS}
-              onValueChange={v => {
+              onValueChange={(v) => {
                 this._setValue('standard', 1, v);
               }}
               style={selectStyle}
@@ -130,7 +131,7 @@ class Visibility extends React.Component {
             <RNPickerSelect
               placeholder={{}}
               items={SettingConstants.SELECT_VISIBLE_USERS}
-              onValueChange={v => {
+              onValueChange={(v) => {
                 this._setValue('3Q', 0, v);
               }}
               style={selectStyle}
@@ -151,7 +152,7 @@ class Visibility extends React.Component {
             <RNPickerSelect
               placeholder={{}}
               items={SettingConstants.SELECT_VISIBLE_USERS}
-              onValueChange={v => {
+              onValueChange={(v) => {
                 this._setValue('3Q', 1, v);
               }}
               style={selectStyle}
@@ -178,7 +179,7 @@ class Visibility extends React.Component {
             <RNPickerSelect
               placeholder={{}}
               items={SettingConstants.SELECT_VISIBLE_USERS}
-              onValueChange={v => {
+              onValueChange={(v) => {
                 this._setValue('rating', 0, v);
               }}
               style={selectStyle}
@@ -199,7 +200,7 @@ class Visibility extends React.Component {
             <RNPickerSelect
               placeholder={{}}
               items={SettingConstants.SELECT_VISIBLE_USERS}
-              onValueChange={v => {
+              onValueChange={(v) => {
                 this._setValue('rating', 1, v);
               }}
               style={selectStyle}
@@ -226,7 +227,7 @@ class Visibility extends React.Component {
             <RNPickerSelect
               placeholder={{}}
               items={SettingConstants.SELECT_VISIBLE_USERS}
-              onValueChange={v => {
+              onValueChange={(v) => {
                 this._setValue('sleep', 0, v);
               }}
               style={selectStyle}
@@ -247,7 +248,7 @@ class Visibility extends React.Component {
             <RNPickerSelect
               placeholder={{}}
               items={SettingConstants.SELECT_VISIBLE_USERS}
-              onValueChange={v => {
+              onValueChange={(v) => {
                 this._setValue('sleep', 1, v);
               }}
               style={selectStyle}
@@ -265,21 +266,18 @@ class Visibility extends React.Component {
   }
 }
 
-const mapStateToProps = state => {
+const mapStateToProps = (state) => {
   return {
     noteVisibility: state.SettingReducer.noteVisibility,
     passcode: state.SettingReducer.passcode,
   };
 };
 
-const mapDispatchToProps = dispatch => {
+const mapDispatchToProps = (dispatch) => {
   return {
-    setSettings: req =>
+    setSettings: (req) =>
       dispatch(SettingActions.setSettings(req.type, req.value)),
   };
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(Visibility);
+export default connect(mapStateToProps, mapDispatchToProps)(Visibility);

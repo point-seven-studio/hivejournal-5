@@ -48,7 +48,7 @@ class EditTagType extends React.Component {
       noteLocked: false,
     };
 
-    if (props.navigation) {
+    if (props.route) {
       // index = props.navigation.getParam('index');
       index = props.route.params?.index ?? 0;
     }

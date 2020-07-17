@@ -8,16 +8,16 @@ const initCommonState = {
 };
 const initialState = JSON.parse(JSON.stringify(initCommonState));
 
-// AsyncStorage.getItem('ACCESS_TOKEN', (_err, token) => {
-//   console.log('*** InitialState accessToken', token);
-//   initialState.accessToken = token ? token : null;
-// });
+AsyncStorage.getItem('ACCESS_TOKEN', (_err, token) => {
+  console.log('*** InitialState accessToken', token);
+  initialState.accessToken = token ? token : null;
+});
 
-// AsyncStorage.getItem('USER', (_err, data) => {
-//   if (data) {
-//     initialState.userData = JSON.parse(data);
-//   }
-// });
+AsyncStorage.getItem('USER', (_err, data) => {
+  if (data) {
+    initialState.userData = JSON.parse(data);
+  }
+});
 
 function CommonReducer(state = initialState, action) {
   switch (action.type) {

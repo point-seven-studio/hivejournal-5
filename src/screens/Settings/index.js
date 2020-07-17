@@ -198,6 +198,7 @@ class SettingsScreen extends React.Component {
     }
 
     const {user} = this.props;
+    console.log(user);
     if (typeof user.type !== 'undefined' && user.type === 'Apple') {
       this._logoutApple();
     }
@@ -232,7 +233,7 @@ class SettingsScreen extends React.Component {
     this._checkIfAdmin();
 
     if (this.props.accessToken !== nextProps.accessToken) {
-      this.props.navigation.setParams({accessToken: nextProps.accessToken});
+      RootNavigation.setParams({accessToken: nextProps.accessToken});
 
       if (nextProps.accessToken) {
         this._updateScreenNames(nextProps);
@@ -244,7 +245,7 @@ class SettingsScreen extends React.Component {
     }
 
     if (this.props.passcode !== nextProps.passcode) {
-      this.props.navigation.setParams({
+      RootNavigation.setParams({
         locked: nextProps.passcode.locked && nextProps.passcode.enabled,
       });
     }
@@ -265,7 +266,7 @@ class SettingsScreen extends React.Component {
 
   componentDidMount() {
     this.mounted = true;
-    this.props.navigation.setParams({
+    RootNavigation.setParams({
       accessToken: this.props.accessToken,
       locked: this.props.passcode.locked && this.props.passcode.enabled,
     });
@@ -275,7 +276,6 @@ class SettingsScreen extends React.Component {
       this.props.navigation.navigate('TagsWithoutAnim', {isCreating: true});
     });
 
-    // if (this.props.navigation.getParam('logout') === true) {
     if ((this.props.route.params?.logout ?? false) === true) {
       this.handleLogOut();
     }

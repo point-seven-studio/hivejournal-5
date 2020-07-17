@@ -6,6 +6,7 @@ import PINCode from '@haskkor/react-native-pincode';
 import AsyncStorage from '@react-native-community/async-storage';
 import {SettingActions} from '../actions';
 import Utils from '../utils';
+import * as RootNavigation from '../navigation/RootNavigation';
 
 class Locker extends React.Component {
   constructor(props) {
@@ -96,37 +97,31 @@ class Locker extends React.Component {
       return;
     }
 
-    // if (nextAppState === 'active') {
-    //   const {IntentModule} = NativeModules;
-    //   IntentModule.isFromToday(res => {
-    //     if (res === 'YES') {
-    //       if (this.props.navigation) {
-    //         this.props.navigation.navigate('ToDo');
-    //         IntentModule.removeFromToday();
-    //       }
-    //     } else {
-    //       this.setState(
-    //         {
-    //           isFromBackground: true,
-    //         },
-    //         () => {
-    //           setTimeout(() => {
-    //             AsyncStorage.getItem('CURRENT_TAB', (_err, tab) => {
-    //               console.log('*** Current Tab: ', tab);
-    //               if (tab !== 'ToDo') {
-    //                 if (this.props.navigation) {
-    //                   this.props.navigation.navigate('FeedStack');
-    //                 } else {
-    //                   this.props.props.navigation.navigate('FeedStack');
-    //                 }
-    //               }
-    //             });
-    //           }, 300);
-    //         },
-    //       );
-    //     }
-    //   });
-    // }
+    if (nextAppState === 'active') {
+      const {IntentModule} = NativeModules;
+      IntentModule.isFromToday((res) => {
+        if (res === 'YES') {
+          RootNavigation.navigate('ToDo');
+          IntentModule.removeFromToday();
+        } else {
+          this.setState(
+            {
+              isFromBackground: true,
+            },
+            () => {
+              setTimeout(() => {
+                AsyncStorage.getItem('CURRENT_TAB', (_err, tab) => {
+                  console.log('*** Current Tab: ', tab);
+                  if (tab !== 'ToDo') {
+                    RootNavigation.navigate('FeedStack');
+                  }
+                });
+              }, 300);
+            },
+          );
+        }
+      });
+    }
     this.doLock();
   };
 
