@@ -373,7 +373,11 @@ export default class Front extends React.Component {
           android: verticalOffset,
         })}
         enabled>
-        <View style={{height: '100%', backgroundColor: 'black'}}>
+        <View
+          style={{
+            height: '100%',
+            backgroundColor: 'black',
+          }}>
           <ImageBackground
             style={{
               width: '100%',

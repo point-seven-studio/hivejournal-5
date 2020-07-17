@@ -213,6 +213,7 @@ class SettingsScreen extends React.Component {
         this.props.setSettings({type: 'RESET'});
         global.eventEmitter.emit('LOGOUT', {});
         RootNavigation.navigate('FeedStack');
+        RootNavigation.setVisibleFooter(false);
       },
     );
     // auth0.webAuth.clearSession();

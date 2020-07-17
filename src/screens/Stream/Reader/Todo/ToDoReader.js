@@ -48,7 +48,7 @@ export default class ToDoReader extends React.Component {
       selectedItem: null,
       bgIndex: -1,
     };
-    this.animatedRightMargin = new Animated.Value(-150);
+    this.animatedRightMargin = new Animated.Value(150);
   }
 
   componentDidMount() {
@@ -296,7 +296,7 @@ export default class ToDoReader extends React.Component {
     const {isOpenedFilter} = this.state;
 
     Animated.timing(this.animatedRightMargin, {
-      toValue: isOpenedFilter ? -150 : 0,
+      toValue: isOpenedFilter ? 150 : 0,
       duration: 300,
       useNativeDriver: true,
     }).start();
@@ -649,7 +649,7 @@ export default class ToDoReader extends React.Component {
             <Animated.View
               style={[
                 tdrStyles.filterWrapper,
-                {marginRight: this.animatedRightMargin},
+                {transform: [{translateX: this.animatedRightMargin}]},
               ]}>
               <ToDoFilter tags={tags} onFilter={this.onHandleFilter} />
             </Animated.View>

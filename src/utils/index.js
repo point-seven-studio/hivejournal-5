@@ -238,7 +238,7 @@ let Utils = {
     );
   },
   nativeBaseDoesHeaderCorrectlyAlready: () => {
-    if (Utils.getInsetTop() > 0) {
+    if (Utils.getInsetBottom() > 0) {
       return true;
     }
     return false;
@@ -349,8 +349,8 @@ let Utils = {
   },
 
   getClientHeight: () => {
-    const bottomPadding = StaticSafeAreaInsets.safeAreaInsetsBottom;
-    const topPadding = StaticSafeAreaInsets.safeAreaInsetsTop;
+    const bottomPadding = Utils.getInsetBottom();
+    const topPadding = Utils.getInsetTop();
     return Dimensions.get('window').height - bottomPadding - topPadding;
   },
 

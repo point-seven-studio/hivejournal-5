@@ -46,13 +46,17 @@ class Profile extends React.Component {
     //     }),
     //   ],
     // });
-
     const resetAction = StackActions.replace('Settings', {logout: true});
     obj.props.navigation.dispatch(resetAction);
   }
 
   render() {
     const {userData} = this.props;
+    console.log(userData);
+    if (!userData) {
+      return null;
+    }
+
     let type = '';
     if (
       typeof userData.type !== 'undefined' ||
