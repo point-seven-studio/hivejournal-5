@@ -12,6 +12,7 @@ import moment from 'moment';
 import AsyncStorage from '@react-native-community/async-storage';
 import Colors from '../constants/Colors';
 import Rate from 'react-native-rate';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 class FeedScreen extends React.Component {
   constructor(props) {
@@ -22,19 +23,19 @@ class FeedScreen extends React.Component {
   }
 
   componentWillMount() {
-    // AsyncStorage.getItem('ACCESS_TOKEN', (_err, token) => {
-    //   console.log('*** InitialState accessToken', token);
-    //   this.props.setAccessToken({
-    //     value: token ? token : null,
-    //   });
-    // });
-    // AsyncStorage.getItem('USER', (_err, data) => {
-    //   if (data) {
-    //     this.props.setUser({
-    //       value: JSON.parse(data),
-    //     });
-    //   }
-    // });
+    AsyncStorage.getItem('ACCESS_TOKEN', (_err, token) => {
+      console.log('*** InitialState accessToken', token);
+      this.props.setAccessToken({
+        value: token ? token : null,
+      });
+    });
+    AsyncStorage.getItem('USER', (_err, data) => {
+      if (data) {
+        this.props.setUser({
+          value: JSON.parse(data),
+        });
+      }
+    });
   }
 
   componentDidMount() {
@@ -246,7 +247,6 @@ class FeedScreen extends React.Component {
     const {showFont} = this.state;
     const {accessToken} = this.props;
     console.log('**** access token', accessToken);
-    console.log(this.props, this.route);
     if (accessToken === 'none') {
       return <EmptyView />;
     }

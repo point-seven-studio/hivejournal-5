@@ -76,6 +76,7 @@
     "react-native-sortable-list": "0.0.24",
     "react-native-sound": "^0.11.0",
     "react-native-sound-playerview": "^1.0.0",
+    "react-native-static-safe-area-insets": "^2.1.1",
     "react-native-svg": "^12.1.0",
     "react-native-svg-uri": "^1.2.3",
     "react-native-swiper": "^1.6.0",

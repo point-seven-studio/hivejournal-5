@@ -1,61 +1,17 @@
 /* eslint-disable react-native/no-inline-styles */
 import React from 'react';
-// import {createSwitchNavigator, SafeAreaView} from 'react-navigation';
-// import {
-//   createNavigationReducer,
-//   createReactNavigationReduxMiddleware,
-//   createReduxContainer,
-// } from 'react-navigation-redux-helpers';
-import {connect, Provider} from 'react-redux';
-import {Alert, ScrollView, Text, TouchableOpacity, View} from 'react-native';
+import {Provider} from 'react-redux';
+import {Alert, ScrollView, Text, TouchableOpacity} from 'react-native';
 import Colors from './constants/Colors';
 import {SafeAreaView} from 'react-native-safe-area-context';
 // import firebase from 'react-native-firebase';
 import AsyncStorage from '@react-native-community/async-storage';
 import EventEmitter from '../node_modules/react-native/Libraries/vendor/emitter/EventEmitter';
 import messaging from '@react-native-firebase/messaging';
-
-import {applyMiddleware, combineReducers, createStore} from 'redux';
-import {composeWithDevTools} from 'redux-devtools-extension';
 import ErrorBoundary from 'react-native-error-boundary';
-// import Reactotron from '../ReactotronConfig';
-import Routes from './navigation/Routes';
+import AppNavigator from './navigation/Routes';
 
-// import MongoReducer from './reducers/MongoReducer';
-// import SettingReducer from './reducers/SettingReducer';
-// import CommonReducer from './reducers/CommonReducer';
-// import thunk from 'redux-thunk';
 import store from './store';
-
-// const AppNavigator = createSwitchNavigator(Routes);
-const AppNavigator = Routes;
-
-// // const navReducer = createNavigationReducer(AppNavigator);
-// const appReducer = combineReducers({
-//   // nav: navReducer,
-//   MongoReducer,
-//   CommonReducer,
-//   SettingReducer,
-// });
-
-// Note: createReactNavigationReduxMiddleware must be run before createReduxContainer
-// const middleware = createReactNavigationReduxMiddleware((state) => state.nav);
-
-// const App = createReduxContainer(AppNavigator);
-// const mapStateToProps = (state) => ({
-//   state: state.nav,
-// });
-
-// const AppWithNavigationState = connect(mapStateToProps)(App);
-
-// const store = createStore(appReducer, applyMiddleware(middleware));
-// const store = createStore(
-//   appReducer,
-//   composeWithDevTools(
-//     applyMiddleware(middleware, thunk),
-//     Reactotron.createEnhancer(),
-//   ),
-// );
 
 const CustomFallback = (props) => (
   <SafeAreaView>

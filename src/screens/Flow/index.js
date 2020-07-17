@@ -10,7 +10,6 @@ import {
   Dimensions,
   TextInput,
 } from 'react-native';
-// import {getInset} from 'react-native-safe-area-view';
 import DraggableFlatList from '../../widgets/DraggableFlatList';
 import SettingConstants from '../../constants/SettingConstants';
 // import Spotify from 'rn-spotify-sdk'
@@ -33,14 +32,7 @@ import * as RootNavigation from '../../navigation/RootNavigation';
 
 const hex1 = require('../../../assets/icons/blue_hex.png');
 const hex2 = require('../../../assets/icons/orange_hex.png');
-
-const {width, height} = Dimensions.get('window');
-// const landScape = width > height;
-// const bottomPadding = getInset('bottom', landScape);
-// const topPadding = getInset('bottom', landScape);
-const bottomPadding = Utils.getInsetBottom();
-const topPadding = Utils.getInsetTop();
-const mainAreaHeight = height - topPadding - bottomPadding - 100 - 60 - 58;
+const mainAreaHeight = Utils.getClientHeight() - 100 - 60 - 58;
 const scaleHeight = mainAreaHeight / 20;
 
 const SCALES = [];

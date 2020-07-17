@@ -114,14 +114,14 @@ class Login extends React.Component {
             audience: 'https://hive-point-seven.auth0.com/userinfo',
             prompt: 'login',
           })
-          .then(credentials => {
+          .then((credentials) => {
             auth0.auth
               .userInfo({token: credentials.accessToken})
-              .then(user => {
+              .then((user) => {
                 console.log(user);
                 this._callLoginProcess(user, credentials.accessToken);
               })
-              .catch(error => {
+              .catch((error) => {
                 console.log(error);
                 if (this.mount) {
                   this.setState({
@@ -130,7 +130,7 @@ class Login extends React.Component {
                 }
               });
           })
-          .catch(error => {
+          .catch((error) => {
             console.log(error);
             if (this.mount) {
               this.setState({
@@ -171,7 +171,7 @@ class Login extends React.Component {
         locale: user.locale,
         updated_at: user.updatedAt,
       },
-      cb: res => {
+      cb: (res) => {
         if (typeof res.error === 'undefined') {
           if (res.insertedId) {
             // First log in time, it will return insertedId instead of _id
@@ -270,28 +270,25 @@ class Login extends React.Component {
   }
 }
 
-const mapStateToProps = state => {
+const mapStateToProps = (state) => {
   return {
     error: state.MongoReducer.error,
     accessToken: state.CommonReducer.accessToken,
   };
 };
 
-const mapDispatchToProps = dispatch => {
+const mapDispatchToProps = (dispatch) => {
   return {
-    createUser: req => dispatch(MongoActions.createUser(req.data, req.cb)),
-    setAccessToken: req => dispatch(CommonActions.setAccessToken(req.value)),
-    setUser: req => dispatch(CommonActions.setUser(req.value)),
-    setSettings: req =>
+    createUser: (req) => dispatch(MongoActions.createUser(req.data, req.cb)),
+    setAccessToken: (req) => dispatch(CommonActions.setAccessToken(req.value)),
+    setUser: (req) => dispatch(CommonActions.setUser(req.value)),
+    setSettings: (req) =>
       dispatch(SettingActions.setSettings(req.type, req.value)),
-    saveLocations: req => dispatch(SettingActions.saveLocations(req.cb)),
+    saveLocations: (req) => dispatch(SettingActions.saveLocations(req.cb)),
   };
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(Login);
+export default connect(mapStateToProps, mapDispatchToProps)(Login);
 
 const styles = StyleSheet.create({
   container: {

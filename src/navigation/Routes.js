@@ -2,11 +2,8 @@
 import React from 'react';
 import {StyleSheet, Image, YellowBox, View} from 'react-native';
 import AsyncStorage from '@react-native-community/async-storage';
-// import {createBottomTabNavigator} from 'react-navigation-tabs';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {NavigationContainer} from '@react-navigation/native';
-// import {createAppContainer} from 'react-navigation';
-// import {createStackNavigator} from 'react-navigation-stack';
 import {createStackNavigator} from '@react-navigation/stack';
 
 //Tab screens
