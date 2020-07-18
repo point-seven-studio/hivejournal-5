@@ -39,10 +39,6 @@ const globeIcon = require('../../../../assets/icons/globe.png');
 const pencilIcon = require('../../../../assets/icons/pencil2.png');
 
 export default class QuestionNote extends React.Component {
-  static navigationOptions = {
-    header: null,
-  };
-
   constructor(props) {
     super(props);
 

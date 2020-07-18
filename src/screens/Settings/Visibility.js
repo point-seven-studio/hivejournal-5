@@ -18,16 +18,6 @@ import * as RootNavigation from '../../navigation/RootNavigation';
 // ]
 
 class Visibility extends React.Component {
-  static navigationOptions = ({navigation}) => {
-    let opts = {
-      title: 'Note Type Visibility',
-    };
-    if (navigation.getParam('locked')) {
-      opts.header = null;
-    }
-    return opts;
-  };
-
   constructor(props) {
     super(props);
     this.state = {

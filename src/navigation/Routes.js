@@ -1,6 +1,12 @@
 /* eslint-disable react-native/no-inline-styles */
 import React from 'react';
-import {StyleSheet, Image, YellowBox, View} from 'react-native';
+import {
+  StyleSheet,
+  Image,
+  YellowBox,
+  View,
+  TouchableOpacity,
+} from 'react-native';
 import AsyncStorage from '@react-native-community/async-storage';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {NavigationContainer} from '@react-navigation/native';
@@ -100,23 +106,106 @@ function FeedStackScreen() {
 function SettingsStackScreen() {
   return (
     <Stack.Navigator>
-      <Stack.Screen name="Settings" component={SettingsScreen} />
-      <Stack.Screen name="Passcode" component={Passcode} />
-      <Stack.Screen name="Journeys" component={Journeys} />
+      <Stack.Screen
+        name="Settings"
+        component={SettingsScreen}
+        options={{
+          headerBackTitle: '',
+          title: 'Settings',
+        }}
+      />
+      <Stack.Screen
+        name="Passcode"
+        component={Passcode}
+        options={({navigation, route}) => ({
+          title: 'Passcode',
+          headerShown: !(route.params?.locked ?? false),
+        })}
+      />
+      <Stack.Screen
+        name="Journeys"
+        component={Journeys}
+        options={{
+          title: 'Journeys',
+          headerStyle: {
+            backgroundColor: '#606060',
+          },
+          headerBackTitle: '',
+          headerTintColor: '#a5a0a1',
+          headerTitleColor: '#a5a0a1',
+        }}
+      />
       <Stack.Screen name="Premium" component={Premium} />
-      <Stack.Screen name="Personality" component={Personality} />
-      <Stack.Screen name="Tags" component={Tags} />
+      <Stack.Screen
+        name="Personality"
+        component={Personality}
+        options={{title: 'Personality Type', headerBackTitle: ''}}
+      />
+      <Stack.Screen
+        name="Tags"
+        component={Tags}
+        options={{title: 'Journals', headerBackTitle: ''}}
+      />
       <Stack.Screen name="Shortcut" component={Shortcut} />
-      <Stack.Screen name="TagsWithoutAnim" component={Tags} />
-      <Stack.Screen name="EditTagType" component={EditTagType} />
-      <Stack.Screen name="EditFlow" component={EditFlow} />
-      <Stack.Screen name="RestUp" component={RestUp} />
-      <Stack.Screen name="ThreeQ" component={ThreeQ} />
-      <Stack.Screen name="Visibility" component={Visibility} />
-      <Stack.Screen name="Font" component={FontEdit} />
-      <Stack.Screen name="Profile" component={Profile} />
-      <Stack.Screen name="InputPinCode" component={InputPinCode} />
-      <Stack.Screen name="FlowJourney" component={FlowJourney} />
+      <Stack.Screen
+        name="TagsWithoutAnim"
+        component={Tags}
+        options={{title: 'Journals', headerBackTitle: ''}}
+      />
+      <Stack.Screen
+        name="EditTagType"
+        component={EditTagType}
+        options={{title: 'Edit Journal', headerBackTitle: ''}}
+      />
+      <Stack.Screen
+        name="EditFlow"
+        component={EditFlow}
+        options={{
+          title: 'Edit Flow Tags',
+          headerBackTitle: '',
+        }}
+      />
+      <Stack.Screen
+        name="RestUp"
+        component={RestUp}
+        options={{title: 'Rest Up', headerBackTitle: ''}}
+      />
+      <Stack.Screen
+        name="ThreeQ"
+        component={ThreeQ}
+        options={{title: '3 Questions', headerBackTitle: ''}}
+      />
+      <Stack.Screen
+        name="Visibility"
+        component={Visibility}
+        options={({navigation, route}) => ({
+          title: 'Note Type Visibility',
+          headerShown: !(route.params?.locked ?? false),
+        })}
+      />
+      <Stack.Screen
+        name="Font"
+        component={FontEdit}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name="Profile"
+        component={Profile}
+        options={({navigation, route}) => ({
+          title: 'Profile',
+          headerShown: !(route.params?.locked ?? false),
+        })}
+      />
+      <Stack.Screen
+        name="InputPinCode"
+        component={InputPinCode}
+        options={{title: 'Passcode'}}
+      />
+      <Stack.Screen
+        name="FlowJourney"
+        component={FlowJourney}
+        options={{title: 'Flow', headerBackTitle: ''}}
+      />
       <Stack.Screen name="Admin" component={AdminSettings} />
     </Stack.Navigator>
   );

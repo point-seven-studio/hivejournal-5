@@ -17,8 +17,8 @@ import {SettingActions} from '../../../actions';
 // import Tags from '../../../constants/Tags';
 import * as RootNavigation from '../../../navigation/RootNavigation';
 
-const deleteIcon = require('../../../../assets/icons/delete.png');
 const createIcon = require('../../../../assets/icons/plus_orange.png');
+const deleteIcon = require('../../../../assets/icons/delete.png');
 const snSelectStyle = {
   viewContainer: {
     marginLeft: 15,
@@ -42,20 +42,6 @@ for (let i = 0; i <= 10; i++) {
 }
 
 class EditFlow extends React.Component {
-  static navigationOptions = ({navigation}) => {
-    return {
-      title: 'Edit Flow Tags',
-      headerBackTitle: '',
-      headerRight: (
-        <TouchableOpacity
-          onPress={navigation.getParam('onAddTag')}
-          style={{marginRight: 10}}>
-          <Image source={createIcon} style={{width: 30, height: 30}} />
-        </TouchableOpacity>
-      ),
-    };
-  };
-
   constructor(props) {
     super(props);
     let index = props.route.params?.index ?? 0;
@@ -87,9 +73,17 @@ class EditFlow extends React.Component {
   }
 
   componentDidMount() {
-    RootNavigation.setParams({onAddTag: this.onAddTag});
-    const {tags} = this.props;
+    const {tags, navigation} = this.props;
     const {index, positions} = this.state;
+
+    navigation.setOptions({
+      headerRight: (props) => (
+        <TouchableOpacity onPress={this.onAddTag} style={{marginRight: 10}}>
+          <Image source={createIcon} style={{width: 30, height: 30}} />
+        </TouchableOpacity>
+      ),
+    });
+
     let data = tags[index];
     if (typeof data.positions === 'undefined') {
       this._onUpdate('', positions, '');

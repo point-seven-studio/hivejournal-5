@@ -29,10 +29,6 @@ import Colors from '../constants/Colors';
 const logoIcon = require('../../assets/icons/logo.png');
 const auth0 = new Auth0(ApiConstants.getAuthApi());
 class Login extends React.Component {
-  static navigationOptions = {
-    header: null,
-  };
-
   constructor(props) {
     super(props);
     this.state = {

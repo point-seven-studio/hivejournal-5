@@ -16,7 +16,7 @@ import {styles, selectStyle, selectTextInputStyle} from './_styles';
 import Utils from '../../utils';
 
 let SELECT_CLOUDS_MULTIPLIER = [];
-for  (let i = 1; i < 15; i++) {
+for (let i = 1; i < 15; i++) {
   SELECT_CLOUDS_MULTIPLIER.push({label: i.toString(), value: i});
 }
 
@@ -25,13 +25,6 @@ const DATETIME_STYLE = {
 };
 
 class ThreeQ extends React.Component {
-  static navigationOptions = ({navigation}) => {
-    return {
-      title: '3 Questions',
-      headerBackTitle: '',
-    };
-  };
-
   constructor(props) {
     super(props);
 
@@ -49,7 +42,7 @@ class ThreeQ extends React.Component {
     });
   };
 
-  updateLastSaved = saved => {
+  updateLastSaved = (saved) => {
     this.props.setSettings({
       type: 'THREE_THINGS_SAVED',
       value: Utils.toUTC(saved),
@@ -57,16 +50,13 @@ class ThreeQ extends React.Component {
     this.saveLastOverrides();
   };
 
-  onToggle3QOverrides = value => {
+  onToggle3QOverrides = (value) => {
     if (value === true) {
-      let saved = moment()
-        .tz(this.props.location)
-        .subtract(1, 'days')
-        .set({
-          hour: 22,
-          minute: 0,
-          second: 0,
-        });
+      let saved = moment().tz(this.props.location).subtract(1, 'days').set({
+        hour: 22,
+        minute: 0,
+        second: 0,
+      });
 
       this.props.setSettings({
         type: 'THREE_THINGS_SAVED',
@@ -197,7 +187,7 @@ class ThreeQ extends React.Component {
           </View>
           <Switch
             value={threeQJourneyEnabled}
-            onValueChange={value => {
+            onValueChange={(value) => {
               this.props.setSettings({
                 type: '3Q_JOURNEY_ENABLED',
                 value: value,
@@ -212,7 +202,7 @@ class ThreeQ extends React.Component {
           </View>
           <CustomSelector
             value={guide}
-            onValueChange={value => {
+            onValueChange={(value) => {
               this.props.setSettings({type: 'GUIDE', value: value});
             }}
           />
@@ -229,7 +219,7 @@ class ThreeQ extends React.Component {
           </View>
           <Switch
             value={threeQOverridesEnabled}
-            onValueChange={value => {
+            onValueChange={(value) => {
               this.props.setSettings({
                 type: '3Q_OVERRIDES_ENABLED',
                 value: value,
@@ -289,7 +279,7 @@ class ThreeQ extends React.Component {
             customStyles={DATETIME_STYLE}
             date={q3SavePeriod.start}
             disabled={!threeQOverridesEnabled}
-            onDateChange={v => {
+            onDateChange={(v) => {
               this.props.setSettings({
                 type: 'Q3_SAVE_PERIOD',
                 value: {
@@ -316,7 +306,7 @@ class ThreeQ extends React.Component {
             customStyles={DATETIME_STYLE}
             date={q3SavePeriod.end}
             disabled={!threeQOverridesEnabled}
-            onDateChange={v => {
+            onDateChange={(v) => {
               this.props.setSettings({
                 type: 'Q3_SAVE_PERIOD',
                 value: {
@@ -343,7 +333,7 @@ class ThreeQ extends React.Component {
               !threeQOverridesEnabled && styles.readOnly,
             ]}
             editable={threeQOverridesEnabled}
-            onChangeText={v => {
+            onChangeText={(v) => {
               this.props.setSettings({type: 'SNOOZE_TIME', value: v});
               this.saveLastOverrides();
             }}
@@ -364,7 +354,7 @@ class ThreeQ extends React.Component {
               !threeQOverridesEnabled && styles.readOnly,
             ]}
             editable={threeQOverridesEnabled}
-            onChangeText={v => {
+            onChangeText={(v) => {
               this.props.setSettings({type: 'CLOUDS_START_TIME', value: v});
               this.saveLastOverrides();
             }}
@@ -382,7 +372,7 @@ class ThreeQ extends React.Component {
               disabled={!threeQOverridesEnabled}
               placeholder={{}}
               items={SELECT_CLOUDS_MULTIPLIER}
-              onValueChange={value => {
+              onValueChange={(value) => {
                 this.props.setSettings({
                   type: 'CLOUDS_MULTIPLIER',
                   value: value,
@@ -404,7 +394,7 @@ class ThreeQ extends React.Component {
   }
 }
 
-const mapStateToProps = state => {
+const mapStateToProps = (state) => {
   return {
     location: state.SettingReducer.location,
     cloudsMultiplier: state.SettingReducer.cloudsMultiplier,
@@ -419,14 +409,11 @@ const mapStateToProps = state => {
   };
 };
 
-const mapDispatchToProps = dispatch => {
+const mapDispatchToProps = (dispatch) => {
   return {
-    setSettings: req =>
+    setSettings: (req) =>
       dispatch(SettingActions.setSettings(req.type, req.value)),
   };
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(ThreeQ);
+export default connect(mapStateToProps, mapDispatchToProps)(ThreeQ);

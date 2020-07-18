@@ -41,10 +41,6 @@ import * as RootNavigation from '../../navigation/RootNavigation';
 const clouds_bg = require('../../../assets/images/clouds.png');
 
 class StreamScreen extends React.Component {
-  static navigationOptions = {
-    header: null,
-  };
-
   constructor(props) {
     super(props);
     this.state = this.initialState;

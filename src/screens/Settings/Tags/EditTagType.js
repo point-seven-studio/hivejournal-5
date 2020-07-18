@@ -21,13 +21,6 @@ import * as RootNavigation from '../../../navigation/RootNavigation';
 // const deleteIcon = require('../../../../assets/icons/delete.png');
 
 class EditTagType extends React.Component {
-  static navigationOptions = () => {
-    return {
-      title: 'Edit Journal',
-      headerBackTitle: '',
-    };
-  };
-
   constructor(props) {
     super(props);
 

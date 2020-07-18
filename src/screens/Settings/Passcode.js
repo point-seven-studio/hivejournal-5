@@ -29,16 +29,6 @@ const SELECT_AFTER = [
 ];
 
 class Postcode extends React.Component {
-  static navigationOptions = ({navigation}) => {
-    let opts = {
-      title: 'Passcode',
-    };
-    if (navigation.getParam('locked')) {
-      opts.header = null;
-    }
-    return opts;
-  };
-
   constructor(props) {
     super(props);
     this.state = {

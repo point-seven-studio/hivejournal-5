@@ -74,17 +74,6 @@ const snSelectStyle = {
 };
 
 class SettingsScreen extends React.Component {
-  static navigationOptions = ({navigation}) => {
-    let opts = {
-      headerBackTitle: '',
-      title: 'Settings',
-    };
-    if (!navigation.getParam('accessToken') || navigation.getParam('locked')) {
-      opts.header = null;
-    }
-    return opts;
-  };
-
   constructor(props) {
     super(props);
 
@@ -266,10 +255,19 @@ class SettingsScreen extends React.Component {
 
   componentDidMount() {
     this.mounted = true;
-    RootNavigation.setParams({
+
+    const {navigation, route} = this.props;
+    navigation.setParams({
       accessToken: this.props.accessToken,
       locked: this.props.passcode.locked && this.props.passcode.enabled,
     });
+
+    navigation.setOptions({
+      headerShown:
+        (route.params?.accessToken ?? false) &&
+        !(route.params?.locked ?? false),
+    });
+
     this._checkIfAdmin();
 
     global.eventEmitter.addListener('CREATE_JOURNAL', () => {

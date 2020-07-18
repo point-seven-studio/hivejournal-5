@@ -6,10 +6,6 @@ import {SettingActions} from '../../actions';
 import * as RootNavigation from '../../navigation/RootNavigation';
 
 class InputPinCode extends React.Component {
-  static navigationOptions = {
-    title: 'Passcode',
-  };
-
   constructor(props) {
     super(props);
     this.state = {

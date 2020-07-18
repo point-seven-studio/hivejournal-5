@@ -45,13 +45,6 @@ SettingConstants.FLOW_DESCRIPTION_PACKS.forEach((e, i) => {
 });
 
 class FlowJourney extends React.Component {
-  static navigationOptions = ({navigation}) => {
-    return {
-      title: 'Flow',
-      headerBackTitle: '',
-    };
-  };
-
   constructor(props) {
     super(props);
 

@@ -22,10 +22,6 @@ import LoadingOverlay from '../../../widgets/LoadingOverlay';
 const closeIcon = require('../../../../assets/icons/glyph_close_32x32.png');
 
 export default class NoteModal extends React.Component {
-  static navigationOptions = {
-    header: null,
-  };
-
   constructor(props) {
     super(props);
     this.state = {

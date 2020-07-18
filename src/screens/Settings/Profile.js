@@ -12,16 +12,6 @@ import * as RootNavigation from '../../navigation/RootNavigation';
 const avatarIcon = require('../../../assets/icons/avatar.png');
 
 class Profile extends React.Component {
-  static navigationOptions = ({navigation}) => {
-    let opts = {
-      title: 'Profile',
-    };
-    if (navigation.getParam('locked')) {
-      opts.header = null;
-    }
-    return opts;
-  };
-
   componentWillReceiveProps(nextProps) {
     if (this.props.passcode !== nextProps.passcode) {
       RootNavigation.setParams({

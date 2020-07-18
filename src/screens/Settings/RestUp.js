@@ -28,13 +28,6 @@ for (i = 6; i <= 10; i++) {
 }
 
 class RestUp extends React.Component {
-  static navigationOptions = ({navigation}) => {
-    return {
-      title: 'Rest Up',
-      headerBackTitle: '',
-    };
-  };
-
   constructor(props) {
     super(props);
     this.state = {
@@ -67,7 +60,7 @@ class RestUp extends React.Component {
           <View>
             <Switch
               value={restUpJourney.enabled}
-              onValueChange={v => {
+              onValueChange={(v) => {
                 this._setValue('enabled', v);
               }}
             />
@@ -93,7 +86,7 @@ class RestUp extends React.Component {
           <RNPickerSelect
             placeholder={{}}
             items={SELECT_CHECK_INS}
-            onValueChange={v => {
+            onValueChange={(v) => {
               this._setValue('checkInAt', v);
             }}
             style={selectStyle}
@@ -112,7 +105,7 @@ class RestUp extends React.Component {
           </View>
           <CustomSelector
             value={restUpJourney.guide}
-            onValueChange={v => {
+            onValueChange={(v) => {
               this._setValue('guide', v);
             }}
           />
@@ -126,7 +119,7 @@ class RestUp extends React.Component {
             placeholder={{}}
             items={SELECT_SLEEP_AMOUNTS}
             value={restUpJourney.sleepAmount}
-            onValueChange={v => {
+            onValueChange={(v) => {
               this._setValue('sleepAmount', v);
             }}
             style={selectStyle}
@@ -154,7 +147,7 @@ class RestUp extends React.Component {
             showIcon={false}
             customStyles={DATETIME_STYLE}
             date={restUpJourney.wakeTime}
-            onDateChange={v => {
+            onDateChange={(v) => {
               console.log(v);
               this._setValue('wakeTime', v);
             }}
@@ -181,20 +174,17 @@ class RestUp extends React.Component {
   }
 }
 
-const mapStateToProps = state => {
+const mapStateToProps = (state) => {
   return {
     restUpJourney: state.SettingReducer.restUpJourney,
   };
 };
 
-const mapDispatchToProps = dispatch => {
+const mapDispatchToProps = (dispatch) => {
   return {
-    setSettings: req =>
+    setSettings: (req) =>
       dispatch(SettingActions.setSettings(req.type, req.value)),
   };
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(RestUp);
+export default connect(mapStateToProps, mapDispatchToProps)(RestUp);

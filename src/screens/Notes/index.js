@@ -59,10 +59,6 @@ const closeIcon = require('../../../assets/icons/circle-plus.png');
 const soundFileIcon = require('../../../assets/icons/sound-file_icon.png');
 
 class NotesScreen extends React.Component {
-  static navigationOptions = {
-    header: null,
-  };
-
   constructor(props) {
     super(props);
 

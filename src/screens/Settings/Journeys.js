@@ -19,18 +19,6 @@ const lockIcon = require('../../../assets/icons/lock_b.png');
 const flowBgImg = require('../../../assets/images/flow_background_full.jpg');
 
 class Journeys extends React.Component {
-  static navigationOptions = ({navigation}) => {
-    return {
-      title: 'Journeys',
-      headerStyle: {
-        backgroundColor: '#606060',
-      },
-      headerBackTitle: '',
-      headerTintColor: '#a5a0a1',
-      headerTitleColor: '#a5a0a1',
-    };
-  };
-
   _setValue = (field, value) => {
     const {restUpJourney} = this.props;
     let data = JSON.parse(JSON.stringify(restUpJourney));
@@ -61,7 +49,7 @@ class Journeys extends React.Component {
               <Switch
                 value={restUpJourney.enabled}
                 style={{transform: [{scaleX: 0.8}, {scaleY: 0.8}]}}
-                onValueChange={v => {
+                onValueChange={(v) => {
                   this._setValue('enabled', v);
                 }}
               />
@@ -88,7 +76,8 @@ class Journeys extends React.Component {
           </View>
 
           <View style={styles.journeyImgRow}>
-            <TouchableOpacity onPress={() => navigation.navigate('FlowJourney')}>
+            <TouchableOpacity
+              onPress={() => navigation.navigate('FlowJourney')}>
               <Image source={flowBgImg} style={styles.journeyImg} />
             </TouchableOpacity>
             <View style={styles.journeyRowFooter}>
@@ -96,7 +85,7 @@ class Journeys extends React.Component {
               <Switch
                 value={flowJourney.enabled}
                 style={{transform: [{scaleX: 0.8}, {scaleY: 0.8}]}}
-                onValueChange={v => {
+                onValueChange={(v) => {
                   let data = JSON.parse(JSON.stringify(flowJourney));
                   data.enabled = v;
                   if (v === true) {
@@ -108,7 +97,9 @@ class Journeys extends React.Component {
                   console.log(data);
                   this.props.setSettings({type: 'FLOW_JOURNEY', value: data});
                   setTimeout(() => {
-                    global.eventEmitter.emit('TOGGLE_FLOW_JOURNEY', {enabled: v});
+                    global.eventEmitter.emit('TOGGLE_FLOW_JOURNEY', {
+                      enabled: v,
+                    });
                   }, 500);
                 }}
               />
@@ -127,7 +118,7 @@ class Journeys extends React.Component {
               <Switch
                 value={threeQJourneyEnabled}
                 style={{transform: [{scaleX: 0.8}, {scaleY: 0.8}]}}
-                onValueChange={v => {
+                onValueChange={(v) => {
                   this.props.setSettings({
                     type: '3Q_JOURNEY_ENABLED',
                     value: v,
@@ -142,7 +133,7 @@ class Journeys extends React.Component {
   }
 }
 
-const mapStateToProps = state => {
+const mapStateToProps = (state) => {
   return {
     restUpJourney: state.SettingReducer.restUpJourney,
     threeQJourneyEnabled: state.SettingReducer.threeQJourneyEnabled,
@@ -152,14 +143,11 @@ const mapStateToProps = state => {
   };
 };
 
-const mapDispatchToProps = dispatch => {
+const mapDispatchToProps = (dispatch) => {
   return {
-    setSettings: req =>
+    setSettings: (req) =>
       dispatch(SettingActions.setSettings(req.type, req.value)),
   };
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(Journeys);
+export default connect(mapStateToProps, mapDispatchToProps)(Journeys);
