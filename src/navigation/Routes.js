@@ -42,6 +42,7 @@ import InitialScreen from '../screens/InitialScreen';
 import Colors from '../constants/Colors';
 import {navigationRef} from './RootNavigation';
 import * as RootNavigation from './RootNavigation';
+import Utils from '../utils';
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -228,7 +229,12 @@ function TabScreen() {
         tabStyle: {
           borderRightWidth: 0,
           borderRightColor: '#BDBDBD',
-          marginTop: RootNavigation.getVisibleFooter() ? -30 : 30,
+          marginTop:
+            Utils.getInsetBottom() === 0
+              ? 0
+              : RootNavigation.getVisibleFooter()
+              ? -30
+              : 30,
         },
       }}
       screenOptions={({route}) => ({

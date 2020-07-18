@@ -255,7 +255,8 @@ export default class FooterTrigger extends React.Component {
         <View
           style={[
             styles.container,
-            RootNavigation.getVisibleFooter() && {paddingBottom: 40},
+            Utils.getInsetBottom() > 0 &&
+              RootNavigation.getVisibleFooter() && {paddingBottom: 40},
           ]}>
           <View style={{width: 100}}>
             {screen === 'stream' && (
