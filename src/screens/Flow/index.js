@@ -540,8 +540,8 @@ class FlowScreen extends React.Component {
 
     return (
       <Locker {...this.props}>
-        <SafeAreaView style={styles.screen}>
-          <View style={styles.container}>
+        <SafeAreaView style={[styles.screen]}>
+          <View style={[styles.container]}>
             <LoadingOverlay loading={loading} />
             <View style={styles.padArea} />
 

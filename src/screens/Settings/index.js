@@ -18,7 +18,6 @@ import {
   getShortcuts,
   donateShortcut,
 } from 'react-native-siri-shortcut';
-import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import AsyncStorage from '@react-native-community/async-storage';
 import VersionNumber from 'react-native-version-number';
 import axios from 'axios';

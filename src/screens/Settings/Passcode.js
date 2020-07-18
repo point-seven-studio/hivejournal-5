@@ -1,8 +1,14 @@
 /* eslint-disable react-native/no-inline-styles */
 import React from 'react';
 import {connect} from 'react-redux';
-import {StatusBar, Text, View, Switch, TouchableOpacity} from 'react-native';
-import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
+import {
+  StatusBar,
+  Text,
+  View,
+  Switch,
+  TouchableOpacity,
+  ScrollView,
+} from 'react-native';
 import {Chevron} from 'react-native-shapes';
 import RNPickerSelect from 'react-native-picker-select';
 import Icon from 'react-native-vector-icons/AntDesign';
@@ -86,9 +92,7 @@ class Postcode extends React.Component {
 
     return (
       <Locker {...this.props}>
-        <KeyboardAwareScrollView
-          style={{flex: 1}}
-          enableResetScrollToCoords={true}>
+        <ScrollView style={{flex: 1, backgroundColor: 'white'}}>
           <StatusBar backgroundColor="blue" barStyle="light-content" />
           <LoadingOverlay loading={loading} />
           <View style={{flex: 1}}>
@@ -173,7 +177,7 @@ class Postcode extends React.Component {
               )}
             </View>
           </View>
-        </KeyboardAwareScrollView>
+        </ScrollView>
       </Locker>
     );
   }

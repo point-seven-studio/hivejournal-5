@@ -139,6 +139,7 @@ function TabScreen() {
         tabStyle: {
           borderRightWidth: 0,
           borderRightColor: '#BDBDBD',
+          marginTop: RootNavigation.getVisibleFooter() ? -30 : 30,
         },
       }}
       screenOptions={({route}) => ({

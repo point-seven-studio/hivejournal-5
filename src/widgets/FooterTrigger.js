@@ -252,7 +252,11 @@ export default class FooterTrigger extends React.Component {
             )}
           </View>
         )}
-        <View style={styles.container}>
+        <View
+          style={[
+            styles.container,
+            RootNavigation.getVisibleFooter() && {paddingBottom: 40},
+          ]}>
           <View style={{width: 100}}>
             {screen === 'stream' && (
               <TouchableOpacity

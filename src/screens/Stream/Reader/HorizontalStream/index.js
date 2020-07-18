@@ -291,7 +291,8 @@ export default class HorizontalStream extends React.Component {
       <View
         style={[
           {
-            top: Utils.nativeBaseDoesHeaderCorrectlyAlready() ? -45 : 0,
+            // top: Utils.nativeBaseDoesHeaderCorrectlyAlready() ? -45 : 0,
+            top: 0,
           },
           styles.otherNoteModal,
           {
