@@ -152,8 +152,10 @@ NSArray *tableNotData;
   NSString *noteTagsText = @"";
   NSArray *noteTags = [note objectForKey:@"note_tags"];
   BOOL isCompleted = [[note objectForKey:@"completed"] boolValue];
-  if(noteTags != nil && noteTags.count > 0) {
-    noteTagsText = [NSString stringWithFormat:@"#%@", [noteTags componentsJoinedByString:@" #"]];
+  if(noteTags != (id)[NSNull null]) {
+    if([noteTags count] > 0) {
+      noteTagsText = [NSString stringWithFormat:@"#%@", [noteTags componentsJoinedByString:@" #"]];
+    }
   }
 
   if(indexPath.section == 0) {

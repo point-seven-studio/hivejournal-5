@@ -110,10 +110,13 @@ function SettingsStackScreen() {
       <Stack.Screen
         name="Settings"
         component={SettingsScreen}
-        options={{
+        ions={({navigation, route}) => ({
           headerBackTitle: '',
           title: 'Settings',
-        }}
+          headerShown:
+            (route.params?.accessToken ?? false) &&
+            !(route.params?.locked ?? false),
+        })}
       />
       <Stack.Screen
         name="Passcode"

@@ -256,16 +256,10 @@ class SettingsScreen extends React.Component {
   componentDidMount() {
     this.mounted = true;
 
-    const {navigation, route} = this.props;
+    const {navigation, route, accessToken, passcode} = this.props;
     navigation.setParams({
-      accessToken: this.props.accessToken,
-      locked: this.props.passcode.locked && this.props.passcode.enabled,
-    });
-
-    navigation.setOptions({
-      headerShown:
-        (route.params?.accessToken ?? false) &&
-        !(route.params?.locked ?? false),
+      accessToken,
+      locked: passcode.locked && passcode.enabled,
     });
 
     this._checkIfAdmin();
@@ -274,7 +268,7 @@ class SettingsScreen extends React.Component {
       this.props.navigation.navigate('TagsWithoutAnim', {isCreating: true});
     });
 
-    if ((this.props.route.params?.logout ?? false) === true) {
+    if ((route.params?.logout ?? false) === true) {
       this.handleLogOut();
     }
 
