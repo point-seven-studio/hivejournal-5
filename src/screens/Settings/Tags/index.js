@@ -391,6 +391,7 @@ class Tags extends React.Component {
     return (
       <SafeAreaView>
         <ScrollView
+          style={styles.whiteBG}
           ref={(ref) => (this.scrollView = ref)}
           onContentSizeChange={this.onContentSizeChange}>
           <View style={styles.categoriesView}>

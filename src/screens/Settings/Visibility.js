@@ -54,7 +54,7 @@ class Visibility extends React.Component {
 
     return (
       <Locker {...this.props}>
-        <ScrollView style={{width: '100%'}}>
+        <ScrollView style={{width: '100%', backgroundColor: 'white'}}>
           {/* <View style={styles.sectionHeader}>
             <Text style={styles.sectionHeaderText}>Note Type Visibility</Text>
           </View>         */}
