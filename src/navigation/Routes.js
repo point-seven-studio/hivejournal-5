@@ -110,7 +110,7 @@ function SettingsStackScreen() {
       <Stack.Screen
         name="Settings"
         component={SettingsScreen}
-        ions={({navigation, route}) => ({
+        options={({navigation, route}) => ({
           headerBackTitle: '',
           title: 'Settings',
           headerShown:
@@ -225,19 +225,14 @@ function TabScreen() {
         activeTintColor: Colors.scheme.blue,
         style: {
           backgroundColor: Colors.scheme.black,
-          height: 48,
+          // height: 48,
           borderTopWidth: 0.001,
           borderTopColor: '#CACACA',
+          marginBottom: RootNavigation.getVisibleFooter() ? 0 : -100,
         },
         tabStyle: {
           borderRightWidth: 0,
           borderRightColor: '#BDBDBD',
-          marginTop:
-            Utils.getInsetBottom() === 0
-              ? 0
-              : RootNavigation.getVisibleFooter()
-              ? -30
-              : 30,
         },
       }}
       screenOptions={({route}) => ({
