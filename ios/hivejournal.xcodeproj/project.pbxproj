@@ -51,7 +51,6 @@
 		D730C8C424C016E500168533 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = D730C8B324C015AE00168533 /* Logger.swift */; };
 		D730C8CD24C0174D00168533 /* IntentModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = D730C8CB24C0174C00168533 /* IntentModule.swift */; };
 		D730C8CE24C0174D00168533 /* IntentBridge.m in Sources */ = {isa = PBXBuildFile; fileRef = D730C8CC24C0174D00168533 /* IntentBridge.m */; };
-		D730C8D224C017A200168533 /* logo.png in Resources */ = {isa = PBXBuildFile; fileRef = D730C8D024C017A200168533 /* logo.png */; };
 		D730C8D424C0182200168533 /* Swift.swift in Sources */ = {isa = PBXBuildFile; fileRef = D730C8D324C0182200168533 /* Swift.swift */; };
 		D730C8E224C0243900168533 /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D730C8E124C0243900168533 /* CoreData.framework */; };
 		D730C8E424C0244900168533 /* PassKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D730C8E324C0244800168533 /* PassKit.framework */; };
@@ -75,7 +74,6 @@
 		D7995ABA24BC9A5300F20BE9 /* TodayViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = D7995AB924BC9A5300F20BE9 /* TodayViewController.m */; };
 		D7995ABD24BC9A5300F20BE9 /* MainInterface.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D7995ABB24BC9A5300F20BE9 /* MainInterface.storyboard */; };
 		D7995AC124BC9A5400F20BE9 /* TodayWidgetExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = D7995AB424BC9A5300F20BE9 /* TodayWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		D7BDC5BF24BCB31D00E42E0D /* app_logo.png in Resources */ = {isa = PBXBuildFile; fileRef = D7BDC5BE24BCB31D00E42E0D /* app_logo.png */; };
 		E9439E06B8576049FDF87495 /* libPods-hivejournal-tvOSTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C972E4D0A434335F5C902956 /* libPods-hivejournal-tvOSTests.a */; };
 		FA50480C9B025F46B6ED5CCE /* libPods-hivejournal.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 1C4B77809DDCA45369F25D5F /* libPods-hivejournal.a */; };
 /* End PBXBuildFile section */
@@ -209,7 +207,6 @@
 		D730C8B324C015AE00168533 /* Logger.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
 		D730C8CB24C0174C00168533 /* IntentModule.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = IntentModule.swift; sourceTree = "<group>"; };
 		D730C8CC24C0174D00168533 /* IntentBridge.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = IntentBridge.m; sourceTree = "<group>"; };
-		D730C8D024C017A200168533 /* logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = logo.png; path = ../assets/icons/logo.png; sourceTree = "<group>"; };
 		D730C8D324C0182200168533 /* Swift.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Swift.swift; sourceTree = "<group>"; };
 		D730C8DB24C01CDB00168533 /* hivejournal-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "hivejournal-Bridging-Header.h"; sourceTree = "<group>"; };
 		D730C8E124C0243900168533 /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
@@ -235,7 +232,6 @@
 		D7995AB924BC9A5300F20BE9 /* TodayViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TodayViewController.m; sourceTree = "<group>"; };
 		D7995ABC24BC9A5300F20BE9 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/MainInterface.storyboard; sourceTree = "<group>"; };
 		D7995ABE24BC9A5300F20BE9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		D7BDC5BE24BCB31D00E42E0D /* app_logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = app_logo.png; sourceTree = "<group>"; };
 		DAB1E3C0C74847AF950BC791 /* Octicons.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = Octicons.ttf; path = "../node_modules/react-native-vector-icons/Fonts/Octicons.ttf"; sourceTree = "<group>"; };
 		E5C2D35D2ED608067803CF6A /* Pods-hivejournal-hivejournalTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-hivejournal-hivejournalTests.debug.xcconfig"; path = "Target Support Files/Pods-hivejournal-hivejournalTests/Pods-hivejournal-hivejournalTests.debug.xcconfig"; sourceTree = "<group>"; };
 		E643EABD20674FA0B2F8CA06 /* PremiumUltra1.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = PremiumUltra1.ttf; path = ../assets/fonts/PremiumUltra1.ttf; sourceTree = "<group>"; };
@@ -334,8 +330,6 @@
 				13B07FB01A68108700A75B9A /* AppDelegate.m */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
-				D7BDC5BE24BCB31D00E42E0D /* app_logo.png */,
-				D730C8D024C017A200168533 /* logo.png */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
 				D730C8CC24C0174D00168533 /* IntentBridge.m */,
 				D730C8CB24C0174C00168533 /* IntentModule.swift */,
@@ -785,7 +779,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				D7BDC5BF24BCB31D00E42E0D /* app_logo.png in Resources */,
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				D7995AAE24BC964C00F20BE9 /* GoogleService-Info.plist in Resources */,
@@ -797,7 +790,6 @@
 				73E8B1E180D147B5B6F9B363 /* PremiumUltra4.ttf in Resources */,
 				B2D3F47290E44EFB977D29C6 /* PremiumUltra5.ttf in Resources */,
 				A8BE1CDFF1BB48A6B887D93D /* SpecialElite-Regular.ttf in Resources */,
-				D730C8D224C017A200168533 /* logo.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

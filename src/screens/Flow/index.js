@@ -147,7 +147,11 @@ class FlowScreen extends React.Component {
                     style={{flex: 1, marginRight: 30, backgroundColor: '#ccc'}}
                   />
                 </View>
-                <View style={{position: 'relative', width: '100%'}}>
+                <View
+                  style={{
+                    position: 'relative',
+                    width: '100%',
+                  }}>
                   <Image
                     source={hex1}
                     style={[styles.hexIcon, {marginLeft: -30}]}
@@ -396,12 +400,9 @@ class FlowScreen extends React.Component {
                         });
 
                         setTimeout(() => {
-                          this.props.screenProps.emit(
-                            'TOGGLE_FLOW_JOURNEY',
-                            {},
-                          );
+                          global.eventEmitter.emit('TOGGLE_FLOW_JOURNEY', {});
                         }, 500);
-                        this.props.screenProps.emit('SAVED_FLOW', {});
+                        global.eventEmitter.emit('SAVED_FLOW', {});
                       }
                     },
                   );

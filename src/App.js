@@ -118,7 +118,7 @@ export default class Root extends React.Component {
     return (
       <ErrorBoundary FallbackComponent={CustomFallback}>
         <Provider store={store}>
-          <AppNavigator screenProps={this.eventEmitter} />
+          <AppNavigator />
         </Provider>
       </ErrorBoundary>
     );
