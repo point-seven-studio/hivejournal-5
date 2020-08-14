@@ -1286,7 +1286,7 @@
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = hivejournal/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 1.41034;
+				MARKETING_VERSION = 1.41035;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -1314,7 +1314,7 @@
 				DEVELOPMENT_TEAM = LHDH3JV28N;
 				INFOPLIST_FILE = hivejournal/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 1.41034;
+				MARKETING_VERSION = 1.41035;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
