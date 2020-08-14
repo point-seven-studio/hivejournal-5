@@ -1219,6 +1219,7 @@ class NotesScreen extends React.Component {
   };
 
   onSelectPhoto = (url) => {
+    console.log('**** select photo *** ', url);
     this.setState({
       selectedPhoto: url,
     });
@@ -1402,7 +1403,10 @@ class NotesScreen extends React.Component {
                       }}>
                       <TouchableOpacity
                         onPress={this.onToggleImage}
-                        style={{alignSelf: 'center', marginHorizontal: 5}}>
+                        style={{
+                          alignSelf: 'center',
+                          marginHorizontal: 5,
+                        }}>
                         {selectedPhoto && (
                           <ImageProgress
                             source={{uri: selectedPhoto}}
