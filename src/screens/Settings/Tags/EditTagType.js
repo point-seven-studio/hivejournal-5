@@ -10,11 +10,11 @@ import {
   KeyboardAvoidingView,
   Switch,
 } from 'react-native';
-import {connect} from 'react-redux';
-import {Chevron} from 'react-native-shapes';
+import { connect } from 'react-redux';
+import { Chevron } from 'react-native-shapes';
 import RNPickerSelect from 'react-native-picker-select';
-import {styles, selectStyle, selectTextInputStyle} from '../_styles';
-import {SettingActions} from '../../../actions';
+import { styles, selectStyle, selectTextInputStyle } from '../_styles';
+import { SettingActions } from '../../../actions';
 import Tags from '../../../constants/Tags';
 import SelectOthers from '../Tags/SelectOthers';
 import * as RootNavigation from '../../../navigation/RootNavigation';
@@ -95,14 +95,14 @@ class EditTagType extends React.Component {
   }
 
   toggleCheckBox = (index) => {
-    const {tags} = this.props;
+    const { tags } = this.props;
     let data = JSON.parse(JSON.stringify(tags));
     data[index].used = !data[index].used;
-    this.props.setSettings({type: 'TAGS', value: data});
+    this.props.setSettings({ type: 'TAGS', value: data });
   };
 
   handleSave = () => {
-    const {tags, navigation, selected} = this.props;
+    const { tags, navigation, selected } = this.props;
     const {
       short,
       childTags,
@@ -119,7 +119,7 @@ class EditTagType extends React.Component {
       noteLocked,
     } = this.state;
     if (!short || !type) {
-      Alert.alert('Error', 'All fields should be required.');
+      Alert.alert('Error', 'Journal Name and Short Name are required.');
       return;
     }
 
@@ -133,8 +133,9 @@ class EditTagType extends React.Component {
         index = selected;
       } else {
         // create
+        // tags: childTags.split(' '),
         data.push({
-          tags: childTags.split(' '),
+          tags: childTags,
           short,
           category,
           used,
@@ -168,7 +169,7 @@ class EditTagType extends React.Component {
     }
 
     console.log(index, data);
-    this.props.setSettings({type: 'TAGS', value: data});
+    this.props.setSettings({ type: 'TAGS', value: data });
     if (isModal) {
       this.props.onClose();
     } else {
@@ -183,7 +184,7 @@ class EditTagType extends React.Component {
   };
 
   onDeleteTag = (index) => {
-    const {childTags} = this.state;
+    const { childTags } = this.state;
     let tags = JSON.parse(JSON.stringify(childTags));
     tags.splice(index, 1);
     this.setState({
@@ -192,7 +193,7 @@ class EditTagType extends React.Component {
   };
 
   onSubmitEditing = () => {
-    const {tag, childTags} = this.state;
+    const { tag, childTags } = this.state;
     if (tag) {
       let tags = JSON.parse(JSON.stringify(childTags));
       tags.push(tag);
@@ -204,7 +205,7 @@ class EditTagType extends React.Component {
   };
 
   onSelectBackground = (v) => {
-    const {index} = this.state;
+    const { index } = this.state;
     const journal = index >= 0 ? this.props.tags[index] : null;
     if (journal) {
       this.onSetValue('background', v /*journal.background === v ? -1 : v*/);
@@ -216,13 +217,13 @@ class EditTagType extends React.Component {
   };
 
   onSelectCover = (coverIndex) => {
-    const {index} = this.state;
+    const { index } = this.state;
     if (index >= 0) {
-      const {tags} = this.props;
+      const { tags } = this.props;
       let data = JSON.parse(JSON.stringify(tags));
       data[index].cover = coverIndex;
       data[index].option = -1;
-      this.props.setSettings({type: 'TAGS', value: data});
+      this.props.setSettings({ type: 'TAGS', value: data });
     } else {
       this.setState({
         cover: coverIndex,
@@ -231,31 +232,31 @@ class EditTagType extends React.Component {
   };
 
   onSetValue = (type, value) => {
-    const {index} = this.state;
+    const { index } = this.state;
     if (index >= 0) {
-      const {tags} = this.props;
+      const { tags } = this.props;
       let data = JSON.parse(JSON.stringify(tags));
       data[index][type] = value;
-      this.props.setSettings({type: 'TAGS', value: data});
+      this.props.setSettings({ type: 'TAGS', value: data });
     } else {
-      let state = {...this.state};
+      let state = { ...this.state };
       state[type] = value;
       this.setState(state);
     }
   };
 
   onToggleLocked = (v) => {
-    this.setState({locked: v});
+    this.setState({ locked: v });
     this.onSetValue('locked', v);
   };
 
   onToggleNoteLocked = (v) => {
-    this.setState({noteLocked: v});
+    this.setState({ noteLocked: v });
     this.onSetValue('noteLocked', v);
   };
 
   goPasscode = () => {
-    const {navigation} = this.props;
+    const { navigation } = this.props;
     const isModal = typeof navigation === 'undefined';
     if (isModal) {
       RootNavigation.navigate('Settings');
@@ -284,7 +285,7 @@ class EditTagType extends React.Component {
       locked,
       noteLocked,
     } = this.state;
-    const {streamFont, tags, passcode} = this.props;
+    const { streamFont, tags, passcode } = this.props;
     const journal = index >= 0 ? tags[index] : null;
     let newOne = null;
     if (!journal) {
@@ -299,11 +300,11 @@ class EditTagType extends React.Component {
 
     return (
       <KeyboardAvoidingView
-        style={{flex: 1, backgroundColor: 'white'}}
+        style={{ flex: 1, backgroundColor: 'white' }}
         behavior="padding"
         enabled>
         {typeof this.props.navigation === 'undefined' && (
-          <View style={{marginTop: 30, marginBottom: 15}}>
+          <View style={{ marginTop: 30, marginBottom: 15 }}>
             <Text
               style={{
                 textAlign: 'center',
@@ -315,17 +316,17 @@ class EditTagType extends React.Component {
             </Text>
           </View>
         )}
-        <ScrollView style={{flex: 1}}>
-          <View style={[styles.row, {marginTop: 2}]}>
-            <View style={{width: 100}}>
+        <ScrollView style={{ flex: 1 }}>
+          <View style={[styles.row, { marginTop: 2 }]}>
+            <View style={{ width: 100 }}>
               <Text style={styles.labelText}>Category</Text>
             </View>
-            <View style={{borderWidth: 1, borderColor: '#666'}}>
+            <View style={{ borderWidth: 1, borderColor: '#666' }}>
               <RNPickerSelect
                 placeholder={{}}
                 items={this.categories}
                 onValueChange={(value) => {
-                  this.setState({category: value});
+                  this.setState({ category: value });
                 }}
                 value={category}
                 style={selectStyle}
@@ -337,42 +338,20 @@ class EditTagType extends React.Component {
               />
             </View>
           </View>
-          <View>
-            <View style={{marginHorizontal: 20, marginTop: 10}}>
-              <Text style={[styles.labelText, {fontFamily: 'PremiumUltra5'}]}>
-                "Journal Short Name" (To use when creating a note in this
-                journal via text message or the web)
+
+          <View style={[styles.row, { alignItems: 'flex-start' }]}>
+            <View style={{ marginTop: 5 }}>
+              <Text style={styles.labelText}>
+                Journal Name
+                <Text style={{ color: 'red' }}>*</Text>
               </Text>
             </View>
-            <View style={[styles.row, {marginVertical: 0}]}>
-              <View style={styles.labelText} />
-              <View style={{width: 70}}>
-                <TextInput
-                  style={[
-                    styles.snoozeText,
-                    {width: 60, textAlign: 'left'},
-                    required === true && {backgroundColor: '#efefef'},
-                  ]}
-                  value={short}
-                  maxLength={10}
-                  editable={required === false || index === -1}
-                  autoCapitalize="none"
-                  onChangeText={(v) => this.onChangeValue('short', v)}
-                />
-              </View>
-              <Text style={styles.exampleText}>Example: "Dream"</Text>
-            </View>
-          </View>
-          <View style={[styles.row, {alignItems: 'flex-start'}]}>
-            <View style={{marginTop: 5}}>
-              <Text style={styles.labelText}>Journal Name</Text>
-            </View>
-            <View style={{flex: 1}}>
+            <View style={{ flex: 1 }}>
               <TextInput
                 style={[
                   styles.snoozeText,
-                  {width: '100%', textAlign: 'left'},
-                  required === true && {backgroundColor: '#efefef'},
+                  { width: '100%', textAlign: 'left' },
+                  required === true && { backgroundColor: '#efefef' },
                 ]}
                 value={type}
                 editable={required === false || index === -1}
@@ -384,17 +363,55 @@ class EditTagType extends React.Component {
               </Text>
             </View>
           </View>
+
           <View>
-            <View style={{marginHorizontal: 20, marginTop: 10}}>
-              <Text style={[styles.labelText, {fontFamily: 'PremiumUltra5'}]}>
-                Show these tags to quick-tap from notes in this journal
-              </Text>
-            </View>
-            <View style={[styles.row, {alignItems: 'flex-start'}]}>
-              <View style={{marginTop: 5, width: 100}}>
-                <Text style={styles.labelText}>Journal</Text>
+            <View style={[styles.row, { marginVertical: 0, borderBottomWidth: 0 }]}>
+              {/* <View style={styles.labelText} /> */}
+
+              <View style={{ marginTop: 5 }}>
+                <Text style={styles.labelText}>
+                  Short Name
+                  <Text style={{ color: 'red' }}>*</Text>
+                </Text>
               </View>
-              <View style={{flex: 1}}>
+
+              <View style={{ width: 70 }}>
+                <TextInput
+                  style={[
+                    styles.snoozeText,
+                    { width: 60, textAlign: 'left' },
+                    required === true && { backgroundColor: '#efefef' },
+                  ]}
+                  value={short}
+                  maxLength={10}
+                  editable={required === false || index === -1}
+                  autoCapitalize="none"
+                  onChangeText={(v) => this.onChangeValue('short', v)}
+                />
+              </View>
+              <Text style={styles.exampleText}>Example: "Dream"</Text>
+              {/* <View style={{ marginHorizontal: 20, marginTop: 10 }}> */}
+            </View>
+
+            <View style={[styles.row, { marginVertical: 0 }]}>
+              {/* <Text style={[styles.labelText, { fontFamily: 'PremiumUltra5' }]}> */}
+              <Text style={[styles.labelText, { fontSize: 12 }]}>
+                (No spaces: To use when creating a note in this
+                journal via text message or the web)
+                </Text>
+            </View>
+
+          </View>
+          {/* </View> */}
+
+          <View>
+            {/* <View style={[styles.row, { alignItems: 'flex-start', borderBottomWidth: 0 }]}> */}
+            <View style={[styles.row, { marginVertical: 0, borderBottomWidth: 0 }]}>
+
+              <View style={{ marginTop: 5, width: 100 }}>
+                <Text style={styles.labelText}>Tags</Text>
+              </View>
+              <View style={{ flex: 1 }}>
                 <View>
                   {required === true &&
                     Tags[index].tags.map((item, ii) => {
@@ -403,7 +420,7 @@ class EditTagType extends React.Component {
                   <TextInput
                     style={[
                       styles.snoozeText,
-                      {width: '100%', textAlign: 'left', height: 120},
+                      { width: '100%', textAlign: 'left', height: 120 },
                     ]}
                     value={childTags}
                     autoCapitalize={'none'}
@@ -413,6 +430,16 @@ class EditTagType extends React.Component {
                 </View>
               </View>
             </View>
+
+
+            <View style={[styles.row, { marginVertical: 0 }]}>
+              {/* <Text style={[styles.labelText, { fontFamily: 'PremiumUltra5' }]}> */}
+              <Text style={[styles.labelText, { fontSize: 12 }]}>
+                (Show these tags to quick-tap from notes in this journal)
+              </Text>
+            </View>
+
+
           </View>
 
           <SelectOthers
@@ -428,7 +455,7 @@ class EditTagType extends React.Component {
           />
 
           <View style={[styles.row, {}]}>
-            <View style={{width: 60}}>
+            <View style={{ width: 60 }}>
               <Text style={styles.labelText}>Lock</Text>
             </View>
             <View
@@ -453,7 +480,7 @@ class EditTagType extends React.Component {
           </View>
 
           <View style={[styles.row, {}]}>
-            <View style={{width: 220}}>
+            <View style={{ width: 220 }}>
               <Text style={styles.labelText}>Also lock Create Note Screen</Text>
             </View>
             <Switch
@@ -463,10 +490,10 @@ class EditTagType extends React.Component {
             />
           </View>
 
-          <View style={[styles.row, {borderBottomWidth: 0}]}>
+          <View style={[styles.row, { borderBottomWidth: 0 }]}>
             <View style={styles.switchLabel}>
               <TouchableOpacity
-                style={[styles.analyzeNowBtn, {marginTop: 0, height: 40}]}
+                style={[styles.analyzeNowBtn, { marginTop: 0, height: 40 }]}
                 onPress={this.handleSave}>
                 <Text style={styles.logoutText}>Save</Text>
               </TouchableOpacity>
