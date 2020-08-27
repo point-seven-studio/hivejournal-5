@@ -1,10 +1,9 @@
 import { createStore, applyMiddleware } from 'redux';
-// import logger from 'redux-logger';
+import logger from 'redux-logger';
 import rootReducer from './reducers';
-// import thunk from 'redux-thunk';
-import Reactotron from '../ReactotronConfig'
+import thunk from 'redux-thunk';
 
-// const createStoreWithMW = applyMiddleware(logger, thunk)(createStore);
-const store = createStore(rootReducer, Reactotron.createEnhancer())
+const createStoreWithMW = applyMiddleware(logger, thunk)(createStore);
+const store = createStoreWithMW(rootReducer);
 
 export default store;
