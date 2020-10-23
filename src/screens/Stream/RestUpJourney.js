@@ -32,10 +32,6 @@ SettingConstants.HOW_SLEEP.forEach((v, _i) => {
 const SELECT_TIMES = Utils.getTimes();
 
 class RestUpJourney extends React.Component {
-  static navigationOptions = {
-    header: null,
-  };
-
   constructor(props) {
     super(props);
     this.state = this.initialState;
@@ -72,7 +68,7 @@ class RestUpJourney extends React.Component {
       this._scheduleTask,
       SettingConstants.JIMMY_SCHEDULER_INTERVAL,
     );
-    global.eventEmitter.addListener('LOGOUT', _data => {
+    global.eventEmitter.addListener('LOGOUT', (_data) => {
       if (!this.mount) {
         return;
       }
@@ -200,9 +196,7 @@ class RestUpJourney extends React.Component {
       bed_time: goBedTime,
       note_orig: Utils.encrypt(origText),
       note_tags: Utils.getTags(origText),
-      creation_timestamp: moment()
-        .tz(this.props.location)
-        .format(),
+      creation_timestamp: moment().tz(this.props.location).format(),
       entry_ip: '0.0.0.0',
       entry_app_type: 'mobile',
       entry_app_version: '1.0',
@@ -244,7 +238,7 @@ class RestUpJourney extends React.Component {
               Authorization: 'Basic ' + Utils.btoa('apiKey:' + apiData.key),
             },
           })
-            .then(response => {
+            .then((response) => {
               if (response.status === 200) {
                 note.ibm_tone = {
                   document_tone: response.data.document_tone,
@@ -261,7 +255,7 @@ class RestUpJourney extends React.Component {
                 );
               }
             })
-            .catch(_error => {
+            .catch((_error) => {
               this.setState(
                 {
                   loading: false,
@@ -279,7 +273,7 @@ class RestUpJourney extends React.Component {
     }
   };
 
-  onChangeAnswer = text => {
+  onChangeAnswer = (text) => {
     this.setState({
       answer: text,
     });
@@ -316,7 +310,7 @@ class RestUpJourney extends React.Component {
     });
   };
 
-  _saveNote = note => {
+  _saveNote = (note) => {
     Utils.trackEvent('Action', 'User saves a Rest Up note');
 
     const {howSleep, goBedTime, outBedTime} = this.state;
@@ -330,7 +324,7 @@ class RestUpJourney extends React.Component {
         () => {
           this.props.createNote({
             data: arg,
-            cb: res => {
+            cb: (res) => {
               console.log(res);
               this.props.setLastNote({
                 value: arg,
@@ -419,7 +413,7 @@ class RestUpJourney extends React.Component {
     })*/
   };
 
-  onCheckSpotify = _note => {
+  onCheckSpotify = (_note) => {
     /*
     let session = Spotify.getSession();
     if(session === null) {
@@ -445,7 +439,7 @@ class RestUpJourney extends React.Component {
     }*/
   };
 
-  _procSpotifySaveNote = note => {
+  _procSpotifySaveNote = (note) => {
     /*
     if(this.props.spotifyEnabled === true) {
       this.onCheckSpotify(note);
@@ -537,7 +531,7 @@ class RestUpJourney extends React.Component {
                     <RNPickerSelect
                       placeholder={{}}
                       items={SELECT_TIMES}
-                      onValueChange={v => {
+                      onValueChange={(v) => {
                         this.setState({
                           goBedTime: v,
                         });
@@ -558,7 +552,7 @@ class RestUpJourney extends React.Component {
                     <RNPickerSelect
                       placeholder={{}}
                       items={SELECT_TIMES}
-                      onValueChange={v => {
+                      onValueChange={(v) => {
                         this.setState({
                           outBedTime: v,
                         });
@@ -577,7 +571,7 @@ class RestUpJourney extends React.Component {
                     <RNPickerSelect
                       placeholder={{}}
                       items={SELECT_HOW_SLEEP}
-                      onValueChange={v => {
+                      onValueChange={(v) => {
                         this.setState({
                           howSleep: v,
                         });
@@ -624,7 +618,7 @@ class RestUpJourney extends React.Component {
   }
 }
 
-const mapStateToProps = state => {
+const mapStateToProps = (state) => {
   return {
     screenName: state.SettingReducer.screenName,
     streamFont: state.SettingReducer.streamFont,
@@ -642,19 +636,17 @@ const mapStateToProps = state => {
   };
 };
 
-const mapDispatchToProps = dispatch => {
+const mapDispatchToProps = (dispatch) => {
   return {
-    setLastNote: req => dispatch(CommonActions.setLastNote(req.value, req.id)),
-    createNote: req => dispatch(MongoActions.createNote(req.data, req.cb)),
-    setSettings: req =>
+    setLastNote: (req) =>
+      dispatch(CommonActions.setLastNote(req.value, req.id)),
+    createNote: (req) => dispatch(MongoActions.createNote(req.data, req.cb)),
+    setSettings: (req) =>
       dispatch(SettingActions.setSettings(req.type, req.value)),
   };
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(RestUpJourney);
+export default connect(mapStateToProps, mapDispatchToProps)(RestUpJourney);
 
 const selectStyle = {
   viewContainer: {

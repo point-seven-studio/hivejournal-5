@@ -16,6 +16,10 @@ export function setParams(params) {
   navigationRef.current?.setParams(params);
 }
 
+export function getParams() {
+  return navigationRef.current?.params;
+}
+
 export function setVisibleFooter(footer) {
   navigationRef.current?.setParams({
     footer,
@@ -25,6 +29,5 @@ export function setVisibleFooter(footer) {
 export function getVisibleFooter() {
   const isVisibleFooter =
     navigationRef.current?.getCurrentRoute().params?.footer ?? false;
-  console.log(isVisibleFooter);
   return isVisibleFooter;
 }

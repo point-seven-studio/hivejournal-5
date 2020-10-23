@@ -22,10 +22,6 @@ import LoadingOverlay from '../../../widgets/LoadingOverlay';
 const closeIcon = require('../../../../assets/icons/glyph_close_32x32.png');
 
 export default class NoteModal extends React.Component {
-  static navigationOptions = {
-    header: null,
-  };
-
   constructor(props) {
     super(props);
     this.state = {
@@ -37,13 +33,13 @@ export default class NoteModal extends React.Component {
     };
   }
 
-  onShowStreams = type => {
+  onShowStreams = (type) => {
     this.setState({
       alignType: type,
     });
   };
 
-  onSetIndex = index => {
+  onSetIndex = (index) => {
     this.setState(
       {
         selectedNoteIndex: index,
@@ -63,7 +59,7 @@ export default class NoteModal extends React.Component {
 
   filterNotes = () => {
     const {searchText, searchTags} = this.props.searchArgs;
-    return this.props.mongoNotes.filter(n => {
+    return this.props.mongoNotes.filter((n) => {
       if (n.archived !== true) {
         let retSearchText = true;
         if (searchText !== '') {
@@ -76,7 +72,7 @@ export default class NoteModal extends React.Component {
           retSearchTags = true;
         } else {
           if (n.note.note_tags && n.note.note_tags.length > 0) {
-            searchTags.forEach(t => {
+            searchTags.forEach((t) => {
               if (n.note.note_tags.indexOf(t) >= 0) {
                 retSearchTags = true;
               }
@@ -89,8 +85,8 @@ export default class NoteModal extends React.Component {
     });
   };
 
-  goEditScreen = item => {
-    const index = this.filterNotes().findIndex(note => {
+  goEditScreen = (item) => {
+    const index = this.filterNotes().findIndex((note) => {
       return note._id === item._id;
     });
 
@@ -261,7 +257,7 @@ export default class NoteModal extends React.Component {
                 isTodo={true}
                 index={selectedNoteIndex}
                 item={selectedTodoItem}
-                setLoading={v => this.setState({processing: v})}
+                setLoading={(v) => this.setState({processing: v})}
                 {...this.props}
                 initNote={() => this.setState({selectedTodoItem: null})}
               />

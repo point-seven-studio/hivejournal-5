@@ -18,7 +18,6 @@ import {
   getShortcuts,
   donateShortcut,
 } from 'react-native-siri-shortcut';
-import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import AsyncStorage from '@react-native-community/async-storage';
 import VersionNumber from 'react-native-version-number';
 import axios from 'axios';
@@ -75,17 +74,6 @@ const snSelectStyle = {
 };
 
 class SettingsScreen extends React.Component {
-  static navigationOptions = ({navigation}) => {
-    let opts = {
-      headerBackTitle: '',
-      title: 'Settings',
-    };
-    if (!navigation.getParam('accessToken') || navigation.getParam('locked')) {
-      opts.header = null;
-    }
-    return opts;
-  };
-
   constructor(props) {
     super(props);
 
@@ -198,6 +186,7 @@ class SettingsScreen extends React.Component {
     }
 
     const {user} = this.props;
+    console.log(user);
     if (typeof user.type !== 'undefined' && user.type === 'Apple') {
       this._logoutApple();
     }
@@ -212,6 +201,7 @@ class SettingsScreen extends React.Component {
         this.props.setSettings({type: 'RESET'});
         global.eventEmitter.emit('LOGOUT', {});
         RootNavigation.navigate('FeedStack');
+        RootNavigation.setVisibleFooter(false);
       },
     );
     // auth0.webAuth.clearSession();
@@ -232,7 +222,7 @@ class SettingsScreen extends React.Component {
     this._checkIfAdmin();
 
     if (this.props.accessToken !== nextProps.accessToken) {
-      this.props.navigation.setParams({accessToken: nextProps.accessToken});
+      RootNavigation.setParams({accessToken: nextProps.accessToken});
 
       if (nextProps.accessToken) {
         this._updateScreenNames(nextProps);
@@ -244,7 +234,7 @@ class SettingsScreen extends React.Component {
     }
 
     if (this.props.passcode !== nextProps.passcode) {
-      this.props.navigation.setParams({
+      RootNavigation.setParams({
         locked: nextProps.passcode.locked && nextProps.passcode.enabled,
       });
     }
@@ -265,18 +255,20 @@ class SettingsScreen extends React.Component {
 
   componentDidMount() {
     this.mounted = true;
-    this.props.navigation.setParams({
-      accessToken: this.props.accessToken,
-      locked: this.props.passcode.locked && this.props.passcode.enabled,
+
+    const {navigation, route, accessToken, passcode} = this.props;
+    navigation.setParams({
+      accessToken,
+      locked: passcode.locked && passcode.enabled,
     });
+
     this._checkIfAdmin();
 
     global.eventEmitter.addListener('CREATE_JOURNAL', () => {
       this.props.navigation.navigate('TagsWithoutAnim', {isCreating: true});
     });
 
-    // if (this.props.navigation.getParam('logout') === true) {
-    if ((this.props.route.params?.logout ?? false) === true) {
+    if ((route.params?.logout ?? false) === true) {
       this.handleLogOut();
     }
 

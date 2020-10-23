@@ -48,7 +48,7 @@ export default class ToDoReader extends React.Component {
       selectedItem: null,
       bgIndex: -1,
     };
-    this.animatedRightMargin = new Animated.Value(-150);
+    this.animatedRightMargin = new Animated.Value(170);
   }
 
   componentDidMount() {
@@ -225,13 +225,13 @@ export default class ToDoReader extends React.Component {
       starredData: lists[0].filter((item) => this._filterItems(item)),
       notStarredData: lists[1].filter((item) => this._filterItems(item)),
     });
-    // const {IntentModule} = NativeModules;
-    // IntentModule.saveTodoNotes(
-    //   JSON.stringify({
-    //     starredData: lists[0].filter(item => this._filterItems(item)),
-    //     notStarredData: lists[1].filter(item => this._filterItems(item)),
-    //   }),
-    // );
+    const {IntentModule} = NativeModules;
+    IntentModule.saveTodoNotes(
+      JSON.stringify({
+        starredData: lists[0].filter((item) => this._filterItems(item)),
+        notStarredData: lists[1].filter((item) => this._filterItems(item)),
+      }),
+    );
   };
 
   _getParam = (note) => {
@@ -296,7 +296,7 @@ export default class ToDoReader extends React.Component {
     const {isOpenedFilter} = this.state;
 
     Animated.timing(this.animatedRightMargin, {
-      toValue: isOpenedFilter ? -150 : 0,
+      toValue: isOpenedFilter ? 170 : 0,
       duration: 300,
       useNativeDriver: true,
     }).start();
@@ -649,7 +649,7 @@ export default class ToDoReader extends React.Component {
             <Animated.View
               style={[
                 tdrStyles.filterWrapper,
-                {marginRight: this.animatedRightMargin},
+                {transform: [{translateX: this.animatedRightMargin}]},
               ]}>
               <ToDoFilter tags={tags} onFilter={this.onHandleFilter} />
             </Animated.View>

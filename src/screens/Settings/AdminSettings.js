@@ -35,7 +35,12 @@ class AdminSettings extends React.Component {
   render() {
     const {overrideSystemTime, tempSystemDateTime, depthAndSize} = this.props;
     return (
-      <ScrollView contentContainerStyle={{width: '100%'}}>
+      <ScrollView
+        contentContainerStyle={{
+          width: '100%',
+          flex: 1,
+          backgroundColor: 'white',
+        }}>
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionHeaderText}>Admin General</Text>
         </View>
@@ -45,7 +50,7 @@ class AdminSettings extends React.Component {
           </View>
           <Switch
             value={overrideSystemTime}
-            onValueChange={value => {
+            onValueChange={(value) => {
               if (tempSystemDateTime) {
                 this.props.setSettings({
                   type: 'OVERRIDE_SYSTEM_TIME',
@@ -77,7 +82,7 @@ class AdminSettings extends React.Component {
             showIcon={false}
             customStyles={DATETIME_STYLE}
             date={tempSystemDateTime ? tempSystemDateTime.substr(0, 16) : null}
-            onDateChange={v => {
+            onDateChange={(v) => {
               this.props.setSettings({
                 type: 'TEMP_SYSTEM_DATETIME',
                 value: v + ' +0000',
@@ -96,7 +101,7 @@ class AdminSettings extends React.Component {
           </View>
           <Switch
             value={depthAndSize.enabled}
-            onValueChange={value => this.updateDepthSize('enabled', 0, value)}
+            onValueChange={(value) => this.updateDepthSize('enabled', 0, value)}
           />
         </View>
         <View style={styles.row}>
@@ -113,7 +118,7 @@ class AdminSettings extends React.Component {
               {width: 50},
               !depthAndSize.enabled && styles.readOnly,
             ]}
-            onChangeText={v => this.updateDepthSize('hSpace', 0, v)}
+            onChangeText={(v) => this.updateDepthSize('hSpace', 0, v)}
           />
           <Text style={{marginHorizontal: 3}}>{'~'}</Text>
           <TextInput
@@ -124,7 +129,7 @@ class AdminSettings extends React.Component {
               {width: 50},
               !depthAndSize.enabled && styles.readOnly,
             ]}
-            onChangeText={v => this.updateDepthSize('hSpace', 1, v)}
+            onChangeText={(v) => this.updateDepthSize('hSpace', 1, v)}
           />
         </View>
         <View style={styles.row}>
@@ -141,7 +146,7 @@ class AdminSettings extends React.Component {
               {width: 50},
               !depthAndSize.enabled && styles.readOnly,
             ]}
-            onChangeText={v => this.updateDepthSize('vPosition', 0, v)}
+            onChangeText={(v) => this.updateDepthSize('vPosition', 0, v)}
           />
           <Text style={{marginHorizontal: 3}}>{'~'}</Text>
           <TextInput
@@ -152,7 +157,7 @@ class AdminSettings extends React.Component {
               {width: 50},
               !depthAndSize.enabled && styles.readOnly,
             ]}
-            onChangeText={v => this.updateDepthSize('vPosition', 1, v)}
+            onChangeText={(v) => this.updateDepthSize('vPosition', 1, v)}
           />
         </View>
         <View style={styles.row}>
@@ -169,7 +174,7 @@ class AdminSettings extends React.Component {
               {width: 50},
               !depthAndSize.enabled && styles.readOnly,
             ]}
-            onChangeText={v => this.updateDepthSize('vSize', 0, v)}
+            onChangeText={(v) => this.updateDepthSize('vSize', 0, v)}
           />
           <Text style={{marginHorizontal: 3}}>{'~'}</Text>
           <TextInput
@@ -180,7 +185,7 @@ class AdminSettings extends React.Component {
               {width: 50},
               !depthAndSize.enabled && styles.readOnly,
             ]}
-            onChangeText={v => this.updateDepthSize('vSize', 1, v)}
+            onChangeText={(v) => this.updateDepthSize('vSize', 1, v)}
           />
         </View>
       </ScrollView>
@@ -188,7 +193,7 @@ class AdminSettings extends React.Component {
   }
 }
 
-const mapStateToProps = state => {
+const mapStateToProps = (state) => {
   return {
     timezone: state.SettingReducer.timezone,
     depthAndSize: state.SettingReducer.depthAndSize,
@@ -197,14 +202,11 @@ const mapStateToProps = state => {
   };
 };
 
-const mapDispatchToProps = dispatch => {
+const mapDispatchToProps = (dispatch) => {
   return {
-    setSettings: req =>
+    setSettings: (req) =>
       dispatch(SettingActions.setSettings(req.type, req.value)),
   };
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(AdminSettings);
+export default connect(mapStateToProps, mapDispatchToProps)(AdminSettings);

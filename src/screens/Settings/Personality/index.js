@@ -36,13 +36,6 @@ class TagCheckBox extends React.Component {
 }
 
 class Personality extends React.Component {
-  static navigationOptions = ({navigation}) => {
-    return {
-      title: 'Personality Type',
-      headerBackTitle: '',
-    };
-  };
-
   constructor(props) {
     super(props);
 
@@ -55,7 +48,7 @@ class Personality extends React.Component {
     };
   }
 
-  toggleCheckBox = index => {
+  toggleCheckBox = (index) => {
     let data =
       ProfileSelectors.type[0].mbti.source[0].categories[0].profileTypes[index];
     let found = this._findSaved(data.mainTypeShortName);
@@ -81,7 +74,7 @@ class Personality extends React.Component {
     });
   };
 
-  onToggleChecked = index => {
+  onToggleChecked = (index) => {
     let state = {...this.state};
     state[`isChecked${index}`] = !state[`isChecked${index}`];
     this.setState(state);
@@ -93,7 +86,7 @@ class Personality extends React.Component {
 
     let found = this._findSaved(selectedData.mainTypeShortName);
     if (found) {
-      profiles.type[0].mbti.map(item => {
+      profiles.type[0].mbti.map((item) => {
         if (item.mainType === selectedData.mainTypeShortName) {
           item.subType = selectedData.subType;
           item.savedDate = moment().format('YYYY-MM-DD');
@@ -114,11 +107,11 @@ class Personality extends React.Component {
     this.onToggleModal();
   };
 
-  _findSaved = mainTypeShortName => {
+  _findSaved = (mainTypeShortName) => {
     const {profiles} = this.props;
     let found = null;
     if (profiles.type[0].mbti.length > 0) {
-      found = profiles.type[0].mbti.find(item => {
+      found = profiles.type[0].mbti.find((item) => {
         return item.mainType === mainTypeShortName;
       });
 
@@ -146,7 +139,7 @@ class Personality extends React.Component {
           {profileTypes.map((type, index) => {
             let SELECT_SUBTYPES = [{label: 'None', value: ''}];
             const disabled = index !== selectedIndex;
-            type.subTypes.forEach(item => {
+            type.subTypes.forEach((item) => {
               SELECT_SUBTYPES.push({
                 label: item.subTypeLabel,
                 value: item.subTypeShortName,
@@ -194,7 +187,7 @@ class Personality extends React.Component {
                       disabled={disabled}
                       placeholder={{}}
                       items={SELECT_SUBTYPES}
-                      onValueChange={v => this.onChangeValue('subType', v)}
+                      onValueChange={(v) => this.onChangeValue('subType', v)}
                       value={
                         isThis
                           ? selectedData.subType
@@ -286,21 +279,18 @@ class Personality extends React.Component {
   }
 }
 
-const mapStateToProps = state => {
+const mapStateToProps = (state) => {
   return {
     tags: state.SettingReducer.tags,
     profiles: state.SettingReducer.profiles,
   };
 };
 
-const mapDispatchToProps = dispatch => {
+const mapDispatchToProps = (dispatch) => {
   return {
-    setSettings: req =>
+    setSettings: (req) =>
       dispatch(SettingActions.setSettings(req.type, req.value)),
   };
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(Personality);
+export default connect(mapStateToProps, mapDispatchToProps)(Personality);

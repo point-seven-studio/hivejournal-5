@@ -50,7 +50,7 @@ let MongoActions = {
         })
         .catch((error) => {
           dispatch(this.createUserError(error));
-          cb({error: error});
+          cb({ error: error });
         });
     };
   },
@@ -75,7 +75,7 @@ let MongoActions = {
         if (state.isConnected === false) {
           //offline
           dispatch(this.createNoteError(true));
-          cb({error: true});
+          cb({ error: true });
         } else {
           console.log(data);
           axios({
@@ -96,7 +96,7 @@ let MongoActions = {
             .catch((error) => {
               console.log(error);
               dispatch(this.createNoteError(error));
-              cb({error: error});
+              cb({ error: error });
             });
         }
       });
@@ -126,7 +126,7 @@ let MongoActions = {
         if (state.isConnected === false) {
           //offline
           dispatch(this.getNotesError(true));
-          cb({error: true});
+          cb({ error: true });
         } else {
           AsyncStorage.getItem('USER_ID', (_err, user_id) => {
             let api = ApiConstants.getMongoApi();
@@ -164,7 +164,7 @@ let MongoActions = {
               })
               .catch((error) => {
                 dispatch(this.getNotesError(error));
-                cb({error: error});
+                cb({ error: error });
               });
           });
         }
@@ -207,7 +207,7 @@ let MongoActions = {
         })
         .catch((error) => {
           dispatch(this.archiveNoteError(error));
-          cb({error: error});
+          cb({ error: error });
         });
     };
   },
@@ -248,7 +248,7 @@ let MongoActions = {
         })
         .catch((error) => {
           dispatch(this.unArchiveNoteError(error));
-          cb({error: error});
+          cb({ error: error });
         });
     };
   },
@@ -290,7 +290,7 @@ let MongoActions = {
         })
         .catch((error) => {
           dispatch(this.updateNotePermissionsError(error));
-          cb({error: error});
+          cb({ error: error });
         });
     };
   },
@@ -338,7 +338,7 @@ let MongoActions = {
           })
           .catch((error) => {
             dispatch(this.getExceptNotesError(error));
-            cb({error: error});
+            cb({ error: error });
           });
       });
     };
@@ -390,7 +390,7 @@ let MongoActions = {
           })
           .catch((error) => {
             dispatch(this.getNotesOtherSingleError(error));
-            cb({error: error});
+            cb({ error: error });
           });
       });
     };
@@ -428,19 +428,21 @@ let MongoActions = {
         })
         .catch((error) => {
           dispatch(this.updateNoteImageError(error));
-          cb({error: error});
+          cb({ error: error });
         });
     };
   },
 
   getFilteredNotes: function (main_tags, page_num, cb, page_size = 10) {
     console.log('---- getFilteredNotes ----', main_tags);
+    // page_size = 5;
+    // page_num = 2;
     return (dispatch) => {
       NetInfo.fetch().then((state) => {
         if (state.isConnected === false) {
           //offline
           dispatch(this.getNotesError(true));
-          cb({error: true});
+          cb({ error: true });
         } else {
           AsyncStorage.getItem('USER_ID', (_err, user_id) => {
             let api = ApiConstants.getMongoApi();
@@ -474,7 +476,7 @@ let MongoActions = {
               })
               .catch((error) => {
                 dispatch(this.getNotesError(error));
-                cb({error: error});
+                cb({ error: error });
               });
           });
         }
@@ -488,7 +490,7 @@ let MongoActions = {
         if (state.isConnected === false) {
           //offline
           dispatch(this.getNotesError(true));
-          cb({error: true});
+          cb({ error: true });
         } else {
           AsyncStorage.getItem('USER_ID', (_err, user_id) => {
             let api = ApiConstants.getMongoApi();
@@ -522,7 +524,7 @@ let MongoActions = {
               })
               .catch((error) => {
                 dispatch(this.getNotesError(error));
-                cb({error: error});
+                cb({ error: error });
               });
           });
         }
@@ -572,7 +574,7 @@ let MongoActions = {
           })
           .catch((error) => {
             dispatch(this.getUnencryptedNotesError(error));
-            cb({error: error});
+            cb({ error: error });
           });
       });
     };
@@ -615,7 +617,7 @@ let MongoActions = {
         })
         .catch((error) => {
           dispatch(this.updateNoteVideoError(error));
-          cb({error: error});
+          cb({ error: error });
         });
     };
   },
@@ -665,7 +667,7 @@ let MongoActions = {
         })
         .catch((error) => {
           dispatch(this.updateNoteParamError(error));
-          cb({error: error});
+          cb({ error: error });
         });
     };
   },
@@ -707,7 +709,7 @@ let MongoActions = {
           })
           .catch((error) => {
             dispatch(this.updateTodoSortError(error));
-            cb({error: error});
+            cb({ error: error });
           });
       });
     };

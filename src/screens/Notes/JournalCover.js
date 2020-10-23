@@ -25,6 +25,7 @@ const coverVideos = [
 ];
 
 const closeIcon = require('../../../assets/icons/glyph_close_32x32.png');
+const WIDTH = Dimensions.get('window').width;
 
 export default class JournalCover extends React.Component {
   constructor(props) {
@@ -84,12 +85,13 @@ export default class JournalCover extends React.Component {
 
   toggleJournalSelector = () => {
     const {isOpenedSelector} = this.state;
-
     Animated.timing(this.animatedRightMargin, {
-      toValue: isOpenedSelector ? 0 : Dimensions.get('window').width / 2,
+      toValue: isOpenedSelector ? 0 : (-1 * WIDTH) / 2,
       duration: 300,
       useNativeDriver: true,
     }).start();
+
+    console.log(global.eventEmitter);
 
     this.setState(
       {
@@ -240,11 +242,15 @@ export default class JournalCover extends React.Component {
           style={[
             {
               position: 'absolute',
-              right: (Dimensions.get('window').width / 2) * -1,
+              left: WIDTH,
               width: '50%',
               height: '100%',
               backgroundColor: 'rgba(0, 0, 0, .8)',
-              marginRight: this.animatedRightMargin,
+              transform: [
+                {
+                  translateX: this.animatedRightMargin,
+                },
+              ],
               zIndex: 9999,
               marginTop: 20,
               paddingBottom: 40,
@@ -294,11 +300,15 @@ export default class JournalCover extends React.Component {
         <Animated.View
           style={{
             position: 'absolute',
-            right: (Dimensions.get('window').width / 2) * -1,
+            left: WIDTH,
             width: '50%',
             height: '100%',
             backgroundColor: 'rgba(0, 0, 0, .8)',
-            marginRight: this.animatedRightMargin,
+            transform: [
+              {
+                translateX: this.animatedRightMargin,
+              },
+            ],
           }}>
           <JournalSelector
             allTags={tags}

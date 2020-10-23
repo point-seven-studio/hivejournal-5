@@ -10,10 +10,6 @@ import GifLoader from '../../widgets/GifLoader';
 const lockIcon = require('../../../assets/icons/lock.png');
 
 export default class OtherNotes extends React.Component {
-  static navigationOptions = {
-    header: null,
-  };
-
   constructor(props) {
     super(props);
     this.state = this.initialState;
@@ -33,7 +29,7 @@ export default class OtherNotes extends React.Component {
     this.mount = true;
     this._loadNotes();
 
-    global.eventEmitter.addListener('LOGOUT', data => {
+    global.eventEmitter.addListener('LOGOUT', (data) => {
       if (!this.mount) {
         return;
       }
@@ -85,7 +81,7 @@ export default class OtherNotes extends React.Component {
       () => {
         this.props.getExceptNotes({
           page: pageNum + 1,
-          cb: res => {
+          cb: (res) => {
             if (this.mount) {
               this.setState({
                 loadingOtherNotes: false,
@@ -173,10 +169,10 @@ export default class OtherNotes extends React.Component {
       ) {
         let tones = item.note.ibm_tone.document_tone.tones;
         if (tones.length > 0) {
-          if (tones.filter(e => e.tone_id === 'joy').length > 0) {
+          if (tones.filter((e) => e.tone_id === 'joy').length > 0) {
             if (
               tones.filter(
-                e =>
+                (e) =>
                   e.tone_id === 'anger' ||
                   e.tone_id === 'fear' ||
                   e.tone_id === 'sadness',
@@ -224,7 +220,7 @@ export default class OtherNotes extends React.Component {
       ) {
         let tones = item.note.ibm_tone.document_tone.tones;
         if (tones.length > 0) {
-          if (tones.filter(e => e.tone_id === 'joy').length > 0) {
+          if (tones.filter((e) => e.tone_id === 'joy').length > 0) {
             // if contains joy
             rows.push(
               <Image
@@ -271,7 +267,7 @@ export default class OtherNotes extends React.Component {
             }
           } else {
             // display bottle
-            tones.sort(function(a, b) {
+            tones.sort(function (a, b) {
               return b.score - a.score;
             });
 

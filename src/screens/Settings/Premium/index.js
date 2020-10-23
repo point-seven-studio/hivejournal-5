@@ -15,10 +15,6 @@ const PremiumImage1 = require('../../../../assets/images/premium.jpg');
 const closeIcon = require('../../../../assets/icons/glyph_close_32x32.png');
 
 export default class Premium extends React.Component {
-  static navigationOptions = {
-    header: null,
-  };
-
   goBack = () => {
     const {navigation} = this.props;
     navigation.goBack();

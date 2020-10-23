@@ -1,8 +1,14 @@
 /* eslint-disable react-native/no-inline-styles */
 import React from 'react';
 import {connect} from 'react-redux';
-import {StatusBar, Text, View, Switch, TouchableOpacity} from 'react-native';
-import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
+import {
+  StatusBar,
+  Text,
+  View,
+  Switch,
+  TouchableOpacity,
+  ScrollView,
+} from 'react-native';
 import {Chevron} from 'react-native-shapes';
 import RNPickerSelect from 'react-native-picker-select';
 import Icon from 'react-native-vector-icons/AntDesign';
@@ -10,6 +16,7 @@ import {SettingActions} from '../../actions';
 import LoadingOverlay from '../../widgets/LoadingOverlay';
 import {styles, selectStyle, selectTextInputStyle} from './_styles';
 import Locker from '../../widgets/Locker';
+import * as RootNavigation from '../../navigation/RootNavigation';
 
 const SELECT_AFTER = [
   {label: 'Immediately', value: 0},
@@ -22,16 +29,6 @@ const SELECT_AFTER = [
 ];
 
 class Postcode extends React.Component {
-  static navigationOptions = ({navigation}) => {
-    let opts = {
-      title: 'Passcode',
-    };
-    if (navigation.getParam('locked')) {
-      opts.header = null;
-    }
-    return opts;
-  }
-
   constructor(props) {
     super(props);
     this.state = {
@@ -41,7 +38,7 @@ class Postcode extends React.Component {
 
   componentWillReceiveProps(nextProps) {
     if (this.props.passcode !== nextProps.passcode) {
-      this.props.navigation.setParams({
+      RootNavigation.setParams({
         locked: nextProps.passcode.locked && nextProps.passcode.enabled,
       });
     }
@@ -49,7 +46,7 @@ class Postcode extends React.Component {
 
   componentDidMount() {
     this.mount = true;
-    this.props.navigation.setParams({
+    RootNavigation.setParams({
       locked: this.props.passcode.locked && this.props.passcode.enabled,
     });
   }
@@ -85,9 +82,7 @@ class Postcode extends React.Component {
 
     return (
       <Locker {...this.props}>
-        <KeyboardAwareScrollView
-          style={{flex: 1}}
-          enableResetScrollToCoords={true}>
+        <ScrollView style={{flex: 1, backgroundColor: 'white'}}>
           <StatusBar backgroundColor="blue" barStyle="light-content" />
           <LoadingOverlay loading={loading} />
           <View style={{flex: 1}}>
@@ -98,7 +93,7 @@ class Postcode extends React.Component {
                 </View>
                 <Switch
                   value={passcode.enabled}
-                  onValueChange={v => {
+                  onValueChange={(v) => {
                     if (v === true) {
                       navigation.navigate('InputPinCode', {new: true});
                     } else {
@@ -128,7 +123,7 @@ class Postcode extends React.Component {
                     <RNPickerSelect
                       placeholder={{}}
                       items={SELECT_AFTER}
-                      onValueChange={v => {
+                      onValueChange={(v) => {
                         this._setValue('after', v);
                       }}
                       value={passcode.after}
@@ -163,7 +158,7 @@ class Postcode extends React.Component {
                     </View>
                     <Switch
                       value={passcode.flowLock}
-                      onValueChange={v => {
+                      onValueChange={(v) => {
                         this._setValue('flowLock', v);
                       }}
                     />
@@ -172,26 +167,23 @@ class Postcode extends React.Component {
               )}
             </View>
           </View>
-        </KeyboardAwareScrollView>
+        </ScrollView>
       </Locker>
     );
   }
 }
 
-const mapStateToProps = state => {
+const mapStateToProps = (state) => {
   return {
     passcode: state.SettingReducer.passcode,
   };
 };
 
-const mapDispatchToProps = dispatch => {
+const mapDispatchToProps = (dispatch) => {
   return {
-    setSettings: req =>
+    setSettings: (req) =>
       dispatch(SettingActions.setSettings(req.type, req.value)),
   };
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(Postcode);
+export default connect(mapStateToProps, mapDispatchToProps)(Postcode);

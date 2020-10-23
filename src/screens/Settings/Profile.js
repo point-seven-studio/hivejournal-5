@@ -7,30 +7,21 @@ import {StackActions} from '@react-navigation/native';
 import {styles} from './_styles';
 import Utils from '../../utils';
 import Locker from '../../widgets/Locker';
+import * as RootNavigation from '../../navigation/RootNavigation';
 
 const avatarIcon = require('../../../assets/icons/avatar.png');
 
 class Profile extends React.Component {
-  static navigationOptions = ({navigation}) => {
-    let opts = {
-      title: 'Profile',
-    };
-    if (navigation.getParam('locked')) {
-      opts.header = null;
-    }
-    return opts;
-  };
-
   componentWillReceiveProps(nextProps) {
     if (this.props.passcode !== nextProps.passcode) {
-      this.props.navigation.setParams({
+      RootNavigation.setParams({
         locked: nextProps.passcode.locked && nextProps.passcode.enabled,
       });
     }
   }
 
   componentDidMount() {
-    this.props.navigation.setParams({
+    RootNavigation.setParams({
       locked: this.props.passcode.locked && this.props.passcode.enabled,
     });
   }
@@ -45,13 +36,17 @@ class Profile extends React.Component {
     //     }),
     //   ],
     // });
-
     const resetAction = StackActions.replace('Settings', {logout: true});
     obj.props.navigation.dispatch(resetAction);
   }
 
   render() {
     const {userData} = this.props;
+    console.log(userData);
+    if (!userData) {
+      return null;
+    }
+
     let type = '';
     if (
       typeof userData.type !== 'undefined' ||

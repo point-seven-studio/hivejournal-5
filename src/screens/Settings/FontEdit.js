@@ -43,10 +43,6 @@ const AVAILABLE_FONTS = [
 ];
 
 class FontEdit extends React.Component {
-  static navigationOptions = {
-    header: null,
-  };
-
   onGo = () => {
     const {navigation, onClose} = this.props;
     if (onClose) {
@@ -122,7 +118,7 @@ class FontEdit extends React.Component {
               thumbStyle={sliderStyle.thumb}
               minimumTrackTintColor="#0f1f27"
               maximumTrackTintColor="#0f1f27"
-              onSlidingComplete={value => {
+              onSlidingComplete={(value) => {
                 if (this.props.isModal === true) {
                   this.props.setFontSize(value);
                 } else {
@@ -151,24 +147,21 @@ class FontEdit extends React.Component {
   }
 }
 
-const mapStateToProps = state => {
+const mapStateToProps = (state) => {
   return {
     streamFont: state.SettingReducer.streamFont,
     fontSize: state.SettingReducer.fontSize,
   };
 };
 
-const mapDispatchToProps = dispatch => {
+const mapDispatchToProps = (dispatch) => {
   return {
-    setSettings: req =>
+    setSettings: (req) =>
       dispatch(SettingActions.setSettings(req.type, req.value)),
   };
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(FontEdit);
+export default connect(mapStateToProps, mapDispatchToProps)(FontEdit);
 
 let sliderStyle = StyleSheet.create({
   track: {

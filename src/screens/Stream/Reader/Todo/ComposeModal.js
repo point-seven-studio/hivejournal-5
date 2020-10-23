@@ -85,7 +85,7 @@ export default class TodoComposeModal extends React.Component {
     });
   };
 
-  onInsertTag = tag => {
+  onInsertTag = (tag) => {
     console.log(tag);
     let insertedTags = JSON.parse(JSON.stringify(this.state.insertedTags));
     let found = insertedTags.indexOf(tag);
@@ -99,7 +99,7 @@ export default class TodoComposeModal extends React.Component {
     });
   };
 
-  onChangeText = text => {
+  onChangeText = (text) => {
     const {generalPreferences} = this.props;
     let chr = text.substr(this.state.selection.start - 1, 1);
     let code = chr.charCodeAt(0);
@@ -132,7 +132,7 @@ export default class TodoComposeModal extends React.Component {
     let updatedBody = body;
 
     if (curTags) {
-      curTags.forEach(t => {
+      curTags.forEach((t) => {
         if (
           newTags.indexOf(t.substr(1)) === -1 &&
           tags[2].tags.indexOf(t.substr(1)) === -1
@@ -159,7 +159,7 @@ export default class TodoComposeModal extends React.Component {
     });
   };
 
-  onKeyPress = e => {
+  onKeyPress = (e) => {
     if (!this.props.item) {
       const key = e.nativeEvent.key;
       if (key === 'Enter') {
@@ -195,7 +195,7 @@ export default class TodoComposeModal extends React.Component {
       const selectedTagIndex = 2;
       let origText = body;
       if (insertedTags && insertedTags.length > 0) {
-        insertedTags.forEach(t => {
+        insertedTags.forEach((t) => {
           origText += ` #${t}`;
         });
       }
@@ -215,9 +215,7 @@ export default class TodoComposeModal extends React.Component {
           note_orig: Utils.encrypt(origText),
           note_text: Utils.encrypt(text),
           note_tags: tags,
-          creation_timestamp: moment()
-            .tz(location)
-            .format(),
+          creation_timestamp: moment().tz(location).format(),
           entry_ip: '0.0.0.0',
           entry_app_type: 'mobile',
           entry_app_version: '1.0',
@@ -257,7 +255,7 @@ export default class TodoComposeModal extends React.Component {
     if (newTags.length > 0) {
       const {tags} = this.props;
       let data = JSON.parse(JSON.stringify(tags));
-      newTags.forEach(t => {
+      newTags.forEach((t) => {
         data[2].tags.push(t);
       });
       this.props.setSettings({type: 'TAGS', value: data});
@@ -353,7 +351,7 @@ export default class TodoComposeModal extends React.Component {
           </View>
           <View style={{width: '100%', alignItems: 'flex-start'}}>
             <TextInput
-              ref={ref => {
+              ref={(ref) => {
                 this.noteTextInput = ref;
               }}
               style={[styles.editTextInput, {fontFamily: fontFamily}]}
