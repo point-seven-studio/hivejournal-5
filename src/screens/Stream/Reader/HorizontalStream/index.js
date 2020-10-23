@@ -73,7 +73,7 @@ export default class HorizontalStream extends React.Component {
       width: width,
       height: height,
     };
-    this.setState({dimensions});
+    this.setState({ dimensions });
   };
 
   onFlipView = () => {
@@ -86,9 +86,9 @@ export default class HorizontalStream extends React.Component {
   };
 
   _renderItem = (item, index) => {
-    const {isFlipped, dimensions} = this.state;
-    const {slides, profiles} = this.props;
-    const {width, height} = Dimensions.get('window');
+    const { isFlipped, dimensions } = this.state;
+    const { slides, profiles } = this.props;
+    const { width, height } = Dimensions.get('window');
 
     let isFirst =
       slides.findIndex((_item) => {
@@ -148,8 +148,9 @@ export default class HorizontalStream extends React.Component {
           <Front
             index={this.state.index}
             item={item}
+            isOwn={this.props.isOwn}
             onFlipView={this.onFlipView}
-            setLoading={(v) => this.setState({processing: v})}
+            setLoading={(v) => this.setState({ processing: v })}
             {...this.props}
           />
         }
@@ -279,8 +280,8 @@ export default class HorizontalStream extends React.Component {
   };
 
   render() {
-    const {index, processing} = this.state;
-    const {slides, loading} = this.props;
+    const { index, processing } = this.state;
+    const { slides, loading } = this.props;
 
     let items = [];
     slides.forEach((item, _index) => {
@@ -302,7 +303,7 @@ export default class HorizontalStream extends React.Component {
           },
         ]}>
         {loading && (
-          <View style={[styles.notesLoader, {height: '100%'}]}>
+          <View style={[styles.notesLoader, { height: '100%' }]}>
             <GifLoader />
           </View>
         )}
@@ -310,7 +311,7 @@ export default class HorizontalStream extends React.Component {
         <Swiper
           // ref={component => (this.swiper = component)}
           ref="sliderX"
-          containerStyle={{flex: 1}}
+          containerStyle={{ flex: 1 }}
           index={index}
           loop={false}
           showsPagination={false}

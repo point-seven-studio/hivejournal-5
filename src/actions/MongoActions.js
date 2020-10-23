@@ -314,7 +314,7 @@ let MongoActions = {
         let api = ApiConstants.getMongoApi();
         let url =
           api.url +
-          'service-http-notes-get-except-for-user/incoming_webhook/webhook-getNotesOthers-v3?secret=' +
+          'service-http-notes-get-except-for-user/incoming_webhook/webhook_getNotesOthers_v3?secret=' +
           api.secret;
         url +=
           '&user_id=' + user_id + '&page_num=' + page_num + '&page_size=10';

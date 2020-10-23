@@ -1,11 +1,12 @@
 /* eslint-disable react-native/no-inline-styles */
 import React from 'react';
-import {View, FlatList, Image, TouchableOpacity} from 'react-native';
+import { View, FlatList, Image, TouchableOpacity } from 'react-native';
 import ImageConstants from '../../constants/ImageConstants';
 import SettingConstants from '../../constants/SettingConstants';
 import Utils from '../../utils';
 import styles from './_styles';
 import GifLoader from '../../widgets/GifLoader';
+import TestImage from '../../widgets/TestImage';
 
 const lockIcon = require('../../../assets/icons/lock.png');
 
@@ -42,7 +43,7 @@ export default class OtherNotes extends React.Component {
   }
 
   _generateSizes = () => {
-    const {depthAndSize} = this.props;
+    const { depthAndSize } = this.props;
     let sizes = [];
     let hSpaces = [];
 
@@ -66,7 +67,7 @@ export default class OtherNotes extends React.Component {
       return;
     }
 
-    let {sizes, hSpaces, pageNum} = this.state;
+    let { sizes, hSpaces, pageNum } = this.state;
     let newSizes = this._generateSizes();
     sizes = sizes.concat(newSizes[0]);
     hSpaces = hSpaces.concat(newSizes[1]);
@@ -115,7 +116,7 @@ export default class OtherNotes extends React.Component {
     if (!this.mount) {
       return;
     }
-    const {note, setNote, initNote} = this.props;
+    const { note, setNote, initNote } = this.props;
     if (isToggle === true) {
       if (note !== null && note._id === item._id) {
         setNote(null);
@@ -130,9 +131,9 @@ export default class OtherNotes extends React.Component {
     }, 1);
   };
 
-  _renderItem = ({item, index}) => {
-    const {sizes, hSpaces} = this.state;
-    const {note, toneEnabled, tonePack} = this.props;
+  _renderItem = ({ item, index }) => {
+    const { sizes, hSpaces } = this.state;
+    const { note, toneEnabled, tonePack } = this.props;
     let rows = [];
     let size = sizes[index];
 
@@ -151,7 +152,7 @@ export default class OtherNotes extends React.Component {
       return null;
     }
 
-    let hexIconStyle = [styles.hexIcon, {width: size, height: size}];
+    let hexIconStyle = [styles.hexIcon, { width: size, height: size }];
     if (item.note.type === '3Q') {
       let img = (
         <Image
@@ -253,7 +254,7 @@ export default class OtherNotes extends React.Component {
                     resizeMethod={'resize'}
                     style={[
                       styles.toneImg,
-                      {width: (size * 50) / 140, height: (size * 100) / 140},
+                      { width: (size * 50) / 140, height: (size * 100) / 140 },
                       {
                         right: initR,
                         marginRight: (ii * 20 * size) / 140,
@@ -309,10 +310,10 @@ export default class OtherNotes extends React.Component {
         onPress={() => this.selectNote(item, true)}
         style={[
           styles.noteCol,
-          {width: size, marginRight: horizontalSpace, padding: 5},
+          { width: size, marginRight: horizontalSpace, padding: 5 },
           note &&
-            note.creation_timestamp === item.note.creation_timestamp &&
-            styles.selectedNoteCol,
+          note.creation_timestamp === item.note.creation_timestamp &&
+          styles.selectedNoteCol,
         ]}>
         {rows}
         {note && note._id === item._id && note.note.permissions.read !== 'any' && (
@@ -331,16 +332,17 @@ export default class OtherNotes extends React.Component {
   };
 
   render() {
-    const {mongoOtherNotes, note} = this.props;
-    const {loadingOtherNotes} = this.state;
+    const { mongoOtherNotes, note } = this.props;
+    const { loadingOtherNotes } = this.state;
 
     return (
-      <View style={{height: 120, position: 'relative'}}>
+      <View style={{ height: 120, position: 'relative' }}>
         {loadingOtherNotes && (
           <View style={styles.notesLoader}>
             <GifLoader />
           </View>
         )}
+        {/* <TestImage /> */}
         <FlatList
           horizontal={true}
           data={mongoOtherNotes}

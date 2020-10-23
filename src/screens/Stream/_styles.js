@@ -1,4 +1,4 @@
-import {StyleSheet, Dimensions} from 'react-native';
+import { StyleSheet, Dimensions } from 'react-native';
 import Utils from '../../utils';
 import Colors from '../../constants/Colors';
 
@@ -89,7 +89,7 @@ export default StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 5,
     shadowColor: 'black',
-    shadowOffset: {width: 1, height: 1},
+    shadowOffset: { width: 1, height: 1 },
     shadowOpacity: 0.5,
     shadowRadius: 6,
     elevation: 1,
@@ -316,7 +316,7 @@ export default StyleSheet.create({
     marginBottom: 10,
   },
   blueTransBar: {
-    transform: [{rotate: '-10deg'}],
+    transform: [{ rotate: '-10deg' }],
     backgroundColor: '#33669946',
     width: Dimensions.get('window').width + 20,
     marginLeft: -10,
@@ -474,7 +474,7 @@ export default StyleSheet.create({
     height: 50,
     tintColor: 'white',
     shadowColor: 'black',
-    shadowOffset: {height: 3, width: 3},
+    shadowOffset: { height: 3, width: 3 },
     shadowOpacity: 0.5,
     shadowRadius: 10,
   },
@@ -491,7 +491,7 @@ export default StyleSheet.create({
     justifyContent: 'flex-end',
     backgroundColor: 'black',
     shadowColor: 'white',
-    shadowOffset: {width: 1, height: 1},
+    shadowOffset: { width: 1, height: 1 },
     shadowOpacity: 0.6,
     shadowRadius: 15,
   },
@@ -508,7 +508,7 @@ export default StyleSheet.create({
     fontFamily: 'PremiumUltra5',
     color: 'white',
     fontSize: 18,
-    transform: [{rotate: '-90deg'}],
+    transform: [{ rotate: '-90deg' }],
     width: Dimensions.get('window').height - 50,
     height: 30,
     textAlign: 'center',
