@@ -857,15 +857,7 @@ class StreamScreen extends React.Component {
                   }}>
                   </GestureRecognizer> */}
               </View>
-
-              <OtherNotes
-                {...this.props}
-                initNote={this.initNoteStates}
-                note={otherNote}
-                setNote={this.setOtherNote}
-              />
-
-              {/* {!isOpenedThreeQ && !isOpenedResetUp && (
+              {!isOpenedThreeQ && !isOpenedResetUp && (
                 <>
                   {!visibleVideo && (
                     <OtherNotes
@@ -876,7 +868,7 @@ class StreamScreen extends React.Component {
                     />
                   )}
 
-                  <View style={{height: 140}}>
+                  <View style={{ height: 140 }}>
                     {loadingNotes && (
                       <View style={styles.notesLoader}>
                         <GifLoader />
@@ -893,9 +885,9 @@ class StreamScreen extends React.Component {
                       />
                     )}
                   </View>
-                  {visibleFooter === false && <View style={{height: 48}} />}
+                  {visibleFooter === false && <View style={{ height: 48 }} />}
                 </>
-              )} */}
+              )}
 
               <JournalCover
                 ref={(ref) => (this.journalCoverRef = ref)}
