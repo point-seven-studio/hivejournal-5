@@ -9,15 +9,10 @@ import {
   Image,
 } from 'react-native';
 import ModalWrapper from 'react-native-modal-wrapper';
-// import {getInset} from 'react-native-safe-area-view';
 import styles from './_styles';
 import Utils from '../../utils';
 
 const closeIcon = require('../../../assets/icons/glyph_close_32x32.png');
-// const {width, height} = Dimensions.get('window');
-// const landScape = width > height;
-// const bottomPadding = getInset('bottom', landScape);
-// const topPadding = getInset('top', landScape);
 const bottomPadding = Utils.getInsetBottom();
 const topPadding = Utils.getInsetTop();
 

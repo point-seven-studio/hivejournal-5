@@ -1,14 +1,20 @@
 /* eslint-disable react-native/no-inline-styles */
 import React from 'react';
 import {connect} from 'react-redux';
-import {Text, View, Switch, TouchableOpacity, Image} from 'react-native';
+import {
+  Text,
+  View,
+  Switch,
+  TouchableOpacity,
+  Image,
+  ScrollView,
+} from 'react-native';
 import AsyncStorage from '@react-native-community/async-storage';
 import {TextInput} from 'react-native-gesture-handler';
 import {Chevron} from 'react-native-shapes';
 import DatePicker from 'react-native-datepicker';
 import RNPickerSelect from 'react-native-picker-select';
 import ModalWrapper from 'react-native-modal-wrapper';
-import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import {SettingActions} from '../../actions';
 import SettingConstants from '../../constants/SettingConstants';
 import DummyData from '../../constants/DummyData';
@@ -39,13 +45,6 @@ SettingConstants.FLOW_DESCRIPTION_PACKS.forEach((e, i) => {
 });
 
 class FlowJourney extends React.Component {
-  static navigationOptions = ({navigation}) => {
-    return {
-      title: 'Flow',
-      headerBackTitle: '',
-    };
-  };
-
   constructor(props) {
     super(props);
 
@@ -182,9 +181,7 @@ class FlowJourney extends React.Component {
     let overridesEnabled = isAdmin && flowJourney.override;
 
     return (
-      <KeyboardAwareScrollView
-        style={{flex: 1}}
-        enableResetScrollToCoords={true}>
+      <ScrollView style={{flex: 1}}>
         <View style={styles.row}>
           <View style={styles.switchLabel}>
             <Text style={styles.labelText}>Enabled</Text>
@@ -461,7 +458,7 @@ class FlowJourney extends React.Component {
             }}
           />
         </View>
-      </KeyboardAwareScrollView>
+      </ScrollView>
     );
   }
 }

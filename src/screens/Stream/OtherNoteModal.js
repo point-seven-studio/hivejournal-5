@@ -26,10 +26,6 @@ const note_bg = require('../../../assets/images/notebook_bg.png');
 const closeIcon = require('../../../assets/icons/glyph_close_32x32.png');
 
 export default class OtherNoteModal extends React.Component {
-  static navigationOptions = {
-    header: null,
-  };
-
   constructor(props) {
     super(props);
     this.state = {
@@ -101,7 +97,7 @@ export default class OtherNoteModal extends React.Component {
         this.props.getNotesOtherSingle({
           user_id: this.props.note.note.user_id,
           page: pageNum + 1,
-          cb: res => {
+          cb: (res) => {
             this.setState({
               loadingNotes: false,
             });
@@ -123,7 +119,7 @@ export default class OtherNoteModal extends React.Component {
     this.props.setNote(item);
   };
 
-  onSetIndex = index => {
+  onSetIndex = (index) => {
     this.setState({
       selectedNoteIndex: index,
     });
@@ -179,7 +175,7 @@ export default class OtherNoteModal extends React.Component {
     });
   };
 
-  onSelectAlignType = type => {
+  onSelectAlignType = (type) => {
     this.setState({
       alignType: type,
     });
@@ -194,7 +190,7 @@ export default class OtherNoteModal extends React.Component {
     this.props.onClose();
   };
 
-  onShowStreams = type => {
+  onShowStreams = (type) => {
     this.setState({
       alignType: type,
       full: true,

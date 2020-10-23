@@ -1,15 +1,9 @@
 import {StyleSheet, Dimensions} from 'react-native';
-// import {getInset} from 'react-native-safe-area-view';
 import Colors from '../../constants/Colors';
 import Utils from '../../utils';
 
-const {width, height} = Dimensions.get('window');
-// const landScape = width > height;
-// const bottomPadding = getInset('bottom', landScape);
-// const topPadding = getInset('top', landScape);
-const bottomPadding = Utils.getInsetBottom();
-const topPadding = Utils.getInsetTop();
-const mainAreaHeight = height - topPadding - bottomPadding - 100 - 60 - 58;
+const {width} = Dimensions.get('window');
+const mainAreaHeight = Utils.getClientHeight() - 100 - 60 - 58;
 
 export default StyleSheet.create({
   screen: {

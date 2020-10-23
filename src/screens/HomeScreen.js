@@ -5,10 +5,6 @@ import Login from '../widgets/Login';
 import EmptyView from '../widgets/EmptyView';
 
 class HomeScreen extends React.Component {
-  static navigationOptions = {
-    header: null,
-  };
-
   render() {
     const {accessToken} = this.props;
     console.log(this.props.accessToken);

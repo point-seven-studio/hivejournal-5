@@ -164,58 +164,63 @@ export default class FeatureButtons extends React.Component {
         const filename = `${uuid()}.${ext}`; // Generate unique name
         this.setState({uploading: true});
 
-        storage()
-          .ref(`notes/images/${filename}`)
-          .putFile(this.state.imageUri)
-          .on(
-            storage.TaskEvent.STATE_CHANGED,
-            (snapshot) => {
-              let state = {};
-              state = {
-                ...this.state,
-                progress:
-                  (snapshot.bytesTransferred / snapshot.totalBytes) * 100, // Calculate progress percentage
-              };
-              if (snapshot.state === storage.TaskState.SUCCESS) {
-                this.completed = true;
-                const {item} = this.props;
-                if (item) {
-                  this.props.updateNoteImage({
-                    note_id: item._id,
-                    image_url: snapshot.downloadURL,
-                    cb: () => {
-                      state = {
-                        ...state,
-                        uploading: false,
-                        imageUri: '',
-                        progress: 0,
-                      };
-                      this.setState(state);
-                      this.props.onUpdate(false, 0);
-                    },
-                  });
-                } else {
-                  this.setState({
-                    uploading: false,
-                    imageUri: '',
-                    progress: 0,
-                  });
-                  this.props.onSelectImage(snapshot.downloadURL);
-                  this.props.onUpdate(false, 0);
-                }
+        const imageRef = storage().ref(`notes/images/${filename}`);
+        imageRef.putFile(this.state.imageUri).on(
+          storage.TaskEvent.STATE_CHANGED,
+          (snapshot) => {
+            let state = {};
+            state = {
+              ...this.state,
+              progress: (snapshot.bytesTransferred / snapshot.totalBytes) * 100, // Calculate progress percentage
+            };
+            if (snapshot.state === storage.TaskState.SUCCESS) {
+              this.completed = true;
+              const {item} = this.props;
+              if (item) {
+                this.props.updateNoteImage({
+                  note_id: item._id,
+                  image_url: snapshot.downloadURL,
+                  cb: () => {
+                    state = {
+                      ...state,
+                      uploading: false,
+                      imageUri: '',
+                      progress: 0,
+                    };
+                    this.setState(state);
+                    this.props.onUpdate(false, 0);
+                  },
+                });
               } else {
-                if (this.completed === false) {
-                  this.setState(state);
-                  this.props.onUpdate(state.uploading, state.progress);
-                }
+                this.setState({
+                  uploading: false,
+                  imageUri: '',
+                  progress: 0,
+                });
+
+                imageRef
+                  .getDownloadURL()
+                  .then((url) => {
+                    this.props.onSelectImage(url);
+                    this.props.onUpdate(false, 0);
+                  })
+                  .catch((error) => {
+                    this.props.onUpdate(false, 0);
+                  });
               }
-            },
-            () => {
-              // unsubscribe();
-              // eslint-disable-next-line no-alert
-              alert('Sorry, Try again.');
-            },
-          );
+            } else {
+              if (this.completed === false) {
+                this.setState(state);
+                this.props.onUpdate(state.uploading, state.progress);
+              }
+            }
+          },
+          () => {
+            // unsubscribe();
+            // eslint-disable-next-line no-alert
+            alert('Sorry, Try again.');
+          },
+        );
       }
     });
   };

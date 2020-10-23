@@ -10,7 +10,6 @@ import {
   Dimensions,
   TextInput,
 } from 'react-native';
-// import {getInset} from 'react-native-safe-area-view';
 import DraggableFlatList from '../../widgets/DraggableFlatList';
 import SettingConstants from '../../constants/SettingConstants';
 // import Spotify from 'rn-spotify-sdk'
@@ -33,14 +32,7 @@ import * as RootNavigation from '../../navigation/RootNavigation';
 
 const hex1 = require('../../../assets/icons/blue_hex.png');
 const hex2 = require('../../../assets/icons/orange_hex.png');
-
-const {width, height} = Dimensions.get('window');
-// const landScape = width > height;
-// const bottomPadding = getInset('bottom', landScape);
-// const topPadding = getInset('bottom', landScape);
-const bottomPadding = Utils.getInsetBottom();
-const topPadding = Utils.getInsetTop();
-const mainAreaHeight = height - topPadding - bottomPadding - 100 - 60 - 58;
+const mainAreaHeight = Utils.getClientHeight() - 100 - 60 - 58;
 const scaleHeight = mainAreaHeight / 20;
 
 const SCALES = [];
@@ -116,7 +108,7 @@ class FlowScreen extends React.Component {
   }
 
   _setFlowBorder = () => {
-    this.props.navigation.setParams({
+    RootNavigation.setParams({
       border: Utils.getFlowBorder(this.props.flowJourney),
     });
   };
@@ -155,7 +147,11 @@ class FlowScreen extends React.Component {
                     style={{flex: 1, marginRight: 30, backgroundColor: '#ccc'}}
                   />
                 </View>
-                <View style={{position: 'relative', width: '100%'}}>
+                <View
+                  style={{
+                    position: 'relative',
+                    width: '100%',
+                  }}>
                   <Image
                     source={hex1}
                     style={[styles.hexIcon, {marginLeft: -30}]}
@@ -404,12 +400,9 @@ class FlowScreen extends React.Component {
                         });
 
                         setTimeout(() => {
-                          this.props.screenProps.emit(
-                            'TOGGLE_FLOW_JOURNEY',
-                            {},
-                          );
+                          global.eventEmitter.emit('TOGGLE_FLOW_JOURNEY', {});
                         }, 500);
-                        this.props.screenProps.emit('SAVED_FLOW', {});
+                        global.eventEmitter.emit('SAVED_FLOW', {});
                       }
                     },
                   );
@@ -548,8 +541,8 @@ class FlowScreen extends React.Component {
 
     return (
       <Locker {...this.props}>
-        <SafeAreaView style={styles.screen}>
-          <View style={styles.container}>
+        <SafeAreaView style={[styles.screen]}>
+          <View style={[styles.container]}>
             <LoadingOverlay loading={loading} />
             <View style={styles.padArea} />
 

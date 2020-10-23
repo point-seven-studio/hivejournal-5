@@ -79,8 +79,7 @@ const initialState = {
   doorway: 0,
   fcmToken: '',
   tags: Tags,
-  // selectedFont: 'none',
-  selectedFont: false,
+  selectedFont: 'none',
   user: {
     birthdate: '',
     over13: false,
@@ -110,10 +109,12 @@ function SettingReducer(state = initialState, action) {
   let res = null;
   switch (action.type) {
     case SettingConstants.SET_RESET:
+      console.log('SET_RESET', action.response);
       AsyncStorage.clear();
       return Object.assign({}, initialState, {});
 
     case SettingConstants.SET_RESTORE:
+      console.log('SET_RESPONSE', action.response);
       let restored = Object.assign({}, initialState, action.response);
       if (typeof action.response.restUpJourney.sleepAmount === 'undefined') {
         restored.restUpJourney['sleepAmount'] = 8;
@@ -372,7 +373,7 @@ function SettingReducer(state = initialState, action) {
       return state;
   }
 
-  console.log('* SAVED selectedFont', res.selectedFont);
+  console.log('* SAVED selectedFont', action.type, res.selectedFont);
   AsyncStorage.setItem('USER_SETTINGS', JSON.stringify(res));
   updateSettings(res);
   return res;

@@ -25,10 +25,6 @@ import Utils from '../../utils';
 import styles from './_styles';
 
 class ThreeQJourney extends React.Component {
-  static navigationOptions = {
-    header: null,
-  };
-
   constructor(props) {
     super(props);
     this.state = this.initialState;
@@ -54,7 +50,9 @@ class ThreeQJourney extends React.Component {
     this._init();
   }
   _init = () => {
-    if (!this.mount) {return;}
+    if (!this.mount) {
+      return;
+    }
     const {spotifyEnabled} = this.props;
 
     this._setNewToday();
@@ -67,7 +65,7 @@ class ThreeQJourney extends React.Component {
       this._scheduleTask,
       SettingConstants.JIMMY_SCHEDULER_INTERVAL,
     );
-    global.eventEmitter.addListener('LOGOUT', data => {
+    global.eventEmitter.addListener('LOGOUT', (data) => {
       if (!this.mount) {
         return;
       }
@@ -106,7 +104,7 @@ class ThreeQJourney extends React.Component {
     ];
   };
 
-  _generateBtnIndexes = idx => {
+  _generateBtnIndexes = (idx) => {
     const {guide} = this.props;
     return Utils.shuffle(
       idx === 1
@@ -124,7 +122,7 @@ class ThreeQJourney extends React.Component {
     ];
   };
 
-  _getIntroText = idx => {
+  _getIntroText = (idx) => {
     const {guide} = this.props;
     let ii = this.state.introIndexes[idx][0];
     return DummyData.threeThings[guide].introTexts[idx][ii];
@@ -239,7 +237,7 @@ class ThreeQJourney extends React.Component {
     });
   };
 
-  onKeyPressAnswer = e => {
+  onKeyPressAnswer = (e) => {
     const {questionIndex} = this.state;
     const {guide, toneEnabled, noteVisibility} = this.props;
     if (e.nativeEvent.key === 'Enter') {
@@ -256,7 +254,7 @@ class ThreeQJourney extends React.Component {
           q_good: this.state.question,
           a_good: Utils.encrypt(this.state.answer),
           q_reason: '',
-          'a_reason': '',
+          a_reason: '',
         });
       } else {
         entries[entries.length - 1].q_reason = this.state.question;
@@ -305,9 +303,7 @@ class ThreeQJourney extends React.Component {
             },
             note_orig: Utils.encrypt(origText),
             note_tags: Utils.getTags(origText),
-            creation_timestamp: moment()
-              .tz(this.props.location)
-              .format(),
+            creation_timestamp: moment().tz(this.props.location).format(),
             entry_ip: '0.0.0.0',
             entry_app_type: 'mobile',
             entry_app_version: '1.0',
@@ -343,7 +339,7 @@ class ThreeQJourney extends React.Component {
                       'Basic ' + Utils.btoa('apiKey:' + apiData.key),
                   },
                 })
-                  .then(response => {
+                  .then((response) => {
                     if (response.status === 200) {
                       note.ibm_tone = {
                         document_tone: response.data.document_tone,
@@ -360,7 +356,7 @@ class ThreeQJourney extends React.Component {
                       );
                     }
                   })
-                  .catch(error => {
+                  .catch((error) => {
                     this.setState(
                       {
                         loading: false,
@@ -385,7 +381,7 @@ class ThreeQJourney extends React.Component {
     }
   };
 
-  onChangeAnswer = text => {
+  onChangeAnswer = (text) => {
     this.setState({
       answer: text,
     });
@@ -422,7 +418,7 @@ class ThreeQJourney extends React.Component {
     });
   };
 
-  _saveNote = note => {
+  _saveNote = (note) => {
     AsyncStorage.getItem('USER_ID', (err, user_id) => {
       let arg = JSON.parse(JSON.stringify(note));
       arg.user_id = user_id;
@@ -434,7 +430,7 @@ class ThreeQJourney extends React.Component {
         () => {
           this.props.createNote({
             data: arg,
-            cb: res => {
+            cb: (res) => {
               console.log(res);
               this.props.setLastNote({
                 value: arg,
@@ -478,7 +474,7 @@ class ThreeQJourney extends React.Component {
           });
         },
       );
-});
+    });
   };
 
   _getRecentlyPlayed = (session, note) => {
@@ -512,7 +508,7 @@ class ThreeQJourney extends React.Component {
     */
   };
 
-  onCheckSpotify = note => {
+  onCheckSpotify = (note) => {
     /*
     let session = Spotify.getSession();
     if(session === null) {
@@ -539,7 +535,7 @@ class ThreeQJourney extends React.Component {
     */
   };
 
-  _procSpotifySaveNote = note => {
+  _procSpotifySaveNote = (note) => {
     /*
     if(this.props.spotifyEnabled === true) {
       this.onCheckSpotify(note);
@@ -677,7 +673,7 @@ class ThreeQJourney extends React.Component {
   }
 }
 
-const mapStateToProps = state => {
+const mapStateToProps = (state) => {
   return {
     screenName: state.SettingReducer.screenName,
     streamFont: state.SettingReducer.streamFont,
@@ -697,17 +693,14 @@ const mapStateToProps = state => {
   };
 };
 
-const mapDispatchToProps = dispatch => {
+const mapDispatchToProps = (dispatch) => {
   return {
-    setLastNote: req => dispatch(CommonActions.setLastNote(req.value, req.id)),
-    createNote: req => dispatch(MongoActions.createNote(req.data, req.cb)),
-    setSettings: req =>
+    setLastNote: (req) =>
+      dispatch(CommonActions.setLastNote(req.value, req.id)),
+    createNote: (req) => dispatch(MongoActions.createNote(req.data, req.cb)),
+    setSettings: (req) =>
       dispatch(SettingActions.setSettings(req.type, req.value)),
   };
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(ThreeQJourney);
-
+export default connect(mapStateToProps, mapDispatchToProps)(ThreeQJourney);

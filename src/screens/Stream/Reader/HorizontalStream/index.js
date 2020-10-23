@@ -30,7 +30,7 @@ export default class HorizontalStream extends React.Component {
     this.state = {
       isClickedEllipses: false,
       isFlipped: false,
-      index: props.slides.findIndex(item => {
+      index: props.slides.findIndex((item) => {
         return item._id === props.selected._id;
       }),
       dimensions: [],
@@ -63,7 +63,7 @@ export default class HorizontalStream extends React.Component {
     this.mount = false;
   }
 
-  setItem = index => {
+  setItem = (index) => {
     this.refs.sliderX.scrollBy(index, false);
   };
 
@@ -91,12 +91,12 @@ export default class HorizontalStream extends React.Component {
     const {width, height} = Dimensions.get('window');
 
     let isFirst =
-      slides.findIndex(_item => {
+      slides.findIndex((_item) => {
         return _item._id === item._id;
       }) === 0;
 
     let isLast =
-      slides.findIndex(_item => {
+      slides.findIndex((_item) => {
         return _item._id === item._id;
       }) ===
       slides.length - 1;
@@ -106,7 +106,8 @@ export default class HorizontalStream extends React.Component {
     let imgHeight = 0;
     if (
       dimensions[index] &&
-      (dimensions[index].width > 0 && dimensions[index].height > 0)
+      dimensions[index].width > 0 &&
+      dimensions[index].height > 0
     ) {
       image = typeof item.imageURL !== 'undefined' ? item.imageURL : '';
       // let rate = dimensions[index].width / dimensions[index].height;
@@ -148,7 +149,7 @@ export default class HorizontalStream extends React.Component {
             index={this.state.index}
             item={item}
             onFlipView={this.onFlipView}
-            setLoading={v => this.setState({processing: v})}
+            setLoading={(v) => this.setState({processing: v})}
             {...this.props}
           />
         }
@@ -260,7 +261,7 @@ export default class HorizontalStream extends React.Component {
     );
   };
 
-  onIndexChanged = index => {
+  onIndexChanged = (index) => {
     if (!this.mount) {
       return;
     }
@@ -285,12 +286,13 @@ export default class HorizontalStream extends React.Component {
     slides.forEach((item, _index) => {
       items.push(this._renderItem(item, _index));
     });
-
+    console.log('xxx = ', Utils.nativeBaseDoesHeaderCorrectlyAlready());
     return (
       <View
         style={[
           {
-            top: Utils.nativeBaseDoesHeaderCorrectlyAlready() ? -45 : 0,
+            // top: Utils.nativeBaseDoesHeaderCorrectlyAlready() ? -45 : 0,
+            top: 0,
           },
           styles.otherNoteModal,
           {

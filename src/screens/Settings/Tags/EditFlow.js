@@ -15,9 +15,10 @@ import ModalWrapper from 'react-native-modal-wrapper';
 import {styles} from '../_styles';
 import {SettingActions} from '../../../actions';
 // import Tags from '../../../constants/Tags';
+import * as RootNavigation from '../../../navigation/RootNavigation';
 
-const deleteIcon = require('../../../../assets/icons/delete.png');
 const createIcon = require('../../../../assets/icons/plus_orange.png');
+const deleteIcon = require('../../../../assets/icons/delete.png');
 const snSelectStyle = {
   viewContainer: {
     marginLeft: 15,
@@ -41,23 +42,8 @@ for (let i = 0; i <= 10; i++) {
 }
 
 class EditFlow extends React.Component {
-  static navigationOptions = ({navigation}) => {
-    return {
-      title: 'Edit Flow Tags',
-      headerBackTitle: '',
-      headerRight: (
-        <TouchableOpacity
-          onPress={navigation.getParam('onAddTag')}
-          style={{marginRight: 10}}>
-          <Image source={createIcon} style={{width: 30, height: 30}} />
-        </TouchableOpacity>
-      ),
-    };
-  };
-
   constructor(props) {
     super(props);
-    // let index = props.navigation.getParam('index');
     let index = props.route.params?.index ?? 0;
     let data = props.tags[index];
     let positions = [];
@@ -87,9 +73,17 @@ class EditFlow extends React.Component {
   }
 
   componentDidMount() {
-    this.props.navigation.setParams({onAddTag: this.onAddTag});
-    const {tags} = this.props;
+    const {tags, navigation} = this.props;
     const {index, positions} = this.state;
+
+    navigation.setOptions({
+      headerRight: (props) => (
+        <TouchableOpacity onPress={this.onAddTag} style={{marginRight: 10}}>
+          <Image source={createIcon} style={{width: 30, height: 30}} />
+        </TouchableOpacity>
+      ),
+    });
+
     let data = tags[index];
     if (typeof data.positions === 'undefined') {
       this._onUpdate('', positions, '');
@@ -196,7 +190,7 @@ class EditFlow extends React.Component {
   };
 
   render() {
-    const {tags, navigation} = this.props;
+    const {tags, route} = this.props;
     const {
       positions,
       isOpenedModal,
@@ -205,8 +199,7 @@ class EditFlow extends React.Component {
       maxValue,
       type,
     } = this.state;
-    // let index = navigation.getParam('index');
-    let index = this.props.route.params?.index ?? 0;
+    let index = route.params?.index ?? 0;
     let data = tags[index];
     console.log(data, positions);
     let satisfactions = [];

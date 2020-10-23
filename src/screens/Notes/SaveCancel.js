@@ -7,10 +7,6 @@ import styles from './_styles';
 const bookIcon = require('../../../assets/icons/book-open-1.png');
 
 class SaveCancel extends React.Component {
-  static navigationOptions = {
-    header: null,
-  };
-
   constructor(props) {
     super(props);
     this.state = {

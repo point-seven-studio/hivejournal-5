@@ -189,7 +189,7 @@ export default StyleSheet.create({
     position: 'absolute',
     zIndex: 9999,
     height: Utils.getClientHeight() - 80,
-    width: 150,
+    width: 170,
     marginTop: 40,
     right: 0,
   },

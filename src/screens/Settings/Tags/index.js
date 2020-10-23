@@ -34,13 +34,6 @@ class TagCheckBox extends React.Component {
 }
 
 class Tags extends React.Component {
-  static navigationOptions = ({navigation}) => {
-    return {
-      title: 'Journals',
-      headerBackTitle: '',
-    };
-  };
-
   constructor(props) {
     super(props);
 
@@ -398,6 +391,7 @@ class Tags extends React.Component {
     return (
       <SafeAreaView>
         <ScrollView
+          style={styles.whiteBG}
           ref={(ref) => (this.scrollView = ref)}
           onContentSizeChange={this.onContentSizeChange}>
           <View style={styles.categoriesView}>

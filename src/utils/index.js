@@ -9,8 +9,7 @@ import SettingConstants from '../constants/SettingConstants';
 import AsyncStorage from '@react-native-community/async-storage';
 import {showMessage} from 'react-native-flash-message';
 import {GoogleAnalyticsTracker} from 'react-native-google-analytics-bridge';
-// import SafeAreaView from 'react-native-safe-area-view';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import StaticSafeAreaInsets from 'react-native-static-safe-area-insets';
 
 const chars =
   'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=';
@@ -239,22 +238,8 @@ let Utils = {
     );
   },
   nativeBaseDoesHeaderCorrectlyAlready: () => {
-    // if (!DeviceInfo.hasNotch()) {
-    //   return true
-    // }
-    // DeviceInfo.getModel().then((model) => {
-    // console.log(model);
-    // });
-
-    // const model = DeviceInfo.getModel();
-    const model = DeviceInfo.getDeviceId();
-    console.log(model);
-    switch (model) {
-      case 'iPhone X':
-      case 'iPhone XS':
-      case 'iPhone XR':
-      case 'iPhone XS Max':
-        return true;
+    if (Utils.getInsetBottom() > 0) {
+      return true;
     }
     return false;
   },
@@ -364,30 +349,17 @@ let Utils = {
   },
 
   getClientHeight: () => {
-    // const insets = useSafeAreaInsets();
-    // const bottomPadding = insets.bottom;
-    // const topPadding = insets.top;
-    return Dimensions.get('window').height; // - bottomPadding - topPadding;
+    const bottomPadding = Utils.getInsetBottom();
+    const topPadding = Utils.getInsetTop();
+    return Dimensions.get('window').height - bottomPadding - topPadding;
   },
 
   getInsetBottom: () => {
-    // const {width, height} = Dimensions.get('window');
-    // const landScape = width > height;
-    // const bottomPadding = SafeAreaView.getInset('bottom', landScape);
-    // return bottomPadding;
-    return 0;
-    const insets = useSafeAreaInsets();
-    return insets.bottom;
+    return StaticSafeAreaInsets.safeAreaInsetsBottom;
   },
 
   getInsetTop: () => {
-    // const {width, height} = Dimensions.get('window');
-    // const landScape = width > height;
-    // const topPadding = SafeAreaView.getInset('top', landScape);
-    // return topPadding;
-    return 0;
-    const insets = useSafeAreaInsets();
-    return insets.top;
+    return StaticSafeAreaInsets.safeAreaInsetsTop;
   },
 };
 

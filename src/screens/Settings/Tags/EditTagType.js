@@ -21,13 +21,6 @@ import * as RootNavigation from '../../../navigation/RootNavigation';
 // const deleteIcon = require('../../../../assets/icons/delete.png');
 
 class EditTagType extends React.Component {
-  static navigationOptions = () => {
-    return {
-      title: 'Edit Journal',
-      headerBackTitle: '',
-    };
-  };
-
   constructor(props) {
     super(props);
 
@@ -48,7 +41,7 @@ class EditTagType extends React.Component {
       noteLocked: false,
     };
 
-    if (props.navigation) {
+    if (props.route) {
       // index = props.navigation.getParam('index');
       index = props.route.params?.index ?? 0;
     }
@@ -305,7 +298,10 @@ class EditTagType extends React.Component {
     }
 
     return (
-      <KeyboardAvoidingView style={{flex: 1}} behavior="padding" enabled>
+      <KeyboardAvoidingView
+        style={{flex: 1, backgroundColor: 'white'}}
+        behavior="padding"
+        enabled>
         {typeof this.props.navigation === 'undefined' && (
           <View style={{marginTop: 30, marginBottom: 15}}>
             <Text

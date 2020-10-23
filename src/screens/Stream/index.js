@@ -1,6 +1,6 @@
 /* eslint-disable react-native/no-inline-styles */
 import React from 'react';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
 import {
   View,
   TouchableOpacity,
@@ -18,7 +18,7 @@ import SunCalc from 'suncalc';
 import SettingConstants from '../../constants/SettingConstants';
 import ImageConstants from '../../constants/ImageConstants';
 import LoadingOverlay from '../../widgets/LoadingOverlay';
-import {MongoActions, SettingActions} from '../../actions';
+import { MongoActions, SettingActions } from '../../actions';
 import Utils from '../../utils';
 import styles from './_styles';
 // import ThreeQJourney from './ThreeQJourney';
@@ -41,10 +41,6 @@ import * as RootNavigation from '../../navigation/RootNavigation';
 const clouds_bg = require('../../../assets/images/clouds.png');
 
 class StreamScreen extends React.Component {
-  static navigationOptions = {
-    header: null,
-  };
-
   constructor(props) {
     super(props);
     this.state = this.initialState;
@@ -143,7 +139,7 @@ class StreamScreen extends React.Component {
     });
 
     global.eventEmitter.addListener('EDIT_MODE', (data) => {
-      const {note} = this.state;
+      const { note } = this.state;
       this.setState({
         editMode: data.mode,
         background: note ? note.note.background_image : -1,
@@ -211,7 +207,7 @@ class StreamScreen extends React.Component {
       },
       () => {
         this._loadNotes((res) => {
-          const {mongoNotes} = this.props;
+          const { mongoNotes } = this.props;
           // const filteredNotes = res.filter(n => {
           const filteredNotes = mongoNotes.filter((n) => {
             return n.archived !== true;
@@ -250,7 +246,7 @@ class StreamScreen extends React.Component {
   };
 
   _loadNotes = (callback) => {
-    const {pageNum, selectedTagIndex} = this.state;
+    const { pageNum, selectedTagIndex } = this.state;
     this.setState(
       {
         pageNum: pageNum + 1,
@@ -389,9 +385,9 @@ class StreamScreen extends React.Component {
     });
   };
 
-  _renderItem = ({item, index}) => {
-    const {note} = this.state;
-    const {toneEnabled, tonePack} = this.props;
+  _renderItem = ({ item, index }) => {
+    const { note } = this.state;
+    const { toneEnabled, tonePack } = this.props;
 
     if (item.archived === true) {
       return null;
@@ -402,10 +398,10 @@ class StreamScreen extends React.Component {
         onPress={() => this.selectNote(item, true)}
         style={[
           styles.noteCol,
-          {marginRight: 10, padding: 5},
+          { marginRight: 10, padding: 5 },
           note &&
-            note.creation_timestamp === item.note.creation_timestamp &&
-            styles.selectedNoteCol,
+          note.creation_timestamp === item.note.creation_timestamp &&
+          styles.selectedNoteCol,
         ]}>
         <StreamIcon
           item={item}
@@ -454,7 +450,7 @@ class StreamScreen extends React.Component {
   };
 
   _getBackground = () => {
-    const {location, locations} = this.props;
+    const { location, locations } = this.props;
     if (locations.length === 0) {
       return ImageConstants.backgrounds[0];
     }
@@ -538,7 +534,7 @@ class StreamScreen extends React.Component {
       selectedTagIndex: index,
     });
 
-    global.eventEmitter.emit('CHANGED_COVER', {type: type, index: index});
+    global.eventEmitter.emit('CHANGED_COVER', { type: type, index: index });
   };
 
   onSelectJournal = (index) => {
@@ -548,7 +544,7 @@ class StreamScreen extends React.Component {
     });
     this.onToggleJournalSelector();
     setTimeout(() => {
-      const {footerMode} = this.state;
+      const { footerMode } = this.state;
       if (footerMode === 1) {
         // compose mode
         // open that journal and take them to the compose screen for that journal
@@ -585,8 +581,8 @@ class StreamScreen extends React.Component {
   };
 
   _getTagIndex = () => {
-    const {selectedTagIndex, note} = this.state;
-    const {tags} = this.props;
+    const { selectedTagIndex, note } = this.state;
+    const { tags } = this.props;
     let tagIndex = selectedTagIndex;
     if (note && tagIndex === -1) {
       tagIndex = tags.findIndex((item) => {
@@ -610,7 +606,7 @@ class StreamScreen extends React.Component {
   };
 
   onSelectBackground = (index) => {
-    const {background} = this.state;
+    const { background } = this.state;
     if (background !== index) {
       Utils.trackEvent('Action', 'User selects a background image');
     }
@@ -628,23 +624,23 @@ class StreamScreen extends React.Component {
         }
       },
     );
-    global.eventEmitter.emit('BACKGROUND_CHANGED', {background: new_bg});
+    global.eventEmitter.emit('BACKGROUND_CHANGED', { background: new_bg });
   };
 
   onPickColor = (color) => {
-    const {background} = this.state;
+    const { background } = this.state;
     if (background === -1 && color === 'black') {
       return;
     }
     this.setState({
       fontColor: color,
     });
-    global.eventEmitter.emit('COLOR_CHANGED', {color: color});
+    global.eventEmitter.emit('COLOR_CHANGED', { color: color });
   };
 
   updateNewTags = () => {
-    const {tags} = this.props;
-    const {note, newTags, insertedTags} = this.state;
+    const { tags } = this.props;
+    const { note, newTags, insertedTags } = this.state;
     const body = Utils.decrypt(note.note.note_orig);
     const selectedTagIndex = this._getTagIndex();
     let data = JSON.parse(JSON.stringify(newTags));
@@ -763,10 +759,10 @@ class StreamScreen extends React.Component {
     return (
       <Locker {...this.props}>
         <SafeAreaView style={styles.container}>
-          <View style={{flex: 1}}>
+          <View style={{ flex: 1 }}>
             <ImageBackground
-              style={{flex: 1}}
-              imageStyle={{height: Utils.getClientHeight()}}
+              style={{ flex: 1 }}
+              imageStyle={{ height: Utils.getClientHeight() }}
               source={this._getBackground()}>
               {visibleVideo && (
                 <Video
@@ -781,7 +777,7 @@ class StreamScreen extends React.Component {
               )}
               <Image
                 source={clouds_bg}
-                style={[styles.cloudsImg, {opacity: cloudsOpacity}]}
+                style={[styles.cloudsImg, { opacity: cloudsOpacity }]}
               />
               {location !== '' && (
                 <>
@@ -809,19 +805,19 @@ class StreamScreen extends React.Component {
 
               <LoadingOverlay loading={loading} />
 
-              <View style={{flex: 1, zIndex: 9999}}>
+              <View style={{ flex: 1, zIndex: 9999 }}>
                 {!isOpenedThreeQ && !isOpenedResetUp && selectedNote && (
                   <NoteModal
                     ref={(ref) => (this.noteModalRef = ref)}
                     {...this.props}
-                    setLoading={(v) => this.setState({loading: v})}
+                    setLoading={(v) => this.setState({ loading: v })}
                     initNote={this.initNoteStates}
                     loading={loadingNotes}
                     onPullNotes={this.onPullNotes}
                     note={note}
                     insertedTags={insertedTags}
                     setNote={(v) => {
-                      this.setState({note: v});
+                      this.setState({ note: v });
                       this._updateInsertedTags(v);
                     }}
                     fontColor={fontColor}
@@ -837,7 +833,7 @@ class StreamScreen extends React.Component {
                     onPickColor={this.onPickColor}
                     onSelectBackground={this.onSelectBackground}
                     goComposeMode={this.goComposeMode}
-                    searchArgs={{searchText, searchTags}}
+                    searchArgs={{ searchText, searchTags }}
                   />
                 )}
                 {!isOpenedThreeQ &&
@@ -861,7 +857,15 @@ class StreamScreen extends React.Component {
                   }}>
                   </GestureRecognizer> */}
               </View>
-              {!isOpenedThreeQ && !isOpenedResetUp && (
+
+              <OtherNotes
+                {...this.props}
+                initNote={this.initNoteStates}
+                note={otherNote}
+                setNote={this.setOtherNote}
+              />
+
+              {/* {!isOpenedThreeQ && !isOpenedResetUp && (
                 <>
                   {!visibleVideo && (
                     <OtherNotes
@@ -891,7 +895,7 @@ class StreamScreen extends React.Component {
                   </View>
                   {visibleFooter === false && <View style={{height: 48}} />}
                 </>
-              )}
+              )} */}
 
               <JournalCover
                 ref={(ref) => (this.journalCoverRef = ref)}
@@ -927,7 +931,7 @@ class StreamScreen extends React.Component {
                 onPickColor={this.onPickColor}
               />
               {isVisibleFooter && note && editMode && (
-                <View style={{zIndex: 999999}}>
+                <View style={{ zIndex: 999999 }}>
                   <FooterTags
                     fontSize={fontSize}
                     selectedIndex={this._getTagIndex()}

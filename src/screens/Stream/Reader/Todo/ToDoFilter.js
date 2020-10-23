@@ -53,7 +53,7 @@ export default class ToDoFilter extends React.Component {
     );
   };
 
-  onSelectTag = tag => {
+  onSelectTag = (tag) => {
     let tags = [...this.state.selectedTags];
     let index = tags.indexOf(tag);
     console.log(index);
@@ -128,7 +128,7 @@ export default class ToDoFilter extends React.Component {
           />
         </View>
         {tags.length > 0 &&
-          [...new Set(tags)].map(tag => {
+          [...new Set(tags)].map((tag) => {
             if (!tag) {
               return null;
             }
