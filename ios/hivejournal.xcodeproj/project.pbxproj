@@ -25,6 +25,7 @@
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		A491668574034023B87E4F1E /* PremiumUltra3.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 422395E70387471E9B850C9B /* PremiumUltra3.ttf */; };
 		A8BE1CDFF1BB48A6B887D93D /* SpecialElite-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 154D51A38C7641CAA39A526A /* SpecialElite-Regular.ttf */; };
+		A932BFB4254A1062004C9FFB /* assets in Resources */ = {isa = PBXBuildFile; fileRef = A932BFB3254A1062004C9FFB /* assets */; };
 		B2D3F47290E44EFB977D29C6 /* PremiumUltra5.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B04D9D1DB6A64D9AB780B75B /* PremiumUltra5.ttf */; };
 		D730C89624C014A400168533 /* 41962868_m.jpg in Resources */ = {isa = PBXBuildFile; fileRef = D730C86D24C014A300168533 /* 41962868_m.jpg */; };
 		D730C89724C014A400168533 /* 97705860_m.jpg in Resources */ = {isa = PBXBuildFile; fileRef = D730C86E24C014A300168533 /* 97705860_m.jpg */; };
@@ -161,6 +162,7 @@
 		8ADF487171B2F3414BB63E7A /* Pods-hivejournal-tvOSTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-hivejournal-tvOSTests.debug.xcconfig"; path = "Target Support Files/Pods-hivejournal-tvOSTests/Pods-hivejournal-tvOSTests.debug.xcconfig"; sourceTree = "<group>"; };
 		938F2D66884E48F29DC48684 /* MaterialIcons.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = MaterialIcons.ttf; path = "../node_modules/react-native-vector-icons/Fonts/MaterialIcons.ttf"; sourceTree = "<group>"; };
 		94DC583FFAD2418ABD16E297 /* MaterialCommunityIcons.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = MaterialCommunityIcons.ttf; path = "../node_modules/react-native-vector-icons/Fonts/MaterialCommunityIcons.ttf"; sourceTree = "<group>"; };
+		A932BFB3254A1062004C9FFB /* assets */ = {isa = PBXFileReference; lastKnownFileType = folder; name = assets; path = ../assets; sourceTree = "<group>"; };
 		B04D9D1DB6A64D9AB780B75B /* PremiumUltra5.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = PremiumUltra5.ttf; path = ../assets/fonts/PremiumUltra5.ttf; sourceTree = "<group>"; };
 		C87B56108E65048C53505C04 /* Pods-hivejournal.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-hivejournal.release.xcconfig"; path = "Target Support Files/Pods-hivejournal/Pods-hivejournal.release.xcconfig"; sourceTree = "<group>"; };
 		C972E4D0A434335F5C902956 /* libPods-hivejournal-tvOSTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-hivejournal-tvOSTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -369,6 +371,7 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				A932BFB3254A1062004C9FFB /* assets */,
 				13B07FAE1A68108700A75B9A /* hivejournal */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				00E356EF1AD99517003FC87E /* hivejournalTests */,
@@ -779,6 +782,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A932BFB4254A1062004C9FFB /* assets in Resources */,
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				D7995AAE24BC964C00F20BE9 /* GoogleService-Info.plist in Resources */,
