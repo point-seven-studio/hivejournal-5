@@ -4,7 +4,6 @@ import {
   FlatList,
   View,
   ScrollView,
-  ImageBackground,
   Text,
   Dimensions,
   Animated,
@@ -21,8 +20,9 @@ import VerticalStream from './Reader/VerticalStream';
 import StreamSwitcher from './Reader/StreamSwitcher';
 import Colors from '../../constants/Colors';
 import GifLoader from '../../widgets/GifLoader';
+// import DevNoteDetails from '../../widgets/DevNoteDetails';
+// import TestImage from '../../widgets/TestImage';
 
-const note_bg = require('../../../assets/images/notebook_bg.png');
 const closeIcon = require('../../../assets/icons/glyph_close_32x32.png');
 
 export default class OtherNoteModal extends React.Component {
@@ -231,8 +231,12 @@ export default class OtherNoteModal extends React.Component {
     };
 
     let selectedNote = null;
+    let selectedNoteId = null;
     if (note) {
       selectedNote = note.note;
+    }
+    if (note._id) {
+      selectedNoteId = note._id;
     }
 
     let selectedFont = 'PremiumUltra5';
@@ -252,6 +256,11 @@ export default class OtherNoteModal extends React.Component {
           height: Dimensions.get('window').height - 50,
           overflow: 'hidden',
         }}>
+        {/* <DevNoteDetails
+          note_id={this.props.note._id}
+          note={this.props.note.note}
+          consoleLogNote={true}
+        /> */}
         {selectedNote.type === '3Q' ? (
           <View style={styles.q3note}>
             <ScrollView style={{height: '100%'}}>
@@ -349,11 +358,11 @@ export default class OtherNoteModal extends React.Component {
               })}
             </ScrollView>
 
-            <TouchableOpacity
-              style={{position: 'absolute', right: 10, marginTop: 10}}
+            {/* <TouchableOpacity
+              style={{ position: 'absolute', right: 10, marginTop: 10 }}
               onPress={this.onCloseModal}>
               <Image source={closeIcon} />
-            </TouchableOpacity>
+            </TouchableOpacity> */}
             <View style={[styles.divider, {height: '100%'}]} />
           </View>
         ) : selectedNote.type === 'sleep' ? (
@@ -424,45 +433,55 @@ export default class OtherNoteModal extends React.Component {
                         },
                         animatedStyle,
                       ]}>
-                      <ImageBackground
-                        imageStyle={{width: this.w, height: this.h}}
-                        style={[styles.noteBg, {height: this.h - 30}]}
-                        source={note_bg}>
-                        <View style={{width: this.w - 30, flex: 1}}>
-                          <ScrollView
-                            style={[{marginTop: 35}, styles.textWrapper]}>
-                            <View onStartShouldSetResponder={() => full}>
-                              <Text
-                                style={{
-                                  fontFamily: selectedFont,
-                                  fontSize: fontSize,
-                                  color: selectedColor,
-                                }}>
-                                {selectedNote.note_orig !== ''
-                                  ? Utils.decrypt(selectedNote.note_orig)
-                                  : ''}
-                              </Text>
+                      {/* <DevNoteDetails
+                        note_id={selectedNoteId}
+                        note={selectedNote}
+                        consoleLogNote={true}
+                      />
+                      <TestImage /> */}
+                      {/* --- PAPER BACKGROUND --- */}
+                      {/* <ImageBackground
+                            imageStyle={{ width: this.w, height: this.h }}
+                            style={[styles.noteBg, { height: this.h - 30 }]}
+                            source={note_bg}>
+                            <View style={{ width: this.w - 30, flex: 1 }}>
+                              <ScrollView
+                                style={[{ marginTop: 35 }, styles.textWrapper]}>
+                                <View onStartShouldSetResponder={() => full}>
+                                  <Text
+                                    style={{
+                                      fontFamily: selectedFont,
+                                      fontSize: fontSize,
+                                      color: selectedColor,
+                                    }}>
+                                    {selectedNote.note_orig !== ''
+                                      ? Utils.decrypt(selectedNote.note_orig)
+                                      : ''}
+                                  </Text>
+                                </View>
+                              </ScrollView>
                             </View>
-                          </ScrollView>
-                        </View>
-                      </ImageBackground>
-                      {full === true && (
-                        <View
-                          style={[styles.otherNoteCloseIcon, {width: '100%'}]}>
-                          <TouchableOpacity
-                            onPress={() => {
-                              this.setState({
-                                isSelectedNote: false,
-                              });
-                            }}>
-                            <Image source={closeIcon} />
-                          </TouchableOpacity>
-                        </View>
-                      )}
+                          </ImageBackground> */}
+
+                      {/* --- CLOSE CIRCLE ICON for the paper background */}
+                      {/* {full === true && (
+                            <View
+                              style={[styles.otherNoteCloseIcon, { width: '100%' }]}>
+                              <TouchableOpacity
+                                onPress={() => {
+                                  this.setState({
+                                    isSelectedNote: false,
+                                  });
+                                }}>
+                                <Image source={closeIcon} />
+                              </TouchableOpacity>
+                            </View>
+                          )} */}
                     </Animated.View>
                   )}
 
-                  {!full && (
+                  {/* --- SCREEN NAME --- */}
+                  {full && (
                     <>
                       <View
                         style={[
@@ -539,6 +558,16 @@ export default class OtherNoteModal extends React.Component {
             )}
           </>
         )}
+        {/* <DevNoteDetails
+          note_id={selectedNoteId}
+          note={selectedNote}
+          consoleLogNote={true}
+        /> */}
+        <TouchableOpacity
+          style={{position: 'absolute', right: 10, marginTop: 10}}
+          onPress={this.onCloseModal}>
+          <Image source={closeIcon} />
+        </TouchableOpacity>
       </View>
     );
   }

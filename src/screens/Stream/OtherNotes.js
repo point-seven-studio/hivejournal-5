@@ -1,11 +1,12 @@
 /* eslint-disable react-native/no-inline-styles */
 import React from 'react';
-import {View, FlatList, Image, TouchableOpacity} from 'react-native';
+import {View, FlatList, Image, TouchableOpacity, Text} from 'react-native';
 import ImageConstants from '../../constants/ImageConstants';
 import SettingConstants from '../../constants/SettingConstants';
 import Utils from '../../utils';
 import styles from './_styles';
 import GifLoader from '../../widgets/GifLoader';
+import DevNoteDetails from '../../widgets/DevNoteDetails';
 
 const lockIcon = require('../../../assets/icons/lock.png');
 
@@ -150,6 +151,8 @@ export default class OtherNotes extends React.Component {
     if (item.archived === true) {
       return null;
     }
+
+    rows.push(<DevNoteDetails note_id={item._id} note={item.note} />);
 
     let hexIconStyle = [styles.hexIcon, {width: size, height: size}];
     if (item.note.type === '3Q') {

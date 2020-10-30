@@ -3,6 +3,7 @@ import {Image} from 'react-native';
 import SettingConstants from '../../constants/SettingConstants';
 import ImageConstants from '../../constants/ImageConstants';
 import styles from './_styles';
+import DevNoteDetails from '../../widgets/DevNoteDetails';
 
 export default class StreamIcon extends React.Component {
   render() {
@@ -19,6 +20,8 @@ export default class StreamIcon extends React.Component {
         />,
       );
     }
+
+    rows.push(<DevNoteDetails note_id={item._id} note={item.note} />);
 
     if (item.note.type === '3Q') {
       let img = (
@@ -37,10 +40,10 @@ export default class StreamIcon extends React.Component {
       ) {
         let tones = item.note.ibm_tone.document_tone.tones;
         if (tones.length > 0) {
-          if (tones.filter(e => e.tone_id === 'joy').length > 0) {
+          if (tones.filter((e) => e.tone_id === 'joy').length > 0) {
             if (
               tones.filter(
-                e =>
+                (e) =>
                   e.tone_id === 'anger' ||
                   e.tone_id === 'fear' ||
                   e.tone_id === 'sadness',
@@ -88,7 +91,7 @@ export default class StreamIcon extends React.Component {
       ) {
         let tones = item.note.ibm_tone.document_tone.tones;
         if (tones.length > 0) {
-          if (tones.filter(e => e.tone_id === 'joy').length > 0) {
+          if (tones.filter((e) => e.tone_id === 'joy').length > 0) {
             // if contains joy
             rows.push(
               <Image
@@ -111,8 +114,8 @@ export default class StreamIcon extends React.Component {
               });
 
               updated = joy.concat(updated).slice(0);
-              for  (let ii = updated.length - 1; ii >= 0; ii--) {
-                let initR = (140 - 20 * (updated.length -  1) - 50) / 2;
+              for (let ii = updated.length - 1; ii >= 0; ii--) {
+                let initR = (140 - 20 * (updated.length - 1) - 50) / 2;
                 let tone = updated[ii];
                 stack.push(
                   <Image
@@ -130,7 +133,7 @@ export default class StreamIcon extends React.Component {
             }
           } else {
             // display bottle
-            tones.sort(function(a, b) {
+            tones.sort(function (a, b) {
               return b.score - a.score;
             });
 
@@ -165,9 +168,8 @@ export default class StreamIcon extends React.Component {
           />,
         );
       }
-}
+    }
 
     return rows;
   }
 }
-

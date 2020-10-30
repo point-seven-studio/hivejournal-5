@@ -148,6 +148,7 @@ export default class HorizontalStream extends React.Component {
           <Front
             index={this.state.index}
             item={item}
+            isOwn={this.props.isOwn}
             onFlipView={this.onFlipView}
             setLoading={(v) => this.setState({processing: v})}
             {...this.props}

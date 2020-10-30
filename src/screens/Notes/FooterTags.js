@@ -27,9 +27,9 @@ export default class FooterTags extends React.Component {
       data = JSON.parse(JSON.stringify(allTags[selectedIndex]));
       journalTags = data.tags;
     } else {
-      allTags.forEach(j => {
+      allTags?.forEach((j) => {
         if (typeof j.tags !== 'string' && j.tags.length > 0) {
-          j.tags.forEach(t => {
+          j.tags.forEach((t) => {
             if (journalTags.indexOf(t) < 0) {
               journalTags.push(t);
             }

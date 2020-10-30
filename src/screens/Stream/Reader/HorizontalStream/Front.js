@@ -57,8 +57,8 @@ export default class Front extends React.Component {
       selectedBackground: props.item.note.background_image,
       keyboardShown: false,
       isShowTagsModal: false,
-      selectedMainTag: props.item.note.main_tag,
-      updatedTagIndex: props.tags.findIndex((item) => {
+      selectedMainTag: props?.item?.note?.main_tag,
+      updatedTagIndex: props?.tags?.findIndex((item) => {
         return item.type === props.item.note.main_tag;
       }),
       audioFiles: [],
@@ -247,7 +247,7 @@ export default class Front extends React.Component {
 
   _getMainTag = (tagName) => {
     let ret = 'j';
-    this.props.tags.forEach((item) => {
+    this?.props?.tags?.forEach((item) => {
       if (item.type === tagName) {
         ret = item.short;
       }
@@ -544,11 +544,15 @@ export default class Front extends React.Component {
                         : 'Anonymous'}
                     </Text>
                     */}
-                    <TouchableOpacity
-                      // style={tdrStyles.plusButton}
-                      onPress={this.props.goComposeMode}>
-                      <Image source={plusIcon} style={frontStyles.plusIcon} />
-                    </TouchableOpacity>
+
+                    {/* --- PLUS CIRCLE BUTTON NEW NOTE --- */}
+                    {this.props.isOwn && (
+                      <TouchableOpacity
+                        // style={tdrStyles.plusButton}
+                        onPress={this.props.goComposeMode}>
+                        <Image source={plusIcon} style={frontStyles.plusIcon} />
+                      </TouchableOpacity>
+                    )}
                   </View>
                 </>
               )}

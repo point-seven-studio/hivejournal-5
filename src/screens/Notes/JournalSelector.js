@@ -26,7 +26,7 @@ export default class JournalSelector extends React.Component {
     let rows = [];
     let cols = [];
 
-    allTags.forEach((tag, idx) => {
+    allTags?.forEach((tag, idx) => {
       if (typeof categories[tag.category] === 'undefined') {
         categories[tag.category] = [];
       }
