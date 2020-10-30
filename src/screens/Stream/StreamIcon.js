@@ -1,12 +1,12 @@
 import React from 'react';
-import {Image} from 'react-native';
+import { Image, Text, View, ScrollView } from 'react-native';
 import SettingConstants from '../../constants/SettingConstants';
 import ImageConstants from '../../constants/ImageConstants';
 import styles from './_styles';
 
 export default class StreamIcon extends React.Component {
   render() {
-    const {toneEnabled, tonePack, item, index} = this.props;
+    const { toneEnabled, tonePack, item, index } = this.props;
     let rows = [];
 
     if (item.note.failed === true) {
@@ -19,7 +19,36 @@ export default class StreamIcon extends React.Component {
         />,
       );
     }
-
+    rows.push(
+      <View style={{
+        marginVertical: 50,
+        backgroundColor: "#ffffff",
+        position: "absolute",
+        zIndex: 9999,
+        minWidth: 60,
+        maxWidth: 70,
+        paddingLeft: 4,
+        borderStyle: "solid",
+        borderColor: "#000000",
+        borderWidth: 1
+      }}>
+        <Text style={{
+          fontSize: 8
+        }}>
+          {"\n"}
+          {item.note.main_tag}
+          {"\n"}
+          {/* User: {item.note.user_id} | {item.note.screen_name} */}
+          {item.note.screen_name.slice(0, 6)}
+          {" (" + item._id.slice(item._id.length - 4) + ")"}
+          {"\n"}
+          View: {item.note.permissions.see}
+          {"\n"}
+          Read: {item.note.permissions.read}
+          {"\n"}
+        </Text>
+      </View>
+    );
     if (item.note.type === '3Q') {
       let img = (
         <Image
@@ -111,8 +140,8 @@ export default class StreamIcon extends React.Component {
               });
 
               updated = joy.concat(updated).slice(0);
-              for  (let ii = updated.length - 1; ii >= 0; ii--) {
-                let initR = (140 - 20 * (updated.length -  1) - 50) / 2;
+              for (let ii = updated.length - 1; ii >= 0; ii--) {
+                let initR = (140 - 20 * (updated.length - 1) - 50) / 2;
                 let tone = updated[ii];
                 stack.push(
                   <Image
@@ -121,7 +150,7 @@ export default class StreamIcon extends React.Component {
                     resizeMethod={'resize'}
                     style={[
                       styles.toneImg,
-                      {right: initR, marginRight: ii * 20, marginTop: -ii * 10},
+                      { right: initR, marginRight: ii * 20, marginTop: -ii * 10 },
                     ]}
                   />,
                 );
@@ -130,7 +159,7 @@ export default class StreamIcon extends React.Component {
             }
           } else {
             // display bottle
-            tones.sort(function(a, b) {
+            tones.sort(function (a, b) {
               return b.score - a.score;
             });
 
@@ -165,7 +194,7 @@ export default class StreamIcon extends React.Component {
           />,
         );
       }
-}
+    }
 
     return rows;
   }

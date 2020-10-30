@@ -1,13 +1,13 @@
 /* eslint-disable react-native/no-inline-styles */
 import React from 'react';
-import {Image, TouchableOpacity} from 'react-native';
+import { Image, TouchableOpacity } from 'react-native';
 import styles from '../_styles';
 
 const closeIcon = require('../../../../assets/icons/glyph_close_32x32.png');
 
 export default class StreamSwitcher extends React.Component {
   render() {
-    const {onCloseModal, large} = this.props;
+    const { onCloseModal, large } = this.props;
 
     return (
       <>
@@ -19,7 +19,7 @@ export default class StreamSwitcher extends React.Component {
             resizeMethod={'resize'}
             style={[
               styles.closeIcon,
-              large === true && {width: 45, height: 45},
+              large === true && { width: 45, height: 45 },
             ]}
           />
         </TouchableOpacity>

@@ -21,12 +21,12 @@ export default class JournalSelector extends React.Component {
   }
 
   render() {
-    const {selected, isOpened, allTags, onSelect, from} = this.props;
+    const { selected, isOpened, allTags, onSelect, from } = this.props;
     let categories = {};
     let rows = [];
     let cols = [];
 
-    allTags.forEach((tag, idx) => {
+    allTags?.forEach((tag, idx) => {
       if (typeof categories[tag.category] === 'undefined') {
         categories[tag.category] = [];
       }
@@ -63,9 +63,9 @@ export default class JournalSelector extends React.Component {
               <Image
                 source={
                   ImageConstants.journalCoverThumbs[
-                    typeof allTags[r.index].cover === 'undefined'
-                      ? 0
-                      : allTags[r.index].cover
+                  typeof allTags[r.index].cover === 'undefined'
+                    ? 0
+                    : allTags[r.index].cover
                   ]
                 }
                 style={styles.thumb}
@@ -85,7 +85,7 @@ export default class JournalSelector extends React.Component {
         );
       });
       rows.push(
-        <View key={`tags-row-${idx}`} style={{marginTop: 10}}>
+        <View key={`tags-row-${idx}`} style={{ marginTop: 10 }}>
           <Text
             style={[
               styles.tagText,
@@ -105,16 +105,16 @@ export default class JournalSelector extends React.Component {
     return (
       <View style={styles.container}>
         <ScrollView
-          style={[styles.container, {paddingBottom: 20}]}
-          contentContainerStyle={{paddingBottom: 40}}>
+          style={[styles.container, { paddingBottom: 20 }]}
+          contentContainerStyle={{ paddingBottom: 40 }}>
           {rows}
           {from === 'stream' && (
-            <View style={{height: Utils.getInsetBottom()}} />
+            <View style={{ height: Utils.getInsetBottom() }} />
           )}
         </ScrollView>
         {isOpened && (
           <TouchableOpacity
-            style={[styles.addButton, from === 'stream' && {bottom: 40}]}
+            style={[styles.addButton, from === 'stream' && { bottom: 40 }]}
             onPress={this.props.onAdd}>
             <Image source={closeIcon} style={styles.closeIcon} />
           </TouchableOpacity>
@@ -148,7 +148,7 @@ const styles = StyleSheet.create({
     height: 70,
   },
   closeIcon: {
-    transform: [{rotate: '45deg'}],
+    transform: [{ rotate: '45deg' }],
     width: 40,
     height: 40,
   },

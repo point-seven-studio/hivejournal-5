@@ -4,7 +4,7 @@
 /* eslint-disable no-undef */
 /* eslint-disable react-native/no-inline-styles */
 import React from 'react';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
 import {
   Alert,
   Image,
@@ -28,12 +28,12 @@ import storage from '@react-native-firebase/storage';
 import ImageProgress from 'react-native-image-progress';
 import * as Progress from 'react-native-progress';
 import ModalWrapper from 'react-native-modal-wrapper';
-import FlashMessage, {showMessage} from 'react-native-flash-message';
+import FlashMessage, { showMessage } from 'react-native-flash-message';
 import ApiConstants from '../../constants/ApiConstants';
 import LoadingOverlay from '../../widgets/LoadingOverlay';
 import JournalCover from './JournalCover';
 // import Spotify from 'rn-spotify-sdk';
-import {MongoActions, SettingActions, CommonActions} from '../../actions';
+import { MongoActions, SettingActions, CommonActions } from '../../actions';
 import Utils from '../../utils';
 // import Locker from '../../widgets/Locker';
 import CheckBox from '../../widgets/CheckBox';
@@ -86,7 +86,7 @@ class NotesScreen extends React.Component {
       footerMode: 1,
       isClickedEllipses: false,
       selectedPhoto: null,
-      selectedPermissions: {...this.defaultPermissions},
+      selectedPermissions: { ...this.defaultPermissions },
       isImageViewVisible: false,
       isRecording: false,
       userId: '',
@@ -142,7 +142,7 @@ class NotesScreen extends React.Component {
     });
 
     global.eventEmitter.addListener('NOTE_CREATED', () => {
-      const {lastNote, tags} = this.props;
+      const { lastNote, tags } = this.props;
       if (lastNote && lastNote.note) {
         let index = this.state.selectedTagIndex;
 
@@ -260,7 +260,7 @@ class NotesScreen extends React.Component {
   handleFirstConnectivityChange = (isConnected) => {
     if (isConnected === true) {
       // if online, refresh notes
-      global.eventEmitter.emit('NOTE_CREATED', {actual: false});
+      global.eventEmitter.emit('NOTE_CREATED', { actual: false });
       this.syncFailedQueue();
     }
   };
@@ -279,9 +279,8 @@ class NotesScreen extends React.Component {
             if (note_orig) {
               axios({
                 method: 'GET',
-                url: `${apiData.url}/v3/tone?version=${
-                  apiData.version
-                }&text=${encodeURIComponent(note_orig)}`,
+                url: `${apiData.url}/v3/tone?version=${apiData.version
+                  }&text=${encodeURIComponent(note_orig)}`,
                 headers: {
                   Authorization: 'Basic ' + Utils.btoa('apiKey:' + apiData.key),
                 },
@@ -487,8 +486,8 @@ class NotesScreen extends React.Component {
           loading: true,
         },
         () => {
-          const {lastNote} = this.props;
-          const {isCheckedLast} = this.state;
+          const { lastNote } = this.props;
+          const { isCheckedLast } = this.state;
 
           // If a note is saved which has that checkbox checked,
           if (
@@ -699,7 +698,7 @@ class NotesScreen extends React.Component {
   onSaveNote = () => {
     this.hideKeyboard();
     setTimeout(() => {
-      const {audioNoteUploadList, newTags, selectedTagIndex, body} = this.state;
+      const { audioNoteUploadList, newTags, selectedTagIndex, body } = this.state;
       if (audioNoteUploadList.length === 0 && !body) {
         Alert.alert(null, 'Nothing to save...');
         return;
@@ -723,17 +722,17 @@ class NotesScreen extends React.Component {
           {
             text: 'Yes',
             onPress: () => {
-              const {tags} = this.props;
+              const { tags } = this.props;
               let data = JSON.parse(JSON.stringify(tags));
               newTags.forEach((t) => {
                 data[selectedTagIndex].tags.push(t);
               });
-              this.props.setSettings({type: 'TAGS', value: data});
+              this.props.setSettings({ type: 'TAGS', value: data });
               this._onSaveNote();
             },
           },
         ],
-        {cancelable: false},
+        { cancelable: false },
       );
     }, 500);
   };
@@ -817,9 +816,8 @@ class NotesScreen extends React.Component {
         () => {
           axios({
             method: 'GET',
-            url: `${apiData.url}/v3/tone?version=${
-              apiData.version
-            }&text=${encodeURIComponent(origText)}`,
+            url: `${apiData.url}/v3/tone?version=${apiData.version
+              }&text=${encodeURIComponent(origText)}`,
             headers: {
               Authorization: 'Basic ' + Utils.btoa('apiKey:' + apiData.key),
             },
@@ -869,7 +867,7 @@ class NotesScreen extends React.Component {
   };
 
   onChangeText = (text) => {
-    const {generalPreferences} = this.props;
+    const { generalPreferences } = this.props;
     let chr = text.substr(this.state.selection.start - 1, 1);
     let code = chr.charCodeAt(0);
     if (generalPreferences.convertTagEnabled === true && code === 32) {
@@ -896,8 +894,8 @@ class NotesScreen extends React.Component {
   };
 
   updateNewTags = (cb) => {
-    const {tags} = this.props;
-    const {body, newTags, selectedTagIndex, insertedTags} = this.state;
+    const { tags } = this.props;
+    const { body, newTags, selectedTagIndex, insertedTags } = this.state;
     let data = JSON.parse(JSON.stringify(newTags));
     let insertedTagsData = JSON.parse(JSON.stringify(insertedTags));
     let curTags = Utils.getTags(body);
@@ -974,7 +972,7 @@ class NotesScreen extends React.Component {
   };
 
   onShowTagsModal = () => {
-    const {isShowTagsModal} = this.state;
+    const { isShowTagsModal } = this.state;
     if (isShowTagsModal === false) {
       Keyboard.dismiss();
     }
@@ -1004,7 +1002,7 @@ class NotesScreen extends React.Component {
   };
 
   _updateNoteOptions = (index) => {
-    const {streamFont, fontSize, tags} = this.props;
+    const { streamFont, fontSize, tags } = this.props;
     const tag = tags[index];
     this.setState({
       background:
@@ -1043,7 +1041,7 @@ class NotesScreen extends React.Component {
   };
 
   onSelectBackground = (index) => {
-    const {background} = this.state;
+    const { background } = this.state;
     if (background !== index) {
       Utils.trackEvent('Action', 'User selects a background image');
     }
@@ -1063,7 +1061,7 @@ class NotesScreen extends React.Component {
   };
 
   onPickColor = (color) => {
-    const {background} = this.state;
+    const { background } = this.state;
     if (background === -1 && color === 'black') {
       return;
     }
@@ -1077,7 +1075,7 @@ class NotesScreen extends React.Component {
   };
 
   onSelectCover = (index, isFromSelect) => {
-    const {footerMode} = this.state;
+    const { footerMode } = this.state;
     const tag = this.props.tags[index];
     const isTodoJournal = tag.type === 'todo';
     global.eventEmitter.emit('CHANGED_COVER', {
@@ -1116,7 +1114,7 @@ class NotesScreen extends React.Component {
 
     if (footerMode === 2) {
       RootNavigation.navigate('HomeStack');
-      global.eventEmitter.emit('TO_FIRST_OWN_NOTE', {index: index});
+      global.eventEmitter.emit('TO_FIRST_OWN_NOTE', { index: index });
     }
 
     if (!isTodoJournal || isFromSelect !== true) {
@@ -1130,7 +1128,7 @@ class NotesScreen extends React.Component {
       selectedTagIndex: index,
     });
 
-    global.eventEmitter.emit('CHANGED_COVER', {type: type, index: index});
+    global.eventEmitter.emit('CHANGED_COVER', { type: type, index: index });
   };
 
   onToggleJournalSelector = () => {
@@ -1146,8 +1144,8 @@ class NotesScreen extends React.Component {
   };
 
   onSelectJournal = (index) => {
-    const {tags} = this.props;
-    const {footerMode} = this.state;
+    const { tags } = this.props;
+    const { footerMode } = this.state;
     this._updateNoteOptions(index);
 
     global.eventEmitter.emit('CHANGED_COVER', {
@@ -1175,7 +1173,7 @@ class NotesScreen extends React.Component {
   };
 
   _doLock = () => {
-    const {passcode} = this.props;
+    const { passcode } = this.props;
     if (passcode.journalLocked !== true) {
       if (global.lockerTimer) {
         clearTimeout(global.lockerTimer);
@@ -1184,7 +1182,7 @@ class NotesScreen extends React.Component {
       global.lockerTimer = setTimeout(() => {
         let data = JSON.parse(JSON.stringify(passcode));
         data.journalLocked = true;
-        this.props.setSettings({type: 'PASSCODE', value: data});
+        this.props.setSettings({ type: 'PASSCODE', value: data });
       }, passcode.after * 60 * 1000);
     }
   };
@@ -1206,7 +1204,7 @@ class NotesScreen extends React.Component {
   };
 
   toggleEllipses = () => {
-    const {isClickedEllipses} = this.state;
+    const { isClickedEllipses } = this.state;
     if (!isClickedEllipses) {
       Keyboard.dismiss();
       global.eventEmitter.emit('NEW_TAB');
@@ -1259,7 +1257,7 @@ class NotesScreen extends React.Component {
   };
 
   onUploading = (uploading, progress) => {
-    this.setState({uploading, progress});
+    this.setState({ uploading, progress });
   };
 
   onToggleFontModal = () => {
@@ -1309,7 +1307,7 @@ class NotesScreen extends React.Component {
       selectedFontSize,
     } = this.state;
 
-    const {fontSize, lastNote, generalPreferences, tags} = this.props;
+    const { fontSize, lastNote, generalPreferences, tags } = this.props;
 
     const w = Dimensions.get('window').width;
     const h = Dimensions.get('window').height; //- (Utils.nativeBaseDoesHeaderCorrectlyAlready() ? 60 : 0)
@@ -1327,13 +1325,13 @@ class NotesScreen extends React.Component {
           currentJournal={tags[selectedTagIndex]}
           isCovered={isFirstVisit}>
           <SafeAreaView
-            style={[styles.container, {backgroundColor: Colors.scheme.black}]}>
+            style={[styles.container, { backgroundColor: Colors.scheme.black }]}>
             <StatusBar
               backgroundColor={Colors.scheme.black}
               barStyle="light-content"
             />
             <ImageBackground
-              style={{flex: 1}}
+              style={{ flex: 1 }}
               imageStyle={{
                 height: '100%',
                 opacity: 0.4,
@@ -1357,11 +1355,11 @@ class NotesScreen extends React.Component {
                   <View
                     style={[
                       styles.cloudWrapper,
-                      {height: ht, opacity: cloudOpacity},
+                      { height: ht, opacity: cloudOpacity },
                     ]}>
                     <Image
                       source={ImageConstants.clouds[cloudIndexes[0] + 1]}
-                      style={[styles.lCloudImage, {maxHeight: ht / 3}]}
+                      style={[styles.lCloudImage, { maxHeight: ht / 3 }]}
                     />
                     <Image
                       source={ImageConstants.clouds[cloudIndexes[1] + 1]}
@@ -1373,7 +1371,7 @@ class NotesScreen extends React.Component {
                     />
                     <Image
                       source={ImageConstants.clouds[cloudIndexes[2] + 1]}
-                      style={[styles.rCloudImage, {maxHeight: ht / 3}]}
+                      style={[styles.rCloudImage, { maxHeight: ht / 3 }]}
                     />
                   </View>
                   <LoadingOverlay loading={loading} />
@@ -1394,7 +1392,7 @@ class NotesScreen extends React.Component {
                         }}
                       />
                     )}
-                  <View style={{flexDirection: 'row', marginTop: 40}}>
+                  <View style={{ flexDirection: 'row', marginTop: 40 }}>
                     <View
                       style={{
                         flexDirection: 'row',
@@ -1409,7 +1407,7 @@ class NotesScreen extends React.Component {
                         }}>
                         {selectedPhoto && (
                           <ImageProgress
-                            source={{uri: selectedPhoto}}
+                            source={{ uri: selectedPhoto }}
                             indicator={Progress.Circle}
                             indicatorProps={{
                               size: 30,
@@ -1437,14 +1435,14 @@ class NotesScreen extends React.Component {
                       isComposed={true}
                     />
                   </View>
-                  <View style={[styles.mainTagView, {marginTop: 5}]}>
+                  <View style={[styles.mainTagView, { marginTop: 5 }]}>
                     <TouchableOpacity
                       onPress={this.onShowTagsModal}
                       style={styles.mainTagButton}>
                       <Text
                         style={[
                           styles.mainTagText,
-                          {fontSize: fontSize, color: fontColor},
+                          { fontSize: fontSize, color: fontColor },
                         ]}>
                         #{tags[selectedTagIndex].short}
                       </Text>
@@ -1457,20 +1455,20 @@ class NotesScreen extends React.Component {
                       fontSize={fontSize}
                     />
                   </View>
-                  <View style={{flex: 1, paddingLeft: 20}}>
+                  <View style={{ flex: 1, paddingLeft: 20 }}>
                     <TextInput
                       ref={(ref) => {
                         this.noteTextInput = ref;
                       }}
                       onChangeText={this.onChangeText}
                       // onKeyPress={this.onKeyPress}
-                      onSelectionChange={({nativeEvent: {selection}}) => {
-                        this.setState({selection});
+                      onSelectionChange={({ nativeEvent: { selection } }) => {
+                        this.setState({ selection });
                       }}
                       style={[
                         styles.textArea,
-                        {fontFamily: selectedFont, fontSize: selectedFontSize},
-                        {color: fontColor},
+                        { fontFamily: selectedFont, fontSize: selectedFontSize },
+                        { color: fontColor },
                         // {borderWidth: 1, borderColor: 'white'},
                       ]}
                       autoCapitalize={'none'}
@@ -1482,9 +1480,9 @@ class NotesScreen extends React.Component {
                   </View>
                   {isClickedEllipses && (
                     <View style={frontStyles.mainNoteOptions}>
-                      <View style={{flex: 1}}>
+                      <View style={{ flex: 1 }}>
                         {/* <View style={{height: 50}} /> */}
-                        <View style={{flex: 1}}>
+                        <View style={{ flex: 1 }}>
                           <FeatureButtons
                             position={'top'}
                             item={null}
@@ -1496,11 +1494,11 @@ class NotesScreen extends React.Component {
                         </View>
                         <View style={frontStyles.fontColorSelector}>
                           <TouchableOpacity
-                            style={{marginRight: 5}}
+                            style={{ marginRight: 5 }}
                             onPress={this.onToggleFontModal}>
                             <Text style={frontStyles.fontButtonText}>Font</Text>
                           </TouchableOpacity>
-                          <View style={{width: 100, paddingRight: 10}}>
+                          <View style={{ width: 100, paddingRight: 10 }}>
                             <ColorPicker
                               color={fontColor}
                               onPickColor={this.onPickColor}
@@ -1514,7 +1512,7 @@ class NotesScreen extends React.Component {
                           vertical={true}
                           onSelect={this.onSelectBackground}
                         />
-                        <View style={{flex: 1}}>
+                        <View style={{ flex: 1 }}>
                           <FeatureButtons
                             position={'bottom'}
                             item={null}
@@ -1527,7 +1525,7 @@ class NotesScreen extends React.Component {
                         </View>
                       </View>
                       <View
-                        style={[frontStyles.rightTagsSelector, {marginTop: 5}]}>
+                        style={[frontStyles.rightTagsSelector, { marginTop: 5 }]}>
                         <FooterTags
                           fontSize={fontSize}
                           selectedIndex={selectedTagIndex}
@@ -1541,14 +1539,14 @@ class NotesScreen extends React.Component {
                       </View>
 
                       <ModalWrapper
-                        containerStyle={[styles.modalContainer, {marginTop: 0}]}
-                        style={[styles.modal, {width: w, height: h}]}
+                        containerStyle={[styles.modalContainer, { marginTop: 0 }]}
+                        style={[styles.modal, { width: w, height: h }]}
                         onRequestClose={this.onToggleFontModal}
                         shouldAnimateOnRequestClose={true}
                         shouldCloseOnOverlayPress={true}
                         visible={isFontModalVisible}
                         position={'right'}>
-                        <View style={{flex: 1}}>
+                        <View style={{ flex: 1 }}>
                           <FontEdit
                             onClose={this.onToggleFontModal}
                             isModal={true}
@@ -1580,19 +1578,19 @@ class NotesScreen extends React.Component {
                         style={styles.ellipsesIcon}
                       />
                     ) : (
-                      <Image
-                        source={closeIcon}
-                        resizeMethod={'resize'}
-                        style={[
-                          styles.ellipsesIcon,
-                          {
-                            width: 40,
-                            height: 40,
-                            transform: [{rotate: '45deg'}],
-                          },
-                        ]}
-                      />
-                    )}
+                        <Image
+                          source={closeIcon}
+                          resizeMethod={'resize'}
+                          style={[
+                            styles.ellipsesIcon,
+                            {
+                              width: 40,
+                              height: 40,
+                              transform: [{ rotate: '45deg' }],
+                            },
+                          ]}
+                        />
+                      )}
                   </TouchableOpacity>
                   {audioNoteUploadList.length > 0 ? (
                     <View style={styles.audioSaved}>
@@ -1600,7 +1598,7 @@ class NotesScreen extends React.Component {
                         source={soundFileIcon}
                         style={styles.soundFileIcon}
                       />
-                      <Text style={[styles.audioSavedText, {marginBottom: 45}]}>
+                      <Text style={[styles.audioSavedText, { marginBottom: 45 }]}>
                         {audioNoteUploadList.length} Audio File
                         {audioNoteUploadList.length > 1 && 's'} Saved
                       </Text>
@@ -1623,7 +1621,7 @@ class NotesScreen extends React.Component {
               )}
 
               <LoadingOverlay
-                containerStyle={{height: Utils.getClientHeight() - 40}}
+                containerStyle={{ height: Utils.getClientHeight() - 40 }}
                 loading={uploading}
                 message={`Uploading: ${progress.toFixed(0)}%`}
               />
