@@ -6,7 +6,7 @@ import SettingConstants from '../../constants/SettingConstants';
 import Utils from '../../utils';
 import styles from './_styles';
 import GifLoader from '../../widgets/GifLoader';
-import TestImage from '../../widgets/TestImage';
+import DevNoteDetails from '../../widgets/DevNoteDetails';
 
 const lockIcon = require('../../../assets/icons/lock.png');
 
@@ -152,41 +152,7 @@ export default class OtherNotes extends React.Component {
       return null;
     }
 
-    // rows.push(<TestImage />)
-
-    rows.push(
-      <View
-        style={{
-          marginVertical: 50,
-          backgroundColor: '#ffffff',
-          position: 'absolute',
-          zIndex: 9999,
-          minWidth: 60,
-          maxWidth: 70,
-          paddingLeft: 4,
-          borderStyle: 'solid',
-          borderColor: 'lightblue',
-          borderWidth: 2,
-          opacity: 0.5,
-        }}>
-        <Text
-          style={{
-            fontSize: 8,
-          }}>
-          {'\n'}
-          {item.note.main_tag}
-          {'\n'}
-          {/* User: {item.note.user_id} | {item.note.screen_name} */}
-          {item.note.screen_name ? item.note.screen_name.slice(0, 6) : ''}
-          {' (' + item._id.slice(item._id.length - 4) + ')'}
-          {'\n'}
-          View: {item.note.permissions.see}
-          {'\n'}
-          Read: {item.note.permissions.read}
-          {'\n'}
-        </Text>
-      </View>,
-    );
+    rows.push(<DevNoteDetails note_id={item._id} note={item.note} />);
 
     let hexIconStyle = [styles.hexIcon, {width: size, height: size}];
     if (item.note.type === '3Q') {
@@ -378,7 +344,6 @@ export default class OtherNotes extends React.Component {
             <GifLoader />
           </View>
         )}
-        {/* <TestImage /> */}
         <FlatList
           horizontal={true}
           data={mongoOtherNotes}
