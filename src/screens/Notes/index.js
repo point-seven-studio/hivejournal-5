@@ -4,7 +4,7 @@
 /* eslint-disable no-undef */
 /* eslint-disable react-native/no-inline-styles */
 import React from 'react';
-import { connect } from 'react-redux';
+import {connect} from 'react-redux';
 import {
   Alert,
   Image,
@@ -28,12 +28,12 @@ import storage from '@react-native-firebase/storage';
 import ImageProgress from 'react-native-image-progress';
 import * as Progress from 'react-native-progress';
 import ModalWrapper from 'react-native-modal-wrapper';
-import FlashMessage, { showMessage } from 'react-native-flash-message';
+import FlashMessage, {showMessage} from 'react-native-flash-message';
 import ApiConstants from '../../constants/ApiConstants';
 import LoadingOverlay from '../../widgets/LoadingOverlay';
 import JournalCover from './JournalCover';
 // import Spotify from 'rn-spotify-sdk';
-import { MongoActions, SettingActions, CommonActions } from '../../actions';
+import {MongoActions, SettingActions, CommonActions} from '../../actions';
 import Utils from '../../utils';
 // import Locker from '../../widgets/Locker';
 import CheckBox from '../../widgets/CheckBox';
@@ -66,7 +66,7 @@ class NotesScreen extends React.Component {
     this.defaultPermissions = {
       see: this.props.noteVisibility.standard[0],
       read: this.props.noteVisibility.standard[1],
-    };
+   };
     this.state = {
       body: '',
       loading: false,
@@ -86,7 +86,7 @@ class NotesScreen extends React.Component {
       footerMode: 1,
       isClickedEllipses: false,
       selectedPhoto: null,
-      selectedPermissions: { ...this.defaultPermissions },
+      selectedPermissions: {...this.defaultPermissions},
       isImageViewVisible: false,
       isRecording: false,
       userId: '',
@@ -97,8 +97,8 @@ class NotesScreen extends React.Component {
       isFontModalVisible: false,
       selectedFont: 'PremiumUltra5',
       selectedFontSize: 24,
-    };
-  }
+   };
+ }
 
   componentDidMount() {
     Utils.trackScreenView('User views Notes page');
@@ -113,11 +113,11 @@ class NotesScreen extends React.Component {
           'Before you forget: What are you doing, thinking or feeling right now?',
         type: 'success',
         duration: 3000,
-      });
+     });
       setTimeout(() => {
         this._setCloudsOpacity();
-      }, 500);
-    });
+     }, 500);
+   });
 
     global.eventEmitter.addListener('SAVED_RESTUP', (data) => {
       showMessage({
@@ -132,48 +132,48 @@ class NotesScreen extends React.Component {
           '?',
         type: 'success',
         duration: 5000,
-      });
-    });
+     });
+   });
 
     global.eventEmitter.addListener('FAILED_QUEUE', (data) => {
       this.props.setFailedQueue({
         data: data,
-      });
-    });
+     });
+   });
 
     global.eventEmitter.addListener('NOTE_CREATED', () => {
-      const { lastNote, tags } = this.props;
+      const {lastNote, tags} = this.props;
       if (lastNote && lastNote.note) {
         let index = this.state.selectedTagIndex;
 
         if (typeof lastNote.note.type !== 'undefined') {
           if (lastNote.note.type === 'rating') {
             lastType = 'flow';
-          } else if (lastNote.note.type === '3Q') {
+         } else if (lastNote.note.type === '3Q') {
             lastType = '3questions';
-          }
+         }
           let lastType = lastNote.note.type;
           tags.forEach((item, i) => {
             if (item.type === lastType) {
               index = i;
-            }
-          });
+           }
+         });
           if (lastType === 'flow') {
             this.setState({
               insertedTags: lastNote.note.note_tags
                 ? lastNote.note.note_tags
                 : [],
-            });
-          }
-        }
+           });
+         }
+       }
 
         this.onSelectTag(index, true);
-      }
+     }
 
       global.eventEmitter.addListener('CAME_FROM_TODO', (data) => {
         this.onSelectCover(data.index);
-      });
-    });
+     });
+   });
 
     this.keyboardDidShowListener = Keyboard.addListener(
       'keyboardDidShow',
@@ -188,30 +188,30 @@ class NotesScreen extends React.Component {
       Utils.initSpotify(() => {
         this.setState({
           spotifyInitialized: true,
-        });
-      }).catch((error) => {
+       });
+     }).catch((error) => {
         console.log(error.message);
         // Alert.alert("Error", error.message);
         // showMessage({
         //   message: "Error",
         //   description: error.message,
         //   type: "error"
-        // });
-      });
-    }
+        //});
+     });
+   }
 
     // For failed queue
     this.syncFailedQueue();
     const syncMinutesInterval = 1;
     setInterval(() => {
       this.syncFailedQueue();
-    }, 1000 * 60 * syncMinutesInterval);
+   }, 1000 * 60 * syncMinutesInterval);
 
     NetInfo.addEventListener((state) => {
       if (state.isConnected) {
         this.handleFirstConnectivityChange();
-      }
-    });
+     }
+   });
     // NetInfo.isConnected.addEventListener(
     //   'connectionChange',
     //   this.handleFirstConnectivityChange,
@@ -220,29 +220,29 @@ class NotesScreen extends React.Component {
     // Clouds for Flow Journey
     setInterval(() => {
       this._setCloudsOpacity();
-    }, 1000 * 60 * 10); // per 10 mins
+   }, 1000 * 60 * 10); // per 10 mins
 
     setTimeout(() => {
       this._setCloudsOpacity();
-    }, 1000);
+   }, 1000);
 
     global.eventEmitter.addListener('TOGGLE_FLOW_JOURNEY', () => {
       this._setCloudsOpacity();
-    });
+   });
 
     AsyncStorage.getItem('USER_ID', (_err, user_id) => {
       if (user_id) {
         this.setState({
           userId: user_id,
-        });
-      }
-    });
-  }
+       });
+     }
+   });
+ }
 
   _setCloudsOpacity = () => {
     if (!this.mount) {
       return;
-    }
+   }
 
     let newCloudsOpacity = Utils.getFlowCloudsOpacity(this.props.flowJourney);
     if (
@@ -250,20 +250,20 @@ class NotesScreen extends React.Component {
       newCloudsOpacity === 1
     ) {
       Utils.trackEvent('Action', 'User sees clouds at 100%');
-    }
+   }
 
     this.setState({
       cloudOpacity: newCloudsOpacity,
-    });
-  };
+   });
+ };
 
   handleFirstConnectivityChange = (isConnected) => {
     if (isConnected === true) {
       // if online, refresh notes
-      global.eventEmitter.emit('NOTE_CREATED', { actual: false });
+      global.eventEmitter.emit('NOTE_CREATED', {actual: false});
       this.syncFailedQueue();
-    }
-  };
+   }
+ };
 
   syncFailedQueue = () => {
     NetInfo.fetch().then((state) => {
@@ -280,38 +280,38 @@ class NotesScreen extends React.Component {
               axios({
                 method: 'GET',
                 url: `${apiData.url}/v3/tone?version=${apiData.version
-                  }&text=${encodeURIComponent(note_orig)}`,
+                 }&text=${encodeURIComponent(note_orig)}`,
                 headers: {
                   Authorization: 'Basic ' + Utils.btoa('apiKey:' + apiData.key),
-                },
-              })
+               },
+             })
                 .then((response) => {
                   console.log(response.data);
                   this.setState({
                     loading: false,
-                  });
+                 });
 
                   if (response.status === 200) {
                     note.ibm_tone = {
                       document_tone: response.data.document_tone,
-                    };
-                  }
+                   };
+                 }
                   this._syncCreateNote(note, queue);
-                })
+               })
                 .catch((error) => {
                   console.log(error);
-                });
-            } else {
+               });
+           } else {
               // if note_orig is empty
               this._syncCreateNote(note, queue);
-            }
-          } else {
+           }
+         } else {
             this._syncCreateNote(note, queue);
-          }
-        }
-      }
-    });
-  };
+         }
+       }
+     }
+   });
+ };
 
   _syncCreateNote = (note, queue) => {
     this.props.createNote({
@@ -324,38 +324,38 @@ class NotesScreen extends React.Component {
           queue.shift();
           this.props.setFailedQueue({
             data: queue,
-          });
+         });
 
           // If it succeeds, then move to the next one
           if (queue && queue.length > 0) {
             this.syncFailedQueue();
-          }
-        }
-      },
-    });
-  };
+         }
+       }
+     },
+   });
+ };
 
   componentWillUnmount() {
     this.keyboardDidShowListener.remove();
     this.keyboardDidHideListener.remove();
     this.mount = false;
     AppState.removeEventListener('change', this._handleAppStateChange);
-  }
+ }
 
   _handleAppStateChange = (nextAppState) => {
     if (!this.mount) {
       return;
-    }
+   }
 
     if (nextAppState === 'active') {
       /*
-        when the app is re-launched, before deciding whether to show the journal cover, 
-        if the user had started composing a note and then switched to a different app 
+        when the app is re-launched, before deciding whether to show the journal cover,
+        if the user had started composing a note and then switched to a different app
         (meaning that there is unsaved content in a note, then do not show the journal cover, just show the note still on compose mode.)
       */
       // this.setState({
       //   isFirstVisit: true,
-      // });
+      //});
 
       // if (this.props.user.validatedPhone === false) {
       this.props.getUnencryptedNotes({
@@ -373,15 +373,15 @@ class NotesScreen extends React.Component {
                 tags.forEach((tag, i) => {
                   tags[i] = tag.substr(1);
                   text = text.replace(tag + ' ', '');
-                });
+               });
                 text = text.replace('#' + tags[tags.length - 1], '');
-              }
+             }
               const {
                 selectedFont,
                 selectedFontSize,
                 selectedPermissions,
                 fontColor,
-              } = this.state;
+             } = this.state;
 
               // console.debug(`.:.Unencrypted note: About to set main tag for index ${index}`)
 
@@ -392,17 +392,17 @@ class NotesScreen extends React.Component {
               // this.props.tags.forEach(item => {
               //   if (item.type === item.note.main_tag || item.short === item.note.main_tag) {
               //     mainTag = item.note.main_tag;
-              //   }
-              // });
+              //  }
+              //});
               if (item.note && item.note.main_tag) {
                 mainTag = item.note.main_tag;
-              }
+             }
 
               // console.debug(`.:.Unencrypted note: About to map other tags for index ${index}`)
 
               if (tags) {
                 tags.map((tag) => tag.toLowerCase());
-              }
+             }
               // console.debug(`.:.Unencrypted note: About to assemble new note for index ${index}`)
 
               let note = {
@@ -425,7 +425,7 @@ class NotesScreen extends React.Component {
                 hide: false,
                 createdFromClientType: 'SMS',
                 user_id: item.note.user_id,
-              };
+             };
               console.log(`.:.About to create note with text: ${origText}`);
 
               this.props.createNote({
@@ -433,47 +433,47 @@ class NotesScreen extends React.Component {
                 cb: () => {
                   global.eventEmitter.emit('NOTE_CREATED', {});
                   console.log(`.:.Created note with text: ${origText}`);
-                },
-              });
+               },
+             });
 
               this.props.archiveNote({
                 data: {
                   _id: item._id,
-                },
+               },
                 cb: (_res) => {
                   console.log(_res);
                   console.log(`.:.Archived note with text: ${origText}`);
-                },
-              });
-            });
-          }
-        },
-      });
-      // }
-    }
-  };
+               },
+             });
+           });
+         }
+       },
+     });
+      //}
+   }
+ };
 
   _keyboardDidShow = () => {
     this.setState({
       keyboardShown: true,
-    });
-  };
+   });
+ };
 
   _keyboardDidHide = () => {
     this.setState({
       keyboardShown: false,
-    });
-  };
+   });
+ };
 
   componentWillReceiveProps(nextProps) {
     if (this.props.tags !== nextProps.tags) {
       if (nextProps.tags[this.state.selectedTagIndex].used === false) {
         this.setState({
           selectedTagIndex: 0,
-        });
-      }
-    }
-  }
+       });
+     }
+   }
+ }
 
   _saveNote = (note) => {
     Utils.trackEvent('Action', 'User saves any note');
@@ -484,10 +484,10 @@ class NotesScreen extends React.Component {
       this.setState(
         {
           loading: true,
-        },
+       },
         () => {
-          const { lastNote } = this.props;
-          const { isCheckedLast } = this.state;
+          const {lastNote} = this.props;
+          const {isCheckedLast} = this.state;
 
           // If a note is saved which has that checkbox checked,
           if (
@@ -501,7 +501,7 @@ class NotesScreen extends React.Component {
             this.props.archiveNote({
               data: {
                 _id: lastNote.id,
-              },
+             },
               cb: (_res) => {
                 // create a new entry that is the same as the one that was just archived,
                 // except that the "note" will be set to the contents of this new note that was just saved.
@@ -519,13 +519,13 @@ class NotesScreen extends React.Component {
                     this.props.setLastNote({
                       value: null,
                       id: null,
-                    });
+                   });
                     this._callDone(res, user_id, copiedNote);
-                  },
-                });
-              },
-            });
-          } else {
+                 },
+               });
+             },
+           });
+         } else {
             // If unchecked, will process as normal
             this.props.createNote({
               data: arg,
@@ -533,16 +533,16 @@ class NotesScreen extends React.Component {
                 this.props.setLastNote({
                   value: arg,
                   id: res.insertedId,
-                });
+               });
 
                 this._callDone(res, user_id, note);
-              },
-            });
-          }
-        },
+             },
+           });
+         }
+       },
       );
-    });
-  };
+   });
+ };
 
   _callDone = (res, user_id, note) => {
     AsyncStorage.getItem('IBM_PERSONALITY', (_err, ibm_personality) => {
@@ -550,13 +550,13 @@ class NotesScreen extends React.Component {
       let user = {
         auth_provider: 'auth0',
         user_id_auth: user_id,
-      };
+     };
       if (ibm_personality) {
         user.ibm_personality = JSON.parse(ibm_personality);
-      }
+     }
       let data = {
         user: user,
-      };
+     };
       console.log('*** Saved ***');
       console.log(data);
 
@@ -578,15 +578,15 @@ class NotesScreen extends React.Component {
               (snapshot) => {
                 if (snapshot.state === storage.TaskState.SUCCESS) {
                   console.log(snapshot);
-                }
+               }
                 // this.setState(state);
-              },
+             },
               () => {
                 console.log('audio uploading failed');
-              },
+             },
             );
-        });
-      }
+       });
+     }
 
       this.setState(
         {
@@ -596,12 +596,12 @@ class NotesScreen extends React.Component {
           selectedPermissions: this.defaultPermissions,
           isClickedEllipses: false,
           audioNoteUploadList: [],
-        },
+       },
         () => {
           // Alert.alert('You have submitted the data Please check it');
           if (res.error) {
             Utils.saveFailedQueue('Note creation', note);
-          } else {
+         } else {
             if (this.state.selectedPhoto) {
               this.props.updateNoteImage({
                 note_id: res.insertedId,
@@ -610,58 +610,58 @@ class NotesScreen extends React.Component {
                   console.log(res);
                   this.setState({
                     selectedPhoto: null,
-                  });
-                },
-              });
-            }
+                 });
+               },
+             });
+           }
             showMessage({
               message: '.:. got it .:.',
               // description: 'You have submitted the data Please check it.',
               type: 'success',
-            });
-          }
+           });
+         }
           global.eventEmitter.emit('NOTE_CREATED', {});
-        },
+       },
       );
-    });
-  };
+   });
+ };
 
   _getRecentlyPlayed = (_session, _note) => {
     /*
     this.setState({
       loading: true
-    }, () => {
+   }, () => {
       axios({
         method: 'GET',
         url: `${ApiConstants.getSpotifyApi().url}/me/player/recently-played`,
         headers: {
           Authorization: "Bearer " + session.accessToken
-        }
-      }).then(response => {
+       }
+     }).then(response => {
         // last 5 songs played
         let played = response.data.items;
         if(played.length > 5) {
           played = played.slice(0, 5);
-        }
+       }
         note['spotify_history'] = played;
         this._saveNote(note)
-      })
+     })
       .catch(error => {
         // error
         console.log(error);
         this.setState({
           loading: false
-        }, ()=> {
+       }, ()=> {
           // Alert.alert("Error", error.message);
           // showMessage({
           //   message: "Error",
           //   description: error.message,
           //   type: "error"
-          // });
-        })
-      })
-    })*/
-  };
+          //});
+       })
+     })
+   })*/
+ };
 
   onCheckSpotify = (_note) => {
     /*
@@ -673,40 +673,40 @@ class NotesScreen extends React.Component {
           // logged in
           session = Spotify.getSession();
           this._getRecentlyPlayed(session, note);
-        }else {
+       }else {
           // Cancelled
           this._saveNote(note)
-        }
-      }).catch((error) => {
+       }
+     }).catch((error) => {
         console.log(error.message);
         // Alert.alert("Error", error.message);
         // showMessage({
         //   message: "Error",
         //   description: error.message,
         //   type: "error"
-        // });
-      });
-    }else {
+        //});
+     });
+   }else {
       this._getRecentlyPlayed(session, note);
-    }*/
-  };
+   }*/
+ };
 
   hideKeyboard = () => {
     Keyboard.dismiss();
-  };
+ };
 
   onSaveNote = () => {
     this.hideKeyboard();
     setTimeout(() => {
-      const { audioNoteUploadList, newTags, selectedTagIndex, body } = this.state;
+      const {audioNoteUploadList, newTags, selectedTagIndex, body} = this.state;
       if (audioNoteUploadList.length === 0 && !body) {
         Alert.alert(null, 'Nothing to save...');
         return;
-      }
+     }
 
       if (newTags.length === 0) {
         return this._onSaveNote();
-      }
+     }
 
       Alert.alert(
         'Do you want to keep the new tags as pre-defined tags for future notes?',
@@ -716,26 +716,26 @@ class NotesScreen extends React.Component {
             text: 'No',
             onPress: () => {
               this._onSaveNote();
-            },
+           },
             style: 'cancel',
-          },
+         },
           {
             text: 'Yes',
             onPress: () => {
-              const { tags } = this.props;
+              const {tags} = this.props;
               let data = JSON.parse(JSON.stringify(tags));
               newTags.forEach((t) => {
                 data[selectedTagIndex].tags.push(t);
-              });
-              this.props.setSettings({ type: 'TAGS', value: data });
+             });
+              this.props.setSettings({type: 'TAGS', value: data});
               this._onSaveNote();
-            },
-          },
+           },
+         },
         ],
-        { cancelable: false },
+        {cancelable: false},
       );
-    }, 500);
-  };
+   }, 500);
+ };
 
   _onSaveNote = () => {
     const {
@@ -745,17 +745,17 @@ class NotesScreen extends React.Component {
       audioNoteUploadList,
       selectedFont,
       selectedFontSize,
-    } = this.state;
+   } = this.state;
 
     let origText = this.state.body;
     if (audioNoteUploadList.length > 0) {
       origText += ' .:. transcribing .:.';
-    }
+   }
     if (insertedTags && insertedTags.length > 0) {
       insertedTags.forEach((t) => {
         origText += ` #${t}`;
-      });
-    }
+     });
+   }
 
     let text = origText;
     let tags = Utils.getTags(origText);
@@ -763,9 +763,9 @@ class NotesScreen extends React.Component {
       tags.forEach((tag, i) => {
         tags[i] = tag.substr(1);
         text = text.replace(tag + ' ', '');
-      });
+     });
       text = text.replace('#' + tags[tags.length - 1], '');
-    }
+   }
 
     Keyboard.dismiss();
 
@@ -787,7 +787,7 @@ class NotesScreen extends React.Component {
       background_image: this.state.background,
       screen_name: this.props.screenName,
       main_tag: this.props.tags[this.state.selectedTagIndex].type,
-    };
+   };
 
     if (audioNoteUploadList.length > 0) {
       note['speech-to-text'] = true;
@@ -796,78 +796,78 @@ class NotesScreen extends React.Component {
       const audioList = audioNoteUploadList.map((audio) => {
         let index = audio.indexOf('note-audio-recording_');
         return audio.substring(index);
-      });
+     });
       note.audioNoteUploadList = audioList;
       note.audioNoteProcessedList = [];
       console.log(note);
-    }
+   }
 
     this.setState({
       newTags: [],
       insertedTags: [],
-    });
+   });
 
     if (note.main_tag !== 'todo' && this.props.toneEnabled === true) {
       let apiData = ApiConstants.getToneAnalyzerApi();
       this.setState(
         {
           loading: true,
-        },
+       },
         () => {
           axios({
             method: 'GET',
             url: `${apiData.url}/v3/tone?version=${apiData.version
-              }&text=${encodeURIComponent(origText)}`,
+             }&text=${encodeURIComponent(origText)}`,
             headers: {
               Authorization: 'Basic ' + Utils.btoa('apiKey:' + apiData.key),
-            },
-          })
+           },
+         })
             .then((response) => {
               console.log(response.data);
               this.setState({
                 loading: false,
-              });
+             });
 
               if (response.status === 200) {
                 note.ibm_tone = {
                   document_tone: response.data.document_tone,
-                };
+               };
                 this._procSpotifySaveNote(note);
-              } else {
+             } else {
                 this.setState(
                   {
                     loading: false,
                     body: '',
                     audioNoteUploadList: [],
-                  },
+                 },
                   () => {
                     Utils.saveFailedQueue('Tone analyzer service', note);
-                  },
+                 },
                 );
-              }
-            })
+             }
+           })
             .catch((_error) => {
               this.setState(
                 {
                   loading: false,
                   body: '',
                   audioNoteUploadList: [],
-                },
+               },
                 () => {
                   Utils.saveFailedQueue('Tone analyzer service', note);
-                },
+               },
               );
-            });
-        },
+           });
+       },
       );
-    } else {
+   } else {
       //disabled tone setting
       this._procSpotifySaveNote(note);
-    }
-  };
+   }
+ };
 
   onChangeText = (text) => {
-    const { generalPreferences } = this.props;
+    const {generalPreferences} = this.props;
     let chr = text.substr(this.state.selection.start - 1, 1);
     let code = chr.charCodeAt(0);
     if (generalPreferences.convertTagEnabled === true && code === 32) {
@@ -877,25 +877,25 @@ class NotesScreen extends React.Component {
         this.setState(
           {
             body: text,
-          },
+         },
           () => {
             this.updateNewTags(null);
-          },
+         },
         );
-      }, 1);
-    } else if (generalPreferences.autoSaveEnabled === true && code === 10) {
+     }, 1);
+   } else if (generalPreferences.autoSaveEnabled === true && code === 10) {
       // Enter
       this.updateNewTags(this.onSaveNote);
-    } else {
+   } else {
       this.setState({
         body: text,
-      });
-    }
-  };
+     });
+   }
+ };
 
   updateNewTags = (cb) => {
-    const { tags } = this.props;
-    const { body, newTags, selectedTagIndex, insertedTags } = this.state;
+    const {tags} = this.props;
+    const {body, newTags, selectedTagIndex, insertedTags} = this.state;
     let data = JSON.parse(JSON.stringify(newTags));
     let insertedTagsData = JSON.parse(JSON.stringify(insertedTags));
     let curTags = Utils.getTags(body);
@@ -909,55 +909,55 @@ class NotesScreen extends React.Component {
         ) {
           data.push(t.substr(1));
           insertedTagsData.push(t.substr(1));
-        }
+       }
 
         let from = t + (cb ? '' : ' ');
         updatedBody = updatedBody.replace(from, '');
-      });
+     });
       this.setState(
         {
           body: updatedBody,
           newTags: data,
           insertedTags: insertedTagsData,
-        },
+       },
         () => {
           if (cb) {
             cb();
-          }
-        },
+         }
+       },
       );
-    } else {
+   } else {
       if (cb) {
         cb();
-      }
-    }
-  };
+     }
+   }
+ };
 
   _procSpotifySaveNote = (note) => {
     /*if(this.props.spotifyEnabled === true) {
       this.onCheckSpotify(note);
-    }else {*/
+   }else {*/
     this._saveNote(note);
-    // }
-  };
+    //}
+ };
 
   onKeyPress = (e) => {
     let text = this.state.body;
     const key = e.nativeEvent.key;
     if (key === 'Enter') {
       //aaa
-    } else if (key === ' ') {
+   } else if (key === ' ') {
       text += key;
       text = text.replace('  ', ' #');
       this.setState({
         body: text,
-      });
-    } else {
+     });
+   } else {
       this.setState({
         body: text + key,
-      });
-    }
-  };
+     });
+   }
+ };
 
   onCancelInput = () => {
     // clear out any text they have typed and remove any attachments they have added
@@ -968,41 +968,41 @@ class NotesScreen extends React.Component {
 
       // If I tap cancel, after clearing out the note content, take me take me back to the notebook cover view
       isFirstVisit: true,
-    });
-  };
+   });
+ };
 
   onShowTagsModal = () => {
-    const { isShowTagsModal } = this.state;
+    const {isShowTagsModal} = this.state;
     if (isShowTagsModal === false) {
       Keyboard.dismiss();
-    }
+   }
     setTimeout(() => {
       this.setState({
         isShowTagsModal: !isShowTagsModal,
-      });
-    }, 100);
-  };
+     });
+   }, 100);
+ };
 
   onSelectTag = (index, isInit) => {
     this.setState(
       {
         selectedTagIndex: index,
         isShowTagsModal: false,
-      },
+     },
       () => {
         if (isInit !== true) {
           this._updateNoteOptions(index);
-        }
-      },
+       }
+     },
     );
     global.eventEmitter.emit('CHANGED_COVER', {
       type: this.props.tags[index].type,
       index: index,
-    });
-  };
+   });
+ };
 
   _updateNoteOptions = (index) => {
-    const { streamFont, fontSize, tags } = this.props;
+    const {streamFont, fontSize, tags} = this.props;
     const tag = tags[index];
     this.setState({
       background:
@@ -1012,8 +1012,8 @@ class NotesScreen extends React.Component {
       selectedFont: typeof tag.font === 'undefined' ? streamFont : tag.font,
       selectedFontSize:
         typeof tag.fontSize === 'undefined' ? fontSize : tag.fontSize,
-    });
-  };
+   });
+ };
 
   onInsertTag = (tag) => {
     /*
@@ -1023,228 +1023,228 @@ class NotesScreen extends React.Component {
     if (selection) {
       lText = body.substr(0, selection.start);
       rText = body.substr(selection.start);
-    }
+   }
     this.setState({
       body: lText + '#' + tag + rText
-    });
+   });
     */
     let insertedTags = JSON.parse(JSON.stringify(this.state.insertedTags));
     let found = insertedTags.indexOf(tag);
     if (found > -1) {
       insertedTags.splice(found, 1);
-    } else {
+   } else {
       insertedTags.push(tag);
-    }
+   }
     this.setState({
       insertedTags: insertedTags,
-    });
-  };
+   });
+ };
 
   onSelectBackground = (index) => {
-    const { background } = this.state;
+    const {background} = this.state;
     if (background !== index) {
       Utils.trackEvent('Action', 'User selects a background image');
-    }
+   }
 
     this.setState(
       {
         background: background === index ? -1 : index,
-      },
+     },
       () => {
         if (this.state.background === -1) {
           this.setState({
             fontColor: Colors.scheme.blue,
-          });
-        }
-      },
+         });
+       }
+     },
     );
-  };
+ };
 
   onPickColor = (color) => {
-    const { background } = this.state;
+    const {background} = this.state;
     if (background === -1 && color === 'black') {
       return;
-    }
+   }
     this.setState({
       fontColor: color,
-    });
-  };
+   });
+ };
 
   _visitTodoList = () => {
     RootNavigation.navigate('ToDo');
-  };
+ };
 
   onSelectCover = (index, isFromSelect) => {
-    const { footerMode } = this.state;
+    const {footerMode} = this.state;
     const tag = this.props.tags[index];
     const isTodoJournal = tag.type === 'todo';
     global.eventEmitter.emit('CHANGED_COVER', {
       type: index >= 0 ? tag.type : 'All',
       index: index,
-    });
+   });
 
     console.log(isTodoJournal, isFromSelect);
     if (isTodoJournal /* && isFromSelect === true*/) {
       this.setState(
         {
           selectedTagIndex: index,
-        },
+       },
         () => {
           this._visitTodoList();
-        },
+       },
       );
-    } else {
+   } else {
       this.journalCoverRef.hideJournalSelector();
       this.setState(
         {
           selectedTagIndex: index,
           isFirstVisit: false,
-        },
+       },
         () => {
           this._updateNoteOptions(index);
           console.log(footerMode);
           if (footerMode === 1) {
             if (this.noteTextInput) {
               this.noteTextInput.focus();
-            }
-          }
-        },
+           }
+         }
+       },
       );
-    }
+   }
 
     if (footerMode === 2) {
       RootNavigation.navigate('HomeStack');
-      global.eventEmitter.emit('TO_FIRST_OWN_NOTE', { index: index });
-    }
+      global.eventEmitter.emit('TO_FIRST_OWN_NOTE', {index: index});
+   }
 
     if (!isTodoJournal || isFromSelect !== true) {
       this._doLock();
-    }
-  };
+   }
+ };
 
   onChangeCover = (type, index) => {
     console.log(type, index);
     this.setState({
       selectedTagIndex: index,
-    });
+   });
 
-    global.eventEmitter.emit('CHANGED_COVER', { type: type, index: index });
-  };
+    global.eventEmitter.emit('CHANGED_COVER', {type: type, index: index});
+ };
 
   onToggleJournalSelector = () => {
     this.journalCoverRef.toggleJournalSelector();
-  };
+ };
 
   onShowJournalSelector = () => {
     this.setState({
       isFirstVisit: true,
-    });
+   });
     // this.journalCoverRef.showJournalSelector();
     this.onToggleJournalSelector();
-  };
+ };
 
   onSelectJournal = (index) => {
-    const { tags } = this.props;
-    const { footerMode } = this.state;
+    const {tags} = this.props;
+    const {footerMode} = this.state;
     this._updateNoteOptions(index);
 
     global.eventEmitter.emit('CHANGED_COVER', {
       type: tags[index].type,
       index: index,
-    });
+   });
     if (footerMode === 1) {
       // compose mode
       // open that journal and take them to the compose screen for that journal
       this.onSelectCover(index, true);
       this.onToggleJournalSelector();
-    } else {
+   } else {
       // reader mode
       // open the horizontal/swipe reader for that journal.
       this.onToggleJournalSelector();
       this.setState(
         {
           selectedTagIndex: index,
-        },
+       },
         () => {
           this.onSelectMode(1);
-        },
+       },
       );
-    }
-  };
+   }
+ };
 
   _doLock = () => {
-    const { passcode } = this.props;
+    const {passcode} = this.props;
     if (passcode.journalLocked !== true) {
       if (global.lockerTimer) {
         clearTimeout(global.lockerTimer);
-      }
+     }
 
       global.lockerTimer = setTimeout(() => {
         let data = JSON.parse(JSON.stringify(passcode));
         data.journalLocked = true;
-        this.props.setSettings({ type: 'PASSCODE', value: data });
-      }, passcode.after * 60 * 1000);
-    }
-  };
+        this.props.setSettings({type: 'PASSCODE', value: data});
+     }, passcode.after * 60 * 1000);
+   }
+ };
 
   onSelectMode = (mode) => {
     this.setState(
       {
         footerMode: mode,
-      },
+     },
       () => {
         if (mode === 1) {
           RootNavigation.navigate('HomeStack');
           global.eventEmitter.emit('TO_FIRST_OWN_NOTE', {
             index: this.state.selectedTagIndex,
-          });
-        }
-      },
+         });
+       }
+     },
     );
-  };
+ };
 
   toggleEllipses = () => {
-    const { isClickedEllipses } = this.state;
+    const {isClickedEllipses} = this.state;
     if (!isClickedEllipses) {
       Keyboard.dismiss();
       global.eventEmitter.emit('NEW_TAB');
-    } else {
+   } else {
       this.noteTextInput.focus();
-    }
+   }
     this.setState({
       isClickedEllipses: !isClickedEllipses,
-    });
-  };
+   });
+ };
 
   onSelectPhoto = (url) => {
     console.log('**** select photo *** ', url);
     this.setState({
       selectedPhoto: url,
-    });
-  };
+   });
+ };
 
   onSelectPermissions = (permissions) => {
     console.log(permissions);
     this.setState({
       selectedPermissions: permissions,
-    });
-  };
+   });
+ };
 
   onToggleImage = () => {
     this.setState({
       isImageViewVisible: !this.state.isImageViewVisible,
-    });
-  };
+   });
+ };
 
   onDeleteImage = () => {
     this.onSelectPhoto(null);
-  };
+ };
 
   onStartRecording = () => {
     this.setState({
       isRecording: true,
-    });
-  };
+   });
+ };
 
   onStopRecording = (audioPath) => {
     let audioNoteUploadList = this.state.audioNoteUploadList;
@@ -1253,29 +1253,29 @@ class NotesScreen extends React.Component {
     this.setState({
       isRecording: false,
       audioNoteUploadList: audioNoteUploadList,
-    });
-  };
+   });
+ };
 
   onUploading = (uploading, progress) => {
-    this.setState({ uploading, progress });
-  };
+    this.setState({uploading, progress});
+ };
 
   onToggleFontModal = () => {
     this.setState({
       isFontModalVisible: !this.state.isFontModalVisible,
-    });
-  };
+   });
+ };
 
   onSetFontSize = (size) => {
     this.setState({
       selectedFontSize: size,
-    });
-  };
+   });
+ };
   onSetFont = (font) => {
     this.setState({
       selectedFont: font,
-    });
-  };
+   });
+ };
 
   render() {
     const {
@@ -1305,9 +1305,9 @@ class NotesScreen extends React.Component {
       isFontModalVisible,
       selectedFont,
       selectedFontSize,
-    } = this.state;
+   } = this.state;
 
-    const { fontSize, lastNote, generalPreferences, tags } = this.props;
+    const {fontSize, lastNote, generalPreferences, tags} = this.props;
 
     const w = Dimensions.get('window').width;
     const h = Dimensions.get('window').height; //- (Utils.nativeBaseDoesHeaderCorrectlyAlready() ? 60 : 0)
@@ -1316,7 +1316,7 @@ class NotesScreen extends React.Component {
     let verticalOffset = isVisibleFooter ? 68 : 20;
     if (Utils.getInsetBottom() > 0) {
       verticalOffset = isVisibleFooter ? 90 : 42;
-    }
+   }
 
     return (
       <Locker {...this.props} currentJournal={tags[selectedTagIndex]}>
@@ -1325,41 +1325,41 @@ class NotesScreen extends React.Component {
           currentJournal={tags[selectedTagIndex]}
           isCovered={isFirstVisit}>
           <SafeAreaView
-            style={[styles.container, { backgroundColor: Colors.scheme.black }]}>
+            style={[styles.container, {backgroundColor: Colors.scheme.black}]}>
             <StatusBar
               backgroundColor={Colors.scheme.black}
               barStyle="light-content"
             />
             <ImageBackground
-              style={{ flex: 1 }}
+              style={{flex: 1}}
               imageStyle={{
                 height: '100%',
                 opacity: 0.4,
                 backgroundColor: Colors.scheme.gray,
-              }}
+             }}
               source={
                 generalPreferences.showBackgroundImg && background >= 0
                   ? ImageConstants.notes[background]
                   : null
-              }>
+             }>
               {!isFirstVisit && (
                 <KeyboardAvoidingView
                   style={styles.container}
                   behavior="padding"
-                  // keyboardVerticalOffset={Platform.select({ ios: isVisibleFooter ? 68 : 20, android: isVisibleFooter ? 68 : 20 })}
+                  // keyboardVerticalOffset={Platform.select({ios: isVisibleFooter ? 68 : 20, android: isVisibleFooter ? 68 : 20})}
                   keyboardVerticalOffset={Platform.select({
                     ios: verticalOffset,
                     android: verticalOffset,
-                  })}
+                 })}
                   enabled>
                   <View
                     style={[
                       styles.cloudWrapper,
-                      { height: ht, opacity: cloudOpacity },
+                      {height: ht, opacity: cloudOpacity},
                     ]}>
                     <Image
                       source={ImageConstants.clouds[cloudIndexes[0] + 1]}
-                      style={[styles.lCloudImage, { maxHeight: ht / 3 }]}
+                      style={[styles.lCloudImage, {maxHeight: ht / 3}]}
                     />
                     <Image
                       source={ImageConstants.clouds[cloudIndexes[1] + 1]}
@@ -1367,11 +1367,11 @@ class NotesScreen extends React.Component {
                         width: '60%',
                         maxHeight: ht / 3,
                         resizeMode: 'contain',
-                      }}
+                     }}
                     />
                     <Image
                       source={ImageConstants.clouds[cloudIndexes[2] + 1]}
-                      style={[styles.rCloudImage, { maxHeight: ht / 3 }]}
+                      style={[styles.rCloudImage, {maxHeight: ht / 3}]}
                     />
                   </View>
                   <LoadingOverlay loading={loading} />
@@ -1384,42 +1384,42 @@ class NotesScreen extends React.Component {
                         checked={isCheckedLast}
                         type={
                           lastNote.note.type === 'sleep' ? 'Rest Up' : 'Flow'
-                        }
+                       }
                         onToggle={() => {
                           this.setState({
                             isCheckedLast: !this.state.isCheckedLast,
-                          });
-                        }}
+                         });
+                       }}
                       />
                     )}
-                  <View style={{ flexDirection: 'row', marginTop: 40 }}>
+                  <View style={{flexDirection: 'row', marginTop: 40}}>
                     <View
                       style={{
                         flexDirection: 'row',
                         height: '100%',
                         alignItems: 'center',
-                      }}>
+                     }}>
                       <TouchableOpacity
                         onPress={this.onToggleImage}
                         style={{
                           alignSelf: 'center',
                           marginHorizontal: 5,
-                        }}>
+                       }}>
                         {selectedPhoto && (
                           <ImageProgress
-                            source={{ uri: selectedPhoto }}
+                            source={{uri: selectedPhoto}}
                             indicator={Progress.Circle}
                             indicatorProps={{
                               size: 30,
                               borderWidth: 2,
                               color: '#3079c1',
                               unfilledColor: 'rgba(200, 200, 200, 0.2)',
-                            }}
+                           }}
                             style={{
                               width: 40,
                               height: 40,
                               resizeMode: 'contain',
-                            }}
+                           }}
                           />
                         )}
                       </TouchableOpacity>
@@ -1435,14 +1435,14 @@ class NotesScreen extends React.Component {
                       isComposed={true}
                     />
                   </View>
-                  <View style={[styles.mainTagView, { marginTop: 5 }]}>
+                  <View style={[styles.mainTagView, {marginTop: 5}]}>
                     <TouchableOpacity
                       onPress={this.onShowTagsModal}
                       style={styles.mainTagButton}>
                       <Text
                         style={[
                           styles.mainTagText,
-                          { fontSize: fontSize, color: fontColor },
+                          {fontSize: fontSize, color: fontColor},
                         ]}>
                         #{tags[selectedTagIndex].short}
                       </Text>
@@ -1455,20 +1455,20 @@ class NotesScreen extends React.Component {
                       fontSize={fontSize}
                     />
                   </View>
-                  <View style={{ flex: 1, paddingLeft: 20 }}>
+                  <View style={{flex: 1, paddingLeft: 20}}>
                     <TextInput
                       ref={(ref) => {
                         this.noteTextInput = ref;
-                      }}
+                     }}
                       onChangeText={this.onChangeText}
                       // onKeyPress={this.onKeyPress}
-                      onSelectionChange={({ nativeEvent: { selection } }) => {
-                        this.setState({ selection });
-                      }}
+                      onSelectionChange={({nativeEvent: {selection}}) => {
+                        this.setState({selection});
+                     }}
                       style={[
                         styles.textArea,
-                        { fontFamily: selectedFont, fontSize: selectedFontSize },
-                        { color: fontColor },
+                        {fontFamily: selectedFont, fontSize: selectedFontSize},
+                        {color: fontColor},
                         // {borderWidth: 1, borderColor: 'white'},
                       ]}
                       autoCapitalize={'none'}
@@ -1480,9 +1480,9 @@ class NotesScreen extends React.Component {
                   </View>
                   {isClickedEllipses && (
                     <View style={frontStyles.mainNoteOptions}>
-                      <View style={{ flex: 1 }}>
+                      <View style={{flex: 1}}>
                         {/* <View style={{height: 50}} /> */}
-                        <View style={{ flex: 1 }}>
+                        <View style={{flex: 1}}>
                           <FeatureButtons
                             position={'top'}
                             item={null}
@@ -1494,11 +1494,11 @@ class NotesScreen extends React.Component {
                         </View>
                         <View style={frontStyles.fontColorSelector}>
                           <TouchableOpacity
-                            style={{ marginRight: 5 }}
+                            style={{marginRight: 5}}
                             onPress={this.onToggleFontModal}>
                             <Text style={frontStyles.fontButtonText}>Font</Text>
                           </TouchableOpacity>
-                          <View style={{ width: 100, paddingRight: 10 }}>
+                          <View style={{width: 100, paddingRight: 10}}>
                             <ColorPicker
                               color={fontColor}
                               onPickColor={this.onPickColor}
@@ -1512,7 +1512,7 @@ class NotesScreen extends React.Component {
                           vertical={true}
                           onSelect={this.onSelectBackground}
                         />
-                        <View style={{ flex: 1 }}>
+                        <View style={{flex: 1}}>
                           <FeatureButtons
                             position={'bottom'}
                             item={null}
@@ -1525,7 +1525,7 @@ class NotesScreen extends React.Component {
                         </View>
                       </View>
                       <View
-                        style={[frontStyles.rightTagsSelector, { marginTop: 5 }]}>
+                        style={[frontStyles.rightTagsSelector, {marginTop: 5}]}>
                         <FooterTags
                           fontSize={fontSize}
                           selectedIndex={selectedTagIndex}
@@ -1539,14 +1539,14 @@ class NotesScreen extends React.Component {
                       </View>
 
                       <ModalWrapper
-                        containerStyle={[styles.modalContainer, { marginTop: 0 }]}
-                        style={[styles.modal, { width: w, height: h }]}
+                        containerStyle={[styles.modalContainer, {marginTop: 0}]}
+                        style={[styles.modal, {width: w, height: h}]}
                         onRequestClose={this.onToggleFontModal}
                         shouldAnimateOnRequestClose={true}
                         shouldCloseOnOverlayPress={true}
                         visible={isFontModalVisible}
                         position={'right'}>
-                        <View style={{ flex: 1 }}>
+                        <View style={{flex: 1}}>
                           <FontEdit
                             onClose={this.onToggleFontModal}
                             isModal={true}
@@ -1586,8 +1586,8 @@ class NotesScreen extends React.Component {
                             {
                               width: 40,
                               height: 40,
-                              transform: [{ rotate: '45deg' }],
-                            },
+                              transform: [{rotate: '45deg'}],
+                           },
                           ]}
                         />
                       )}
@@ -1598,7 +1598,7 @@ class NotesScreen extends React.Component {
                         source={soundFileIcon}
                         style={styles.soundFileIcon}
                       />
-                      <Text style={[styles.audioSavedText, { marginBottom: 45 }]}>
+                      <Text style={[styles.audioSavedText, {marginBottom: 45}]}>
                         {audioNoteUploadList.length} Audio File
                         {audioNoteUploadList.length > 1 && 's'} Saved
                       </Text>
@@ -1621,7 +1621,7 @@ class NotesScreen extends React.Component {
               )}
 
               <LoadingOverlay
-                containerStyle={{ height: Utils.getClientHeight() - 40 }}
+                containerStyle={{height: Utils.getClientHeight() - 40}}
                 loading={uploading}
                 message={`Uploading: ${progress.toFixed(0)}%`}
               />
@@ -1658,7 +1658,7 @@ class NotesScreen extends React.Component {
         </JournalLocker>
       </Locker>
     );
-  }
+ }
 }
 
 const mapStateToProps = (state) => {
@@ -1680,7 +1680,7 @@ const mapStateToProps = (state) => {
     error: state.MongoReducer.error,
     failedQueue: state.MongoReducer.failedQueue,
     passcode: state.SettingReducer.passcode,
-  };
+ };
 };
 
 const mapDispatchToProps = (dispatch) => {
@@ -1702,7 +1702,7 @@ const mapDispatchToProps = (dispatch) => {
     setFailedQueue: (req) => dispatch(MongoActions.setFailedQueue(req.data)),
     getUnencryptedNotes: (req) =>
       dispatch(MongoActions.getUnencryptedNotes(req.cb)),
-  };
+ };
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(NotesScreen);

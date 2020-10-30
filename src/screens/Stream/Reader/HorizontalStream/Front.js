@@ -146,7 +146,7 @@ export default class Front extends React.Component {
   };
 
   toggleEllipses = () => {
-    const { isClickedEllipses } = this.state;
+    const {isClickedEllipses} = this.state;
     this.setState({
       isEditMode: false,
       isClickedEllipses: !isClickedEllipses,
@@ -166,7 +166,7 @@ export default class Front extends React.Component {
   };
 
   onToggleEdit = () => {
-    global.eventEmitter.emit('EDIT_MODE', { mode: !this.state.isEditMode });
+    global.eventEmitter.emit('EDIT_MODE', {mode: !this.state.isEditMode});
     this.setState({
       inputNoteText: this.state.isEditMode
         ? ''
@@ -198,7 +198,7 @@ export default class Front extends React.Component {
       selectedBackground,
       selectedMainTag,
     } = this.state;
-    const { item, insertedTags } = this.props;
+    const {item, insertedTags} = this.props;
 
     let selectedNote = JSON.parse(JSON.stringify(item.note));
     let text = inputNoteText;
@@ -256,7 +256,7 @@ export default class Front extends React.Component {
   };
 
   onShowTagsModal = () => {
-    const { isShowTagsModal, isEditMode } = this.state;
+    const {isShowTagsModal, isEditMode} = this.state;
     if (!isEditMode) {
       return;
     }
@@ -280,7 +280,7 @@ export default class Front extends React.Component {
   };
 
   onUploading = (uploading, progress) => {
-    this.setState({ uploading, progress });
+    this.setState({uploading, progress});
   };
 
   onTryEdit = () => {
@@ -296,8 +296,8 @@ export default class Front extends React.Component {
     });
   };
 
-  onSetFontSize = () => { };
-  onSetFont = () => { };
+  onSetFontSize = () => {};
+  onSetFont = () => {};
 
   render() {
     const {
@@ -329,7 +329,7 @@ export default class Front extends React.Component {
       body,
       selectedTagIndex,
     } = this.props;
-    const { width, height } = Dimensions.get('window');
+    const {width, height} = Dimensions.get('window');
     let selectedFont = streamFont;
     let selectedFontSize = this.props.fontSize;
 
@@ -396,7 +396,7 @@ export default class Front extends React.Component {
                 ? ImageConstants.notes[selectedBackground]
                 : null
             }>
-            <View style={{ height: 45 }} />
+            <View style={{height: 45}} />
             <View
               style={{
                 flex: 1,
@@ -408,7 +408,7 @@ export default class Front extends React.Component {
               <View
                 style={[
                   styles.mainTagView,
-                  isClickedEllipses === true && { opacity: 0.3 },
+                  isClickedEllipses === true && {opacity: 0.3},
                 ]}>
                 <TouchableOpacity
                   onPress={this.onShowTagsModal}
@@ -417,7 +417,7 @@ export default class Front extends React.Component {
                   <Text
                     style={[
                       styles.mainTagText,
-                      { fontSize: fontSize, color: selectedColor },
+                      {fontSize: fontSize, color: selectedColor},
                     ]}>
                     #{mainTagText}
                   </Text>
@@ -451,7 +451,7 @@ export default class Front extends React.Component {
                       height: '100%',
                     }}
                     onChangeText={(v) => {
-                      this.setState({ inputNoteText: v });
+                      this.setState({inputNoteText: v});
                     }}
                   />
                 </View>
@@ -459,8 +459,8 @@ export default class Front extends React.Component {
               {(isEditMode === false || isClickedEllipses === true) && (
                 <ScrollView
                   style={[
-                    { flex: 1, paddingHorizontal: 10, paddingTop: 5 },
-                    isClickedEllipses === true && { opacity: 0.3 },
+                    {flex: 1, paddingHorizontal: 10, paddingTop: 5},
+                    isClickedEllipses === true && {opacity: 0.3},
                   ]}>
                   <View>
                     <Text
@@ -471,7 +471,7 @@ export default class Front extends React.Component {
                       }}
                       onPress={this.onTryEdit}>
                       {typeof item.note.note_text !== 'undefined' &&
-                        item.note.note_text !== ''
+                      item.note.note_text !== ''
                         ? Utils.decrypt(item.note.note_text)
                         : Utils.decrypt(item.note.note_orig)}
                     </Text>
@@ -480,10 +480,10 @@ export default class Front extends React.Component {
               )}
               <TouchableOpacity
                 onPress={this.onToggleImage}
-                style={{ alignSelf: 'flex-end', margin: 10 }}>
+                style={{alignSelf: 'flex-end', margin: 10}}>
                 {typeof item.imageURL !== 'undefined' && item.imageURL !== '' && (
                   <ImageProgress
-                    source={{ uri: item.imageURL }}
+                    source={{uri: item.imageURL}}
                     indicator={Progress.Circle}
                     indicatorProps={{
                       size: 30,
@@ -532,7 +532,7 @@ export default class Front extends React.Component {
                   <View
                     style={[
                       frontStyles.plusButtonWrapper,
-                      isClickedEllipses && { opacity: 0 },
+                      isClickedEllipses && {opacity: 0},
                     ]}>
                     {/*<Text
                       style={[
@@ -546,21 +546,20 @@ export default class Front extends React.Component {
                     */}
 
                     {/* --- PLUS CIRCLE BUTTON NEW NOTE --- */}
-                    {this.props.isOwn &&
+                    {this.props.isOwn && (
                       <TouchableOpacity
                         // style={tdrStyles.plusButton}
                         onPress={this.props.goComposeMode}>
                         <Image source={plusIcon} style={frontStyles.plusIcon} />
                       </TouchableOpacity>
-                    }
-
+                    )}
                   </View>
                 </>
               )}
             </View>
 
             {isEditMode && (
-              <View style={{ marginLeft: -20 }}>
+              <View style={{marginLeft: -20}}>
                 <SaveCancel
                   generalPreferences={generalPreferences}
                   onSave={this.onSaveNote}
@@ -572,9 +571,9 @@ export default class Front extends React.Component {
         </View>
         {isClickedEllipses && !isEditMode && (
           <View style={frontStyles.mainNoteOptions}>
-            <View style={{ flex: 1 }}>
-              <View style={{ height: 50 }} />
-              <View style={{ height: '18%' }}>
+            <View style={{flex: 1}}>
+              <View style={{height: 50}} />
+              <View style={{height: '18%'}}>
                 <FeatureButtons
                   position={'top'}
                   item={item}
@@ -586,11 +585,11 @@ export default class Front extends React.Component {
               </View>
               <View style={frontStyles.fontColorSelector}>
                 <TouchableOpacity
-                  style={{ marginRight: 5 }}
+                  style={{marginRight: 5}}
                   onPress={this.onToggleFontModal}>
                   <Text style={frontStyles.fontButtonText}>Font</Text>
                 </TouchableOpacity>
-                <View style={{ width: 100, paddingRight: 10 }}>
+                <View style={{width: 100, paddingRight: 10}}>
                   <ColorPicker
                     color={fontColor}
                     onPickColor={this.props.onPickColor}
@@ -604,7 +603,7 @@ export default class Front extends React.Component {
                 vertical={true}
                 onSelect={this.props.onSelectBackground}
               />
-              <View style={{ flex: 1 }}>
+              <View style={{flex: 1}}>
                 <FeatureButtons
                   position={'bottom'}
                   item={item}
@@ -626,7 +625,7 @@ export default class Front extends React.Component {
                 insertTag={this.props.onInsertTag}
                 vertical={true}
               />
-              <View style={{ padding: 10 }}>
+              <View style={{padding: 10}}>
                 <TouchableOpacity onPress={this.props.goComposeMode}>
                   <Image source={plusIcon} style={frontStyles.plusIcon} />
                 </TouchableOpacity>
@@ -634,14 +633,14 @@ export default class Front extends React.Component {
             </View>
 
             <ModalWrapper
-              containerStyle={[styles.modalContainer, { marginTop: 0 }]}
-              style={[styles.modal, { width: w, height: h }]}
+              containerStyle={[styles.modalContainer, {marginTop: 0}]}
+              style={[styles.modal, {width: w, height: h}]}
               onRequestClose={this.onToggleFontModal}
               shouldAnimateOnRequestClose={true}
               shouldCloseOnOverlayPress={true}
               visible={isFontModalVisible}
               position={'right'}>
-              <View style={{ flex: 1 }}>
+              <View style={{flex: 1}}>
                 <FontEdit
                   onClose={this.onToggleFontModal}
                   isModal={true}
@@ -664,7 +663,7 @@ export default class Front extends React.Component {
               <TouchableOpacity
                 style={styles.readerSwitchBtn}
                 onPress={() => this.props.onShowStreams(1)}>
-                <Text style={{ color: 'white', fontSize: 35 }}>...</Text>
+                <Text style={{color: 'white', fontSize: 35}}>...</Text>
               </TouchableOpacity>
             )}
           </>
