@@ -175,7 +175,7 @@ export default class OtherNotes extends React.Component {
           {item.note.main_tag}
           {"\n"}
           {/* User: {item.note.user_id} | {item.note.screen_name} */}
-          {item.note.screen_name.slice(0, 6)}
+          {item.note.screen_name ? item.note.screen_name.slice(0, 6) : ''}
           {" (" + item._id.slice(item._id.length - 4) + ")"}
           {"\n"}
           View: {item.note.permissions.see}
