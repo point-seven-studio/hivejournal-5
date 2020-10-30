@@ -35,15 +35,16 @@ export default class StreamIcon extends React.Component {
         <Text style={{
           fontSize: 8
         }}>
-          ...{item._id.slice(item._id.length - 4)}
           {"\n"}
           {item.note.main_tag}
           {"\n"}
-          User: {item.note.user_id} | {item.note.screen_name}
+          {/* User: {item.note.user_id} | {item.note.screen_name} */}
+          {item.note.screen_name.slice(0, 6)}
+          {" (" + item._id.slice(item._id.length - 4) + ")"}
           {"\n"}
-          Visible: {item.note.permissions.see}
+          View: {item.note.permissions.see}
           {"\n"}
-          Readable: {item.note.permissions.read}
+          Read: {item.note.permissions.read}
           {"\n"}
         </Text>
       </View>
