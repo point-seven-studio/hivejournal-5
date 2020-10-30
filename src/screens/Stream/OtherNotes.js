@@ -164,8 +164,9 @@ export default class OtherNotes extends React.Component {
         maxWidth: 70,
         paddingLeft: 4,
         borderStyle: "solid",
-        borderColor: "#000000",
-        borderWidth: 1
+        borderColor: "lightblue",
+        borderWidth: 2,
+        opacity: 0.5
       }}>
         <Text style={{
           fontSize: 8
