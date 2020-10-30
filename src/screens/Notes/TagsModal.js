@@ -18,7 +18,7 @@ const topPadding = Utils.getInsetTop();
 
 export default class TagsModal extends React.Component {
   render() {
-    const { visible, onCloseModal, onSelectTag, allTags, fontSize } = this.props;
+    const {visible, onCloseModal, onSelectTag, allTags, fontSize} = this.props;
     let categories = {};
     let rows = [];
     let cols = [];
@@ -43,16 +43,16 @@ export default class TagsModal extends React.Component {
         cols.push(
           <TouchableOpacity
             key={`tags-modal-cat-${idx}-${_idx}`}
-            style={{ paddingHorizontal: 5 }}
+            style={{paddingHorizontal: 5}}
             onPress={() => onSelectTag(r.index)}>
             <Text
               style={[
                 styles.tagCatText,
-                { fontWeight: '900' },
-                { fontSize: fontSize },
+                {fontWeight: '900'},
+                {fontSize: fontSize},
               ]}>
               {tags.short !== prefix && `#${tags.short}/`}#{prefix}
-              <Text style={{ color: 'white' }}>
+              <Text style={{color: 'white'}}>
                 {tags.type.slice(tags.short.length)}
               </Text>
             </Text>
@@ -60,8 +60,8 @@ export default class TagsModal extends React.Component {
         );
       });
       rows.push(
-        <View key={`tags-modal-row-${idx}`} style={{ marginTop: 10 }}>
-          <Text style={[styles.tagCatText, { fontSize: fontSize }]}>
+        <View key={`tags-modal-row-${idx}`} style={{marginTop: 10}}>
+          <Text style={[styles.tagCatText, {fontSize: fontSize}]}>
             --- {cat} ---
           </Text>
           <View style={styles.tagsCol}>{cols}</View>
@@ -94,7 +94,7 @@ export default class TagsModal extends React.Component {
           {rows}
         </ScrollView>
         <TouchableOpacity
-          style={{ position: 'absolute', top: 10, right: 10 }}
+          style={{position: 'absolute', top: 10, right: 10}}
           onPress={onCloseModal}>
           <Image source={closeIcon} />
         </TouchableOpacity>

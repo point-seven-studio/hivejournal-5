@@ -1,8 +1,8 @@
 /* eslint-disable react-native/no-inline-styles */
 import React from 'react';
-import { Text, View, TouchableOpacity } from 'react-native';
+import {Text, View, TouchableOpacity} from 'react-native';
 import styles from './_styles';
-import { ScrollView } from 'react-native-gesture-handler';
+import {ScrollView} from 'react-native-gesture-handler';
 import Utils from '../../utils';
 
 export default class FooterTags extends React.Component {
@@ -27,9 +27,9 @@ export default class FooterTags extends React.Component {
       data = JSON.parse(JSON.stringify(allTags[selectedIndex]));
       journalTags = data.tags;
     } else {
-      allTags?.forEach(j => {
+      allTags?.forEach((j) => {
         if (typeof j.tags !== 'string' && j.tags.length > 0) {
-          j.tags.forEach(t => {
+          j.tags.forEach((t) => {
             if (journalTags.indexOf(t) < 0) {
               journalTags.push(t);
             }
@@ -47,7 +47,7 @@ export default class FooterTags extends React.Component {
         cols.push(
           <TouchableOpacity
             key={`footer-tags-${idx}`}
-            style={{ paddingHorizontal: 6 }}
+            style={{paddingHorizontal: 6}}
             onPress={() => insertTag(t)}>
             <Text
               style={[
@@ -56,8 +56,8 @@ export default class FooterTags extends React.Component {
                   (insertedTags && insertedTags.indexOf(t) > -1)) && {
                   color: 'white',
                 },
-                { fontSize: fontSize },
-                isTodo === true && { fontFamily: 'PremiumUltra5' },
+                {fontSize: fontSize},
+                isTodo === true && {fontFamily: 'PremiumUltra5'},
               ]}>
               #{t}
             </Text>
@@ -68,7 +68,7 @@ export default class FooterTags extends React.Component {
 
     if (isTodo === true) {
       return (
-        <View style={{ width: '100%' }}>
+        <View style={{width: '100%'}}>
           <View style={styles.tagsCol}>{cols}</View>
         </View>
       );
@@ -79,15 +79,15 @@ export default class FooterTags extends React.Component {
         <ScrollView
           style={[
             styles.footerTags,
-            isComposed && { backgroundColor: 'transparent' },
+            isComposed && {backgroundColor: 'transparent'},
             {
               marginTop: 40,
               maxHeight: Utils.getClientHeight() - 140,
               borderRadius: 5,
             },
           ]}
-          contentContainerStyle={{ paddingVertical: 10 }}>
-          <View style={{ flexDirection: 'column', height: '100%' }}>{cols}</View>
+          contentContainerStyle={{paddingVertical: 10}}>
+          <View style={{flexDirection: 'column', height: '100%'}}>{cols}</View>
         </ScrollView>
       );
     }
@@ -96,8 +96,8 @@ export default class FooterTags extends React.Component {
       <ScrollView
         style={[
           styles.footerTags,
-          isComposed && { backgroundColor: 'transparent' },
-          isFullHeight && { maxHeight: '100%' },
+          isComposed && {backgroundColor: 'transparent'},
+          isFullHeight && {maxHeight: '100%'},
         ]}>
         <View style={[styles.tagsCol]}>{cols}</View>
       </ScrollView>

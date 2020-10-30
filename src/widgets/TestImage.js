@@ -1,12 +1,12 @@
 import React from 'react';
-import { StyleSheet, Image } from 'react-native';
+import {StyleSheet, Image} from 'react-native';
 const ellipsesIcon = require('../../assets/icons/dots3.png');
 
 // eslint-disable-next-line no-undef
-export default (TestImage = props => {
+export default TestImage = (props) => {
   // eslint-disable-next-line react/react-in-jsx-scope
   return <Image source={ellipsesIcon} style={styles.ellipsesIcon} />;
-});
+};
 
 const styles = StyleSheet.create({
   ellipsesIcon: {

@@ -349,8 +349,8 @@ class NotesScreen extends React.Component {
 
     if (nextAppState === 'active') {
       /*
-        when the app is re-launched, before deciding whether to show the journal cover, 
-        if the user had started composing a note and then switched to a different app 
+        when the app is re-launched, before deciding whether to show the journal cover,
+        if the user had started composing a note and then switched to a different app
         (meaning that there is unsaved content in a note, then do not show the journal cover, just show the note still on compose mode.)
       */
       // this.setState({
