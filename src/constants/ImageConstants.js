@@ -199,7 +199,7 @@ module.exports = {
     require('../../assets/images/thumbs/journal_cover/48791833_m.jpg'),
     require('../../assets/images/thumbs/journal_cover/87176355_m.jpg'),
     require('../../assets/images/thumbs/journal_cover/118429533_m.jpg'),
-    require('../../assets/images/thumbs/journal_cover/48848197_m.jpg '),
+    // require('../../assets/images/thumbs/journal_cover/48848197_m.jpg '),
     require('../../assets/images/thumbs/journal_cover/52458730_m.jpg'),
     require('../../assets/images/thumbs/journal_cover/71896061_m.jpg '),
     require('../../assets/images/thumbs/journal_cover/74193044_m.jpg'),
