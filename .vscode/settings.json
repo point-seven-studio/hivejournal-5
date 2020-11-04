@@ -2,8 +2,14 @@
   "editor.formatOnSave": true,
   "cSpell.words": [
     "Reactotron",
+    "audio",
+    "audio recorder",
     "esversion",
+    "file",
+    "file name",
     "ipstack",
+    "name",
+    "recorder",
     "spotify"
   ],
   "eslint.alwaysShowStatus": true,
@@ -13,4 +19,5 @@
   "eslint.codeAction.disableRuleComment": {
     "comma-dangle": "error"
   },
+  "cmake.configureOnOpen": false,
 }

@@ -1,3 +1,6 @@
+/* eslint-disable react-native/no-inline-styles */
+/* jshint esversion: 8 */
+
 import {StyleSheet} from 'react-native';
 import Colors from '../../constants/Colors';
 

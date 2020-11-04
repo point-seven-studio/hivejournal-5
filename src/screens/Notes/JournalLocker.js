@@ -1,6 +1,8 @@
 /* eslint-disable react-native/no-inline-styles */
+/* jshint esversion: 8 */
+
 import React from 'react';
-import {View, Appearance, Text} from 'react-native';
+import {View, Appearance} from 'react-native';
 import {connect} from 'react-redux';
 import PINCode from '@haskkor/react-native-pincode';
 import {SettingActions} from '../../actions';
@@ -43,7 +45,7 @@ class JournalLocker extends React.Component {
     this.mount = false;
   }
 
-  toggleLock = v => {
+  toggleLock = (v) => {
     if (!this.mount) {
       return;
     }
@@ -80,7 +82,7 @@ class JournalLocker extends React.Component {
             stylePinCodeButtonCircle={{
               backgroundColor: isDark ? '#1A1A1C' : 'rgb(242, 245, 251',
             }}
-            handleResultEnterPin={result => {
+            handleResultEnterPin={(result) => {
               if (result === passcode.number) {
                 this.toggleLock(false);
               }
@@ -94,20 +96,17 @@ class JournalLocker extends React.Component {
   }
 }
 
-const mapStateToProps = state => {
+const mapStateToProps = (state) => {
   return {
     passcode: state.SettingReducer.passcode,
   };
 };
 
-const mapDispatchToProps = dispatch => {
+const mapDispatchToProps = (dispatch) => {
   return {
-    setSettings: req =>
+    setSettings: (req) =>
       dispatch(SettingActions.setSettings(req.type, req.value)),
   };
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(JournalLocker);
+export default connect(mapStateToProps, mapDispatchToProps)(JournalLocker);

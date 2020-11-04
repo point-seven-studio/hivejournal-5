@@ -1,4 +1,6 @@
 /* eslint-disable react-native/no-inline-styles */
+/* jshint esversion: 8 */
+
 import React, {Component} from 'react';
 import moment from 'moment-timezone';
 import {StyleSheet, Text, View, TouchableOpacity, Platform} from 'react-native';
@@ -43,16 +45,16 @@ class Recorder extends Component {
   };
 
   componentDidMount() {
-    AudioRecorder.requestAuthorization().then(isAuthorised => {
-      this.setState({hasPermission: isAuthorised});
+    AudioRecorder.requestAuthorization().then((isAuthorized) => {
+      this.setState({hasPermission: isAuthorized});
 
-      if (!isAuthorised) {
+      if (!isAuthorized) {
         return;
       }
 
       // this.prepareRecordingPath();
 
-      AudioRecorder.onProgress = data => {
+      AudioRecorder.onProgress = (data) => {
         // console.log(data);
         let timestamp = Math.floor(data.currentTime);
         if (timestamp === 270) {
@@ -63,7 +65,7 @@ class Recorder extends Component {
         this.setState({currentTime: timestamp});
       };
 
-      AudioRecorder.onFinished = data => {
+      AudioRecorder.onFinished = (data) => {
         // Android callback comes in the form of a promise instead.
         if (Platform.OS === 'ios') {
           this._finishRecording(
@@ -103,7 +105,7 @@ class Recorder extends Component {
   };
 
   _playStopSound = () => {
-    let sound = new Sound('stop.mp3', Sound.MAIN_BUNDLE, error => {
+    let sound = new Sound('stop.mp3', Sound.MAIN_BUNDLE, (error) => {
       if (error) {
         console.log('failed to load the sound', error);
       }
@@ -116,7 +118,7 @@ class Recorder extends Component {
   };
 
   _playStartSound = () => {
-    let sound = new Sound('start.mp3', Sound.MAIN_BUNDLE, error => {
+    let sound = new Sound('start.mp3', Sound.MAIN_BUNDLE, (error) => {
       if (error) {
         console.log('failed to load the sound', error);
       }

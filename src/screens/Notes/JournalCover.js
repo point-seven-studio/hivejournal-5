@@ -1,5 +1,6 @@
 /* eslint-disable react-native/no-inline-styles */
-/* esversion: 6 */
+/* jshint esversion: 8 */
+
 import React from 'react';
 import {
   View,
