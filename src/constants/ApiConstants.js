@@ -1,3 +1,4 @@
+/* esversion: 6 */
 let _inv = {
   DEV: {
     auth0: {
@@ -5,14 +6,16 @@ let _inv = {
       clientId: 'dYpmvExNnJ3kMxD6XOFuY0wfOfiOIxd5',
     },
     tone_analyzer: {
-      url: 'https://gateway.watsonplatform.net/tone-analyzer/api',
-      key: 'S8JukQpuRvYOxNAZTo2sRwB2GzFq_u6wgWFKLlCabi_h',
-      version: '2017-09-21',
+      url:
+        'https://api.us-south.tone-analyzer.watson.cloud.ibm.com/instances/387b2db2-e829-4ddf-8c76-666e85543690',
+      key: 'P49X2B3yGMAgjiFnG_mJn5PTTQtq2PbnLeNIS-wGec8T',
+      version: '2020-11-04',
     },
     personality_insights: {
-      url: 'https://gateway.watsonplatform.net/personality-insights/api',
-      key: 'kB8BRthLUd5Fk1iAqqrUzVIFl3XdZu5TQG3Tq2TXqqI-',
-      version: '2017-09-21',
+      url:
+        'https://api.us-south.personality-insights.watson.cloud.ibm.com/instances/05609b0b-f1bd-4c51-af6a-283646736c3e',
+      key: 'xEHnXJRjV1zWsuTDBtrFvUgg3CTPb2gpW_05Wb7mx6dp',
+      version: '2020-11-04',
     },
     spotify: {
       url: 'https://api.spotify.com/v1',
@@ -35,14 +38,16 @@ let _inv = {
       clientId: 'plxNHCej610iIwzoFrAKbpwzwW1T9wVI',
     },
     tone_analyzer: {
-      url: 'https://gateway.watsonplatform.net/tone-analyzer/api',
-      key: 'S8JukQpuRvYOxNAZTo2sRwB2GzFq_u6wgWFKLlCabi_h',
-      version: '2017-09-21',
+      url:
+        'https://api.us-south.tone-analyzer.watson.cloud.ibm.com/instances/387b2db2-e829-4ddf-8c76-666e85543690',
+      key: 'P49X2B3yGMAgjiFnG_mJn5PTTQtq2PbnLeNIS-wGec8T',
+      version: '2020-11-04',
     },
     personality_insights: {
-      url: 'https://gateway.watsonplatform.net/personality-insights/api',
-      key: 'kB8BRthLUd5Fk1iAqqrUzVIFl3XdZu5TQG3Tq2TXqqI-',
-      version: '2017-09-21',
+      url:
+        'https://api.us-south.personality-insights.watson.cloud.ibm.com/instances/05609b0b-f1bd-4c51-af6a-283646736c3e',
+      key: 'xEHnXJRjV1zWsuTDBtrFvUgg3CTPb2gpW_05Wb7mx6dp',
+      version: '2020-11-04',
     },
     spotify: {
       url: 'https://api.spotify.com/v1',
