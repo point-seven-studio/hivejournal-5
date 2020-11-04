@@ -2,5 +2,12 @@
   "editor.formatOnSave": true,
   "cSpell.words": [
     "Reactotron"
-  ]
+  ],
+  "eslint.alwaysShowStatus": true,
+  "eslint.format.enable": true,
+  "eslint.lintTask.enable": true,
+  "eslint.onIgnoredFiles": "warn",
+  "eslint.codeAction.disableRuleComment": {
+    "comma-dangle": "error"
+  }
 }
