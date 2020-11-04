@@ -16,14 +16,14 @@ export default class DevNoteDetails extends React.Component {
           marginVertical: 50,
           backgroundColor: '#ffffff',
           position: 'absolute',
-          zIndex: 99999,
+          zIndex: 9999,
           minWidth: 60,
           maxWidth: 70,
           paddingLeft: 4,
           borderStyle: 'solid',
           borderColor: 'lightblue',
           borderWidth: 2,
-          opacity: 0.5,
+          opacity: 0.8,
         }}>
         <Text
           style={{

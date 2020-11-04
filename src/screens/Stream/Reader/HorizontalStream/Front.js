@@ -25,6 +25,7 @@ import Colors from '../../../../constants/Colors';
 import FeatureButtons from './FeatureButtons';
 import ImageViewer from '../../../../widgets/ImageViewer';
 import ColorPicker from '../../../../widgets/ColorPicker';
+import DevNoteDetails from '../../../../widgets/DevNoteDetails';
 import ImageSelector from '../../../Notes/ImageSelector';
 import FooterTags from '../../../Notes/FooterTags';
 import SaveCancel from '../../../Notes/SaveCancel';
@@ -378,6 +379,18 @@ export default class Front extends React.Component {
             height: '100%',
             backgroundColor: 'black',
           }}>
+          <View
+            style={{
+              position: 'absolute',
+              marginTop: 250,
+              marginLeft: 20,
+            }}>
+            <DevNoteDetails
+              note_id={item._id}
+              note={item.note}
+              consoleLogNote={true}
+            />
+          </View>
           <ImageBackground
             style={{
               width: '100%',

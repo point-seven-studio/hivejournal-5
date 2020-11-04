@@ -20,8 +20,6 @@ import VerticalStream from './Reader/VerticalStream';
 import StreamSwitcher from './Reader/StreamSwitcher';
 import Colors from '../../constants/Colors';
 import GifLoader from '../../widgets/GifLoader';
-// import DevNoteDetails from '../../widgets/DevNoteDetails';
-// import TestImage from '../../widgets/TestImage';
 
 const closeIcon = require('../../../assets/icons/glyph_close_32x32.png');
 
@@ -256,11 +254,6 @@ export default class OtherNoteModal extends React.Component {
           height: Dimensions.get('window').height - 50,
           overflow: 'hidden',
         }}>
-        {/* <DevNoteDetails
-          note_id={this.props.note._id}
-          note={this.props.note.note}
-          consoleLogNote={true}
-        /> */}
         {selectedNote.type === '3Q' ? (
           <View style={styles.q3note}>
             <ScrollView style={{height: '100%'}}>
@@ -382,65 +375,61 @@ export default class OtherNoteModal extends React.Component {
         ) : (
           <>
             {!isVisibleNotes && (
-              <TouchableWithoutFeedback
-                onPress={this.handlePress}
-                disabled={full}>
-                <View
-                  style={[
-                    {
-                      top: Utils.nativeBaseDoesHeaderCorrectlyAlready()
-                        ? -45
-                        : 0,
-                    },
-                    styles.otherNoteModal,
-                    full && {backgroundColor: 'transparent'},
-                  ]}>
-                  {full === true && (
-                    <>
-                      {alignType === 1 ? (
-                        <VerticalStream
-                          isOwn={false}
-                          index={selectedNoteIndex}
-                          slides={otherSingleUserNotes}
-                          streamFont={streamFont}
-                          fontSize={fontSize}
-                          loading={loadingNotes}
-                          onEndReached={this.onPullNotes}
-                        />
-                      ) : (
-                        <HorizontalStream
-                          isOwn={false}
-                          selected={note}
-                          setIndex={this.onSetIndex}
-                          slides={otherSingleUserNotes}
-                          streamFont={streamFont}
-                          fontSize={fontSize}
-                          loading={loadingNotes}
-                          profiles={profiles}
-                          onEndReached={this.onPullNotes}
-                        />
-                      )}
-                    </>
-                  )}
+              <View>
+                <TouchableWithoutFeedback
+                  onPress={this.handlePress}
+                  disabled={full}>
+                  <View
+                    style={[
+                      {
+                        top: Utils.nativeBaseDoesHeaderCorrectlyAlready()
+                          ? -45
+                          : 0,
+                      },
+                      styles.otherNoteModal,
+                      full && {backgroundColor: 'transparent'},
+                    ]}>
+                    {full === true && (
+                      <>
+                        {alignType === 1 ? (
+                          <VerticalStream
+                            isOwn={false}
+                            index={selectedNoteIndex}
+                            slides={otherSingleUserNotes}
+                            streamFont={streamFont}
+                            fontSize={fontSize}
+                            loading={loadingNotes}
+                            onEndReached={this.onPullNotes}
+                          />
+                        ) : (
+                          <HorizontalStream
+                            isOwn={false}
+                            selected={note}
+                            setIndex={this.onSetIndex}
+                            slides={otherSingleUserNotes}
+                            streamFont={streamFont}
+                            fontSize={fontSize}
+                            loading={loadingNotes}
+                            profiles={profiles}
+                            onEndReached={this.onPullNotes}
+                          />
+                        )}
+                      </>
+                    )}
 
-                  {isSelectedNote && (
-                    <Animated.View
-                      style={[
-                        {
-                          position: 'absolute',
-                          paddingHorizontal: 10,
-                          marginTop: -20,
-                        },
-                        animatedStyle,
-                      ]}>
-                      {/* <DevNoteDetails
-                        note_id={selectedNoteId}
-                        note={selectedNote}
-                        consoleLogNote={true}
-                      />
-                      <TestImage /> */}
-                      {/* --- PAPER BACKGROUND --- */}
-                      {/* <ImageBackground
+                    {isSelectedNote && (
+                      <View>
+                        <Animated.View
+                          style={[
+                            {
+                              position: 'absolute',
+                              paddingHorizontal: 10,
+                              marginTop: -20,
+                            },
+                            animatedStyle,
+                          ]}>
+                          {/* --- PAPER BACKGROUND --- */}
+                          {/* <ImageBackground
                             imageStyle={{ width: this.w, height: this.h }}
                             style={[styles.noteBg, { height: this.h - 30 }]}
                             source={note_bg}>
@@ -463,8 +452,8 @@ export default class OtherNoteModal extends React.Component {
                             </View>
                           </ImageBackground> */}
 
-                      {/* --- CLOSE CIRCLE ICON for the paper background */}
-                      {/* {full === true && (
+                          {/* --- CLOSE CIRCLE ICON for the paper background */}
+                          {/* {full === true && (
                             <View
                               style={[styles.otherNoteCloseIcon, { width: '100%' }]}>
                               <TouchableOpacity
@@ -477,37 +466,39 @@ export default class OtherNoteModal extends React.Component {
                               </TouchableOpacity>
                             </View>
                           )} */}
-                    </Animated.View>
-                  )}
-
-                  {/* --- SCREEN NAME --- */}
-                  {full && (
-                    <>
-                      <View
-                        style={[
-                          styles.otherNoteScreenName,
-                          {
-                            marginBottom: Utils.nativeBaseDoesHeaderCorrectlyAlready()
-                              ? 30
-                              : 0,
-                          },
-                        ]}>
-                        <Text style={styles.otherNoteScreenNameText}>
-                          {selectedNote.screen_name
-                            ? selectedNote.screen_name
-                            : 'Anonymous'}
-                        </Text>
+                        </Animated.View>
                       </View>
-                    </>
-                  )}
+                    )}
 
-                  <StreamSwitcher
-                    alignType={alignType}
-                    onCloseModal={this.onCloseModal}
-                    onShowStreams={this.onShowStreams}
-                  />
-                </View>
-              </TouchableWithoutFeedback>
+                    {/* --- SCREEN NAME --- */}
+                    {full && (
+                      <>
+                        <View
+                          style={[
+                            styles.otherNoteScreenName,
+                            {
+                              marginBottom: Utils.nativeBaseDoesHeaderCorrectlyAlready()
+                                ? 30
+                                : 0,
+                            },
+                          ]}>
+                          <Text style={styles.otherNoteScreenNameText}>
+                            {selectedNote.screen_name
+                              ? selectedNote.screen_name
+                              : 'Anonymous'}
+                          </Text>
+                        </View>
+                      </>
+                    )}
+
+                    <StreamSwitcher
+                      alignType={alignType}
+                      onCloseModal={this.onCloseModal}
+                      onShowStreams={this.onShowStreams}
+                    />
+                  </View>
+                </TouchableWithoutFeedback>
+              </View>
             )}
             {full && isVisibleNotes && (
               <>
@@ -558,11 +549,6 @@ export default class OtherNoteModal extends React.Component {
             )}
           </>
         )}
-        {/* <DevNoteDetails
-          note_id={selectedNoteId}
-          note={selectedNote}
-          consoleLogNote={true}
-        /> */}
         <TouchableOpacity
           style={{position: 'absolute', right: 10, marginTop: 10}}
           onPress={this.onCloseModal}>
