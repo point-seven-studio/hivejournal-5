@@ -51,6 +51,16 @@ export default class JournalCover extends React.Component {
       require('../../../assets/images/journal_cover/48004915_m.jpg'),
       require('../../../assets/images/journal_cover/48791833_m.jpg'),
       require('../../../assets/images/journal_cover/87176355_m.jpg'),
+      require('../../../assets/images/journal_cover/99033773_m.jpg'),
+      require('../../../assets/images/journal_cover/96171818_m.jpg'),
+      require('../../../assets/images/journal_cover/91140778_m.jpg'),
+      require('../../../assets/images/journal_cover/82608610_m.jpg'),
+      require('../../../assets/images/journal_cover/74211969_m.jpg'),
+      require('../../../assets/images/journal_cover/74193044_m.jpg'),
+      require('../../../assets/images/journal_cover/71896061_m.jpg'),
+      require('../../../assets/images/journal_cover/52458730_m.jpg'),
+      require('../../../assets/images/journal_cover/48848197_m.jpg'),
+      require('../../../assets/images/journal_cover/118429533_m.jpg'),
     ];
     this.animatedRightMargin = new Animated.Value(0);
 
