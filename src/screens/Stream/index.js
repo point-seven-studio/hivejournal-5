@@ -195,7 +195,10 @@ class StreamScreen extends React.Component {
 
   _showTodoList = () => {
     setTimeout(() => {
-      if (typeof this.noteModalRef !== 'undefined') {
+      if (
+        this.noteModalRef !== null &&
+        typeof this.noteModalRef !== 'undefined'
+      ) {
         this.noteModalRef.onShowStreams(1);
       }
     }, 10);
