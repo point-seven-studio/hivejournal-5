@@ -1,6 +1,16 @@
 {
   "editor.formatOnSave": true,
   "cSpell.words": [
-    "Reactotron"
-  ]
+    "Reactotron",
+    "esversion",
+    "ipstack",
+    "spotify"
+  ],
+  "eslint.alwaysShowStatus": true,
+  "eslint.format.enable": true,
+  "eslint.lintTask.enable": true,
+  "eslint.onIgnoredFiles": "warn",
+  "eslint.codeAction.disableRuleComment": {
+    "comma-dangle": "error"
+  },
 }
