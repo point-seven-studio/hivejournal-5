@@ -233,21 +233,23 @@ export default class NoteModal extends React.Component {
                     )}
                   </View>
                 ) : (
-                  <HorizontalStream
-                    ref="horizontalStream"
-                    isOwn={true}
-                    selected={note}
-                    setIndex={this.onSetIndex}
-                    slides={this.filterNotes()}
-                    insertedTags={this.props.insertedTags}
-                    loading={loading}
-                    // profiles={profiles}
-                    onEndReached={this.props.onPullNotes}
-                    initNote={this.props.initNote}
-                    alignType={alignType}
-                    onShowStreams={this.onShowStreams}
-                    {...this.props}
-                  />
+                  <View>
+                    <HorizontalStream
+                      ref="horizontalStream"
+                      isOwn={true}
+                      selected={note}
+                      setIndex={this.onSetIndex}
+                      slides={this.filterNotes()}
+                      insertedTags={this.props.insertedTags}
+                      loading={loading}
+                      // profiles={profiles}
+                      onEndReached={this.props.onPullNotes}
+                      initNote={this.props.initNote}
+                      alignType={alignType}
+                      onShowStreams={this.onShowStreams}
+                      {...this.props}
+                    />
+                  </View>
                 )}
               </View>
             </View>
