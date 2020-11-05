@@ -1,4 +1,6 @@
 /* eslint-disable react-native/no-inline-styles */
+/* jshint esversion: 8 */
+
 import React from 'react';
 import {Image, Keyboard, Text, View, TouchableOpacity} from 'react-native';
 // import Recorder from './Recorder';

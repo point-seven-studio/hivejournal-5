@@ -1,18 +1,13 @@
 /* eslint-disable react-native/no-inline-styles */
+/* jshint esversion: 8 */
+
 import React from 'react';
-import {
-  ScrollView,
-  Image,
-  TouchableOpacity,
-  TouchableWithoutFeedback,
-  View,
-} from 'react-native';
+import {ScrollView, Image, TouchableOpacity, View} from 'react-native';
 import styles from './_styles';
 import ImageConstants from '../../constants/ImageConstants';
-const LockIcon = require('../../../assets/icons/lock_b.png');
 
 export default class ImageSelector extends React.Component {
-  handleSelect = index => {
+  handleSelect = (index) => {
     const {tag, isModal} = this.props;
     if (isModal === true) {
       let value =

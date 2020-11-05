@@ -3,6 +3,8 @@
 /* eslint-disable prettier/prettier */
 /* eslint-disable no-undef */
 /* eslint-disable react-native/no-inline-styles */
+/* jshint esversion: 8 */
+
 import React from 'react';
 import {connect} from 'react-redux';
 import {
@@ -388,7 +390,7 @@ class NotesScreen extends React.Component {
               // read "main_tag" as EITHER a "type" journal name or a "short code"
               let mainTag = 'journal';
 
-              // // ERROR: Actions may not have an undefined "type" property
+              // ERROR: Actions may not have an undefined "type" property
               // this.props.tags.forEach(item => {
               //   if (item.type === item.note.main_tag || item.short === item.note.main_tag) {
               //     mainTag = item.note.main_tag;

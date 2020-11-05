@@ -1,4 +1,6 @@
 /* eslint-disable react-native/no-inline-styles */
+/* jshint esversion: 8 */
+
 import React from 'react';
 import {
   View,
@@ -7,7 +9,6 @@ import {
   TouchableWithoutFeedback,
   Animated,
   TouchableOpacity,
-  ScrollView,
 } from 'react-native';
 import Swiper from 'react-native-swiper';
 import Video from 'react-native-video';
@@ -18,6 +19,7 @@ import LoadingOverlay from '../../widgets/LoadingOverlay';
 import styles from './_styles';
 import Utils from '../../utils';
 import EditTagType from '../../screens/Settings/Tags/EditTagType';
+import ImageConstants from '../../constants/ImageConstants';
 
 const coverVideos = [
   require('../../../assets/videos/clean/video.mov'),
@@ -31,37 +33,7 @@ export default class JournalCover extends React.Component {
   constructor(props) {
     super(props);
 
-    this.journalCovers = [
-      require('../../../assets/images/journal_cover/23941547_m.jpg'),
-      require('../../../assets/images/journal_cover/15614483_m.jpg'),
-      require('../../../assets/images/journal_cover/21688753_m.jpg'),
-      require('../../../assets/images/journal_cover/44502796_m.jpg'),
-      require('../../../assets/images/journal_cover/128994581_l.jpg'),
-      require('../../../assets/images/journal_cover/24180817_l.jpg'),
-      require('../../../assets/images/journal_cover/29454053_l.jpg'),
-      require('../../../assets/images/journal_cover/48305579_m.jpg'),
-      require('../../../assets/images/journal_cover/84449009_l.jpg'),
-      require('../../../assets/images/journal_cover/89093660_l.png'),
-      require('../../../assets/images/journal_cover/96818955_l.jpg'),
-      require('../../../assets/images/journal_cover/97569233_l.jpg'),
-      require('../../../assets/images/journal_cover/97849688_l.jpg'),
-      require('../../../assets/images/journal_cover/109508040_l.jpg'),
-      require('../../../assets/images/journal_cover/31720046_l.jpg'),
-      require('../../../assets/images/journal_cover/46788276_m.jpg'),
-      require('../../../assets/images/journal_cover/48004915_m.jpg'),
-      require('../../../assets/images/journal_cover/48791833_m.jpg'),
-      require('../../../assets/images/journal_cover/87176355_m.jpg'),
-      require('../../../assets/images/journal_cover/99033773_m.jpg'),
-      require('../../../assets/images/journal_cover/96171818_m.jpg'),
-      require('../../../assets/images/journal_cover/91140778_m.jpg'),
-      require('../../../assets/images/journal_cover/82608610_m.jpg'),
-      require('../../../assets/images/journal_cover/74211969_m.jpg'),
-      require('../../../assets/images/journal_cover/74193044_m.jpg'),
-      require('../../../assets/images/journal_cover/71896061_m.jpg'),
-      require('../../../assets/images/journal_cover/52458730_m.jpg'),
-      require('../../../assets/images/journal_cover/48848197_m.jpg'),
-      require('../../../assets/images/journal_cover/118429533_m.jpg'),
-    ];
+    this.journalCovers = ImageConstants.journalCovers;
     this.animatedRightMargin = new Animated.Value(0);
 
     this.state = {
@@ -153,7 +125,7 @@ export default class JournalCover extends React.Component {
     } = this.state;
     const vWidth = width / 2;
     const vHeight = (vWidth * 480) / 854;
-    // console.log(isFirstVisit, isJournalAddModal);
+
     let items = [];
     if (from !== 'todo') {
       tags.forEach((item, _index) => {
