@@ -1,24 +1,26 @@
+"use strict";
 /* eslint-disable react-native/no-inline-styles */
 /* jshint esversion: 8 */
-import React from 'react';
-import { View, Image, Dimensions, TouchableWithoutFeedback, Animated, TouchableOpacity, } from 'react-native';
-import Swiper from 'react-native-swiper';
-import Video from 'react-native-video';
-import ModalWrapper from 'react-native-modal-wrapper';
-import JournalSelector from './JournalSelector';
-import Colors from '../../constants/Colors';
-import LoadingOverlay from '../../widgets/LoadingOverlay';
-import styles from './_styles';
-import Utils from '../../utils';
-import EditTagType from '../Settings/Tags/EditTagType';
-import ImageConstants from '../../constants/ImageConstants';
+Object.defineProperty(exports, "__esModule", { value: true });
+const react_1 = require("react");
+const react_native_1 = require("react-native");
+const react_native_swiper_1 = require("react-native-swiper");
+const react_native_video_1 = require("react-native-video");
+const react_native_modal_wrapper_1 = require("react-native-modal-wrapper");
+const JournalSelector_1 = require("./JournalSelector");
+const Colors_1 = require("../../constants/Colors");
+const LoadingOverlay_1 = require("../../widgets/LoadingOverlay");
+const _styles_1 = require("./_styles");
+const utils_1 = require("../../utils");
+const EditTagType_1 = require("../Settings/Tags/EditTagType");
+const ImageConstants_1 = require("../../constants/ImageConstants");
 const coverVideos = [
     require('../../../assets/videos/clean/video.mov'),
     require('../../../assets/videos/running/video.mov'),
 ];
 const closeIcon = require('../../../assets/icons/glyph_close_32x32.png');
-const WIDTH = Dimensions.get('window').width;
-export default class JournalCover extends React.Component {
+const WIDTH = react_native_1.Dimensions.get('window').width;
+class JournalCover extends react_1.default.Component {
     constructor(props) {
         super(props);
         this.onIndexChanged = (index) => {
@@ -39,7 +41,7 @@ export default class JournalCover extends React.Component {
         };
         this.toggleJournalSelector = () => {
             const { isOpenedSelector } = this.state;
-            Animated.timing(this.animatedRightMargin, {
+            react_native_1.Animated.timing(this.animatedRightMargin, {
                 toValue: isOpenedSelector ? 0 : (-1 * WIDTH) / 2,
                 duration: 300,
                 useNativeDriver: true,
@@ -70,8 +72,8 @@ export default class JournalCover extends React.Component {
                 isJournalAddModal: false,
             });
         };
-        this.journalCovers = ImageConstants.journalCovers;
-        this.animatedRightMargin = new Animated.Value(0);
+        this.journalCovers = ImageConstants_1.default.journalCovers;
+        this.animatedRightMargin = new react_native_1.Animated.Value(0);
         this.state = {
             isOpenedSelector: false,
             loading: false,
@@ -80,7 +82,7 @@ export default class JournalCover extends React.Component {
         };
     }
     render() {
-        const { width, height } = Dimensions.get('window');
+        const { width, height } = react_native_1.Dimensions.get('window');
         const { isFirstVisit, index, tags, from, onPress, onSelectJournal, } = this.props;
         const { isOpenedSelector, loading, isJournalAddModal, selectedJournal, } = this.state;
         const vWidth = width / 2;
@@ -91,16 +93,16 @@ export default class JournalCover extends React.Component {
                 let option = typeof item.option === 'undefined' || item.option === null
                     ? -1
                     : item.option;
-                items.push(React.createElement(TouchableWithoutFeedback, { onPress: () => onPress(_index), style: { flex: 1, borderWidth: 10, borderColor: 'blue' }, key: `journal-cover-${_index}` },
-                    React.createElement(View, { style: { flex: 1 } },
-                        option >= 0 && (React.createElement(Video, { source: coverVideos[option], style: {
+                items.push(react_1.default.createElement(react_native_1.TouchableWithoutFeedback, { onPress: () => onPress(_index), style: { flex: 1, borderWidth: 10, borderColor: 'blue' }, key: `journal-cover-${_index}` },
+                    react_1.default.createElement(react_native_1.View, { style: { flex: 1 } },
+                        option >= 0 && (react_1.default.createElement(react_native_video_1.default, { source: coverVideos[option], style: {
                                 width: vWidth,
                                 height: vHeight,
                                 position: 'absolute',
                                 marginTop: 100,
                                 left: vWidth * 0.4,
                             }, muted: true, repeat: true, resizeMode: 'cover', rate: 1.0, ignoreSilentSwitch: 'obey' })),
-                        React.createElement(Image, { source: this.journalCovers[typeof item.cover === 'undefined' ? 0 : item.cover], style: {
+                        react_1.default.createElement(react_native_1.Image, { source: this.journalCovers[typeof item.cover === 'undefined' ? 0 : item.cover], style: {
                                 width: width,
                                 height: height,
                                 position: 'absolute',
@@ -109,27 +111,27 @@ export default class JournalCover extends React.Component {
                             } }))));
             });
         }
-        const editModal = (React.createElement(ModalWrapper, { containerStyle: [
-                styles.modalContainer,
+        const editModal = (react_1.default.createElement(react_native_modal_wrapper_1.default, { containerStyle: [
+                _styles_1.default.modalContainer,
                 {
                     marginHorizontal: 0,
-                    marginTop: Utils.getInsetTop(),
+                    marginTop: utils_1.default.getInsetTop(),
                 },
-            ], style: styles.modal, onRequestClose: this.onCloseModal, shouldAnimateOnRequestClose: true, shouldCloseOnOverlayPress: true, visible: isJournalAddModal, position: 'right' },
-            React.createElement(View, { style: [
-                    styles.modalInner,
+            ], style: _styles_1.default.modal, onRequestClose: this.onCloseModal, shouldAnimateOnRequestClose: true, shouldCloseOnOverlayPress: true, visible: isJournalAddModal, position: 'right' },
+            react_1.default.createElement(react_native_1.View, { style: [
+                    _styles_1.default.modalInner,
                     {
-                        height: Utils.getClientHeight(),
+                        height: utils_1.default.getClientHeight(),
                         backgroundColor: 'white',
                         borderWidth: 1,
                         borderColor: 'white',
                     },
                 ] },
-                React.createElement(EditTagType, { tags: tags, selected: selectedJournal, onClose: this.onCloseModal, setSettings: this.props.setSettings })),
-            React.createElement(TouchableOpacity, { style: { position: 'absolute', top: 10, right: 10 }, onPress: this.onCloseModal },
-                React.createElement(Image, { source: closeIcon, style: { tintColor: '#333' } }))));
+                react_1.default.createElement(EditTagType_1.default, { tags: tags, selected: selectedJournal, onClose: this.onCloseModal, setSettings: this.props.setSettings })),
+            react_1.default.createElement(react_native_1.TouchableOpacity, { style: { position: 'absolute', top: 10, right: 10 }, onPress: this.onCloseModal },
+                react_1.default.createElement(react_native_1.Image, { source: closeIcon, style: { tintColor: '#333' } }))));
         if (!isFirstVisit) {
-            return (React.createElement(Animated.View, { style: [
+            return (react_1.default.createElement(react_native_1.Animated.View, { style: [
                     {
                         position: 'absolute',
                         left: WIDTH,
@@ -147,10 +149,10 @@ export default class JournalCover extends React.Component {
                     },
                     this.props.selectorStyle,
                 ] },
-                React.createElement(JournalSelector, { allTags: tags, onSelect: onSelectJournal, onAdd: this.onAddJournal, onEdit: this.onEditJournal, selected: index, isOpened: isOpenedSelector, from: from }),
+                react_1.default.createElement(JournalSelector_1.default, { allTags: tags, onSelect: onSelectJournal, onAdd: this.onAddJournal, onEdit: this.onEditJournal, selected: index, isOpened: isOpenedSelector, from: from }),
                 editModal));
         }
-        return (React.createElement(View, { style: [
+        return (react_1.default.createElement(react_native_1.View, { style: [
                 {
                     flex: 1,
                     position: from === 'notes' ? 'relative' : 'absolute',
@@ -162,9 +164,9 @@ export default class JournalCover extends React.Component {
                 },
                 this.props.style,
             ] },
-            React.createElement(LoadingOverlay, { loading: loading }),
-            from !== 'todo' && (React.createElement(Swiper, { containerStyle: { flex: 1 }, index: index < 0 ? 0 : index, loop: false, activeDotColor: Colors.scheme.blue, showsPagination: true, onIndexChanged: this.onIndexChanged }, items)),
-            React.createElement(Animated.View, { style: {
+            react_1.default.createElement(LoadingOverlay_1.default, { loading: loading }),
+            from !== 'todo' && (react_1.default.createElement(react_native_swiper_1.default, { containerStyle: { flex: 1 }, index: index < 0 ? 0 : index, loop: false, activeDotColor: Colors_1.default.scheme.blue, showsPagination: true, onIndexChanged: this.onIndexChanged }, items)),
+            react_1.default.createElement(react_native_1.Animated.View, { style: {
                     position: 'absolute',
                     left: WIDTH,
                     width: '50%',
@@ -176,8 +178,9 @@ export default class JournalCover extends React.Component {
                         },
                     ],
                 } },
-                React.createElement(JournalSelector, { allTags: tags, onSelect: onSelectJournal, onAdd: this.onAddJournal, onEdit: this.onEditJournal, selected: index, isOpened: isOpenedSelector, from: from })),
+                react_1.default.createElement(JournalSelector_1.default, { allTags: tags, onSelect: onSelectJournal, onAdd: this.onAddJournal, onEdit: this.onEditJournal, selected: index, isOpened: isOpenedSelector, from: from })),
             editModal));
     }
 }
+exports.default = JournalCover;
 //# sourceMappingURL=JournalCover.js.map
