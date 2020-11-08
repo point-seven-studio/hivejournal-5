@@ -41,7 +41,7 @@
     "prop-types": "^15.7.2",
     "react": "16.13.1",
     "react-devtools": "^4.8.2",
-    "react-native": "^0.63.3",
+    "react-native": "^0.21.0",
     "react-native-app-intro-slider": "^4.0.4",
     "react-native-audio": "^4.3.0",
     "react-native-auth0": "^2.5.0",
