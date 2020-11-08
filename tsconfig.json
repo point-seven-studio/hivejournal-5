@@ -12,7 +12,6 @@
     "target": "esnext",
     "noImplicitAny": false,
     "sourceMap": true,
-    "outDir": "artifacts",
     "rootDir": "src",
   },
   "filesGlob": [
