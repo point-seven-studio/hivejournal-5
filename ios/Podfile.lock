@@ -408,7 +408,7 @@ PODS:
   - RNFBApp (8.4.7):
     - Firebase/CoreOnly (~> 6.34.0)
     - React-Core
-  - RNFBCrashlytics (8.5.0):
+  - RNFBCrashlytics (8.5.2):
     - Firebase/Crashlytics (~> 6.34.0)
     - React-Core
     - RNFBApp
@@ -416,7 +416,7 @@ PODS:
     - Firebase/Messaging (~> 6.34.0)
     - React-Core
     - RNFBApp
-  - RNFBStorage (7.4.12):
+  - RNFBStorage (7.4.14):
     - Firebase/Storage (~> 6.34.0)
     - React-Core
     - RNFBApp
@@ -753,9 +753,9 @@ SPEC CHECKSUMS:
   RNDateTimePicker: 88dc10d685ce961339bad3353c64db96c5abd19b
   RNDeviceInfo: e841619c3dac5495a095c5455473579ff04908d4
   RNFBApp: 804b98033f45c3a3e35b56de8c894f85ef5e4388
-  RNFBCrashlytics: f7370237cc954f15dc8b1483b1b632bc1d4f40f7
+  RNFBCrashlytics: 501d01e5dd0cd6affedba60762b9b8d7d579cea8
   RNFBMessaging: 9287cbf850ed3524c9f915f5b3daaf1cfaabbf06
-  RNFBStorage: f8b1d174b4c0a1cbcaa8a1c3881abeac2a14bf31
+  RNFBStorage: 7423ed0e1973aadf255780f7f6624d32c81c2377
   RNGestureHandler: 7a5833d0f788dbd107fbb913e09aa0c1ff333c39
   RNKeychain: b8e0711b959a19c5b057d1e970d3c83d159b6da5
   RNLocalize: ff8b96bffbe096a158f952a170741208f2c18746
