@@ -36,7 +36,7 @@ const SELECT_FLOW_TYPES = [
   {label: 'Energy', value: 'energy'},
 ];
 
-let SELECT_MIN_MAX = [];
+const SELECT_MIN_MAX = [];
 for (let i = 0; i <= 10; i++) {
   SELECT_MIN_MAX.push({label: i.toString(), value: i});
 }
@@ -44,8 +44,8 @@ for (let i = 0; i <= 10; i++) {
 class EditFlow extends React.Component {
   constructor(props) {
     super(props);
-    let index = props.route.params?.index ?? 0;
-    let data = props.tags[index];
+    const index = props.route.params?.index ?? 0;
+    const data = props.tags[index];
     let positions = [];
     if (typeof data.positions === 'undefined' || data.positions.length === 0) {
       if (data.tags.length > 0) {
@@ -84,7 +84,7 @@ class EditFlow extends React.Component {
       ),
     });
 
-    let data = tags[index];
+    const data = tags[index];
     if (typeof data.positions === 'undefined') {
       this._onUpdate('', positions, '');
     }
@@ -118,13 +118,13 @@ class EditFlow extends React.Component {
       return;
     }
 
-    let positions = JSON.parse(JSON.stringify(this.state.positions));
+    const positions = JSON.parse(JSON.stringify(this.state.positions));
     positions.push({
       min: minValue,
       max: maxValue,
     });
 
-    let childTags = JSON.parse(JSON.stringify(this.state.childTags));
+    const childTags = JSON.parse(JSON.stringify(this.state.childTags));
     childTags.push(newTag);
 
     this.setState(
@@ -142,7 +142,7 @@ class EditFlow extends React.Component {
   _onUpdate = (childTags, positions, type) => {
     const {tags} = this.props;
     const {index} = this.state;
-    let data = JSON.parse(JSON.stringify(tags));
+    const data = JSON.parse(JSON.stringify(tags));
     if (childTags !== '') {
       data[index].tags = childTags;
     }
@@ -159,8 +159,8 @@ class EditFlow extends React.Component {
   };
 
   onDeleteTag = (index) => {
-    let positions = JSON.parse(JSON.stringify(this.state.positions));
-    let childTags = JSON.parse(JSON.stringify(this.state.childTags));
+    const positions = JSON.parse(JSON.stringify(this.state.positions));
+    const childTags = JSON.parse(JSON.stringify(this.state.childTags));
     positions.splice(index, 1);
     childTags.splice(index, 1);
 
@@ -177,7 +177,7 @@ class EditFlow extends React.Component {
 
   onChangeMin = (v, idx, type) => {
     const {positions} = this.state;
-    let tmp = positions.slice(0);
+    const tmp = positions.slice(0);
     tmp[idx][type] = v;
     this.setState(
       {
@@ -199,11 +199,11 @@ class EditFlow extends React.Component {
       maxValue,
       type,
     } = this.state;
-    let index = route.params?.index ?? 0;
-    let data = tags[index];
+    const index = route.params?.index ?? 0;
+    const data = tags[index];
     console.log(data, positions);
-    let satisfactions = [];
-    let energies = [];
+    const satisfactions = [];
+    const energies = [];
     if (data.tags.length > 0) {
       data.tags.forEach((item, i) => {
         if (data.energy.indexOf(item) > -1) {

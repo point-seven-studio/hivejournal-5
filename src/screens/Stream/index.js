@@ -151,7 +151,7 @@ class StreamScreen extends React.Component {
     });
 
     global.eventEmitter.addListener('CHANGED_COVER', (data) => {
-      let state = {
+      const state = {
         selectedTagIndex: data.index,
       };
 
@@ -257,7 +257,7 @@ class StreamScreen extends React.Component {
         loadingNotes: true,
       },
       () => {
-        let args = {
+        const args = {
           page: pageNum + 1,
           cb: (res) => {
             this.setState(
@@ -307,8 +307,8 @@ class StreamScreen extends React.Component {
   }
 
   _updateInsertedTags = (note) => {
-    let origText = Utils.decrypt(note.note.note_orig);
-    let tags = Utils.getTags(origText);
+    const origText = Utils.decrypt(note.note.note_orig);
+    const tags = Utils.getTags(origText);
     if (tags) {
       tags.forEach((tag, i) => {
         tags[i] = tag.substr(1);
@@ -321,7 +321,7 @@ class StreamScreen extends React.Component {
 
   selectNote = (item, isToggle) => {
     // const { noteVisibility } = this.props
-    let oldStateNote = this.state.note;
+    const oldStateNote = this.state.note;
     this.setState(
       {
         note: null,
@@ -361,16 +361,16 @@ class StreamScreen extends React.Component {
       lastSavedTime,
     } = this.props;
     if (lastSavedTime) {
-      let startTime = moment(lastSavedTime, 'YYYY-MM-DD HH:mm ZZ')
+      const startTime = moment(lastSavedTime, 'YYYY-MM-DD HH:mm ZZ')
         .tz(location)
         .format('YYYY-MM-DD ' + SettingConstants.THREE_QUESTIONS_DUE_END_TIME); //10PM
-      let duration = moment.duration(
+      const duration = moment.duration(
         Utils.nowMoment(this.props).diff(moment(startTime)),
       );
-      let hours = duration.asHours();
+      const hours = duration.asHours();
 
       if (hours > parseInt(cloudsStartTime, 10)) {
-        let opacity =
+        const opacity =
           ((hours - parseInt(cloudsStartTime, 10)) / 100) * cloudsMultiplier;
         return opacity < 1 ? opacity : 1;
       }
@@ -380,7 +380,7 @@ class StreamScreen extends React.Component {
   };
 
   onOpenModal = (type, val, cb) => {
-    let state = this.state;
+    const state = this.state;
     state[type] = val;
     this.setState(state, () => {
       if (cb) {
@@ -466,7 +466,7 @@ class StreamScreen extends React.Component {
       }
     });
 
-    let sunTimes = SunCalc.getTimes(
+    const sunTimes = SunCalc.getTimes(
       /*Date*/ moment().tz(location),
       /*Number*/ curLoc.latitude,
       /*Number*/ curLoc.longitude,
@@ -500,8 +500,8 @@ class StreamScreen extends React.Component {
     }
 
     // 4) Night: night until dawn
-    let nextDawn = moment(sunTimes.dawn).add(1, 'days');
-    let prevNight = moment(sunTimes.night).subtract(1, 'days');
+    const nextDawn = moment(sunTimes.dawn).add(1, 'days');
+    const prevNight = moment(sunTimes.night).subtract(1, 'days');
     if (
       (moment().isAfter(moment(sunTimes.night)) &&
         moment().isBefore(nextDawn)) ||
@@ -597,8 +597,8 @@ class StreamScreen extends React.Component {
   };
 
   onInsertTag = (tag) => {
-    let insertedTags = JSON.parse(JSON.stringify(this.state.insertedTags));
-    let found = insertedTags.indexOf(tag);
+    const insertedTags = JSON.parse(JSON.stringify(this.state.insertedTags));
+    const found = insertedTags.indexOf(tag);
     if (found > -1) {
       insertedTags.splice(found, 1);
     } else {
@@ -615,7 +615,7 @@ class StreamScreen extends React.Component {
       Utils.trackEvent('Action', 'User selects a background image');
     }
 
-    let new_bg = background === index ? -1 : index;
+    const new_bg = background === index ? -1 : index;
     this.setState(
       {
         background: new_bg,
@@ -647,9 +647,9 @@ class StreamScreen extends React.Component {
     const {note, newTags, insertedTags} = this.state;
     const body = Utils.decrypt(note.note.note_orig);
     const selectedTagIndex = this._getTagIndex();
-    let data = JSON.parse(JSON.stringify(newTags));
-    let insertedTagsData = JSON.parse(JSON.stringify(insertedTags));
-    let curTags = Utils.getTags(body);
+    const data = JSON.parse(JSON.stringify(newTags));
+    const insertedTagsData = JSON.parse(JSON.stringify(insertedTags));
+    const curTags = Utils.getTags(body);
     let updatedBody = body;
 
     if (curTags) {
@@ -662,7 +662,7 @@ class StreamScreen extends React.Component {
           insertedTagsData.push(t.substr(1));
         }
 
-        let from = t + ' ';
+        const from = t + ' ';
         updatedBody = updatedBody.replace(from, '');
       });
       this.setState({
@@ -702,11 +702,11 @@ class StreamScreen extends React.Component {
       tags,
       fontSize,
     } = this.props;
-    let isVisibleFooter = RootNavigation.getVisibleFooter();
+    const isVisibleFooter = RootNavigation.getVisibleFooter();
 
     let filteredNotes = mongoNotes;
     if (failedQueue && failedQueue.length > 0) {
-      let reversed = [...failedQueue].reverse();
+      const reversed = [...failedQueue].reverse();
       filteredNotes = reversed.concat(filteredNotes);
     }
 
@@ -715,7 +715,7 @@ class StreamScreen extends React.Component {
       filteredNotes = filteredNotes.filter((n) => {
         let retSearchText = true;
         if (searchText !== '') {
-          let text = Utils.decrypt(n.note.note_text);
+          const text = Utils.decrypt(n.note.note_text);
           retSearchText = text.toLowerCase().indexOf(searchText) >= 0;
         }
 
@@ -745,12 +745,12 @@ class StreamScreen extends React.Component {
       selectedOtherNote = otherNote.note;
     }
 
-    let cloudsOpacity = this._getCloudsOpacity();
-    let visibleFooter = RootNavigation.getVisibleFooter();
+    const cloudsOpacity = this._getCloudsOpacity();
+    const visibleFooter = RootNavigation.getVisibleFooter();
 
     let visibleVideo = true;
     if (mongoNotes && mongoNotes.length > 0) {
-      let diffDays =
+      const diffDays =
         moment().diff(moment(mongoNotes[0].note.creation_timestamp)) /
         1000 /
         3600 /

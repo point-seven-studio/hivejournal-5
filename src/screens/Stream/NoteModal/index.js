@@ -63,7 +63,7 @@ export default class NoteModal extends React.Component {
       if (n.archived !== true) {
         let retSearchText = true;
         if (searchText !== '') {
-          let text = Utils.decrypt(n.note.note_text);
+          const text = Utils.decrypt(n.note.note_text);
           retSearchText = text.toLowerCase().indexOf(searchText) >= 0;
         }
 
@@ -109,7 +109,7 @@ export default class NoteModal extends React.Component {
       selectedNote = note.note;
     }
 
-    let isFailed = selectedNote.failed === true;
+    const isFailed = selectedNote.failed === true;
     let selectedFont = 'PremiumUltra5';
     let selectedColor = Colors.scheme.blue;
     if (selectedNote) {

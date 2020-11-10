@@ -16,7 +16,7 @@ const IMAGES = [
 
 export default class Doorways extends React.Component {
   render() {
-    let items = [];
+    const items = [];
     IMAGES.forEach((img, index) => {
       items.push(
         <TouchableWithoutFeedback

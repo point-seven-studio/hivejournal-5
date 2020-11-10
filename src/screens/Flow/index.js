@@ -44,11 +44,11 @@ class FlowScreen extends React.Component {
   constructor(props) {
     super(props);
 
-    let data1 = [...Array(21)].map((d, index) => ({
+    const data1 = [...Array(21)].map((d, index) => ({
       key: `item1-${index}`,
       label: index,
     }));
-    let data2 = [...Array(21)].map((d, index) => ({
+    const data2 = [...Array(21)].map((d, index) => ({
       key: `item2-${index}`,
       label: index,
     }));
@@ -198,7 +198,7 @@ class FlowScreen extends React.Component {
     const {data1, data2} = this.state;
     const {flowDescriptionPack} = this.props;
     let val = 0;
-    let data = type === 'hope' ? data1 : data2;
+    const data = type === 'hope' ? data1 : data2;
     for (let i = 0; i < data.length; i++) {
       if (data[i].label === 0) {
         val = SCALES[i];
@@ -249,7 +249,7 @@ class FlowScreen extends React.Component {
             origText += ` #${t}`;
           });
         }
-        let tags = Utils.getTags(origText);
+        const tags = Utils.getTags(origText);
         if (tags) {
           tags.forEach((tag, i) => {
             tags[i] = tag.substr(1);
@@ -258,7 +258,7 @@ class FlowScreen extends React.Component {
           text = text.replace('#' + tags[tags.length - 1], '');
         }
 
-        let note = {
+        const note = {
           type: 'rating',
           energy: energy,
           hope: hope,
@@ -287,7 +287,7 @@ class FlowScreen extends React.Component {
         console.log(noteText);
 
         if (toneEnabled === true) {
-          let apiData = ApiConstants.getToneAnalyzerApi();
+          const apiData = ApiConstants.getToneAnalyzerApi();
           this.setState(
             {
               loading: true,
@@ -344,7 +344,7 @@ class FlowScreen extends React.Component {
     Utils.trackEvent('Action', 'User saves a Flow note');
 
     AsyncStorage.getItem('USER_ID', (_err, user_id) => {
-      let arg = JSON.parse(JSON.stringify(note));
+      const arg = JSON.parse(JSON.stringify(note));
       arg.user_id = user_id;
       this.setState(
         {
@@ -363,14 +363,14 @@ class FlowScreen extends React.Component {
                 'IBM_PERSONALITY',
                 (__err, ibm_personality) => {
                   console.log(ibm_personality);
-                  let user = {
+                  const user = {
                     auth_provider: 'auth0',
                     user_id_auth: user_id,
                   };
                   if (ibm_personality) {
                     user.ibm_personality = JSON.parse(ibm_personality);
                   }
-                  let data = {
+                  const data = {
                     user: user,
                   };
 
@@ -388,9 +388,9 @@ class FlowScreen extends React.Component {
                         Utils.saveFailedQueue('Note creation', note);
                       } else {
                         // Will be used in flow journey setting
-                        let saved = Utils.nowUTC(this.props);
+                        const saved = Utils.nowUTC(this.props);
                         AsyncStorage.setItem('LAST_FLOW_ENTRY_SAVED', saved);
-                        let flowJourney = JSON.parse(
+                        const flowJourney = JSON.parse(
                           JSON.stringify(this.props.flowJourney),
                         );
                         flowJourney.timeSinceLastFlowEntry = saved;
@@ -481,8 +481,8 @@ class FlowScreen extends React.Component {
   // ----------------------------
 
   onSelectTag = (tag) => {
-    let selectedTags = JSON.parse(JSON.stringify(this.state.selectedTags));
-    let found = selectedTags.indexOf(tag);
+    const selectedTags = JSON.parse(JSON.stringify(this.state.selectedTags));
+    const found = selectedTags.indexOf(tag);
     if (found > -1) {
       selectedTags.splice(found, 1);
     } else {
@@ -515,10 +515,10 @@ class FlowScreen extends React.Component {
       return <Login />;
     }
 
-    let visibleFooter = RootNavigation.getVisibleFooter();
-    let scaleRows = [];
+    const visibleFooter = RootNavigation.getVisibleFooter();
+    const scaleRows = [];
     SCALES.forEach((v, i) => {
-      let isInt = v - parseInt(v, 10) === 0;
+      const isInt = v - parseInt(v, 10) === 0;
       scaleRows.push(
         <View
           style={v > 0 && {flex: 1, position: 'relative'}}

@@ -51,7 +51,7 @@ export default class JournalCover extends React.Component {
   };
 
   hideJournalSelector = () => {
-    const { isOpenedSelector } = this.state;
+    const {isOpenedSelector} = this.state;
 
     if (isOpenedSelector) {
       this.toggleJournalSelector();
@@ -59,7 +59,7 @@ export default class JournalCover extends React.Component {
   };
 
   showJournalSelector = () => {
-    const { isOpenedSelector } = this.state;
+    const {isOpenedSelector} = this.state;
     if (isOpenedSelector) {
       return;
     }
@@ -68,7 +68,7 @@ export default class JournalCover extends React.Component {
   };
 
   toggleJournalSelector = () => {
-    const { isOpenedSelector } = this.state;
+    const {isOpenedSelector} = this.state;
     Animated.timing(this.animatedRightMargin, {
       toValue: isOpenedSelector ? 0 : (-1 * WIDTH) / 2,
       duration: 300,
@@ -110,7 +110,7 @@ export default class JournalCover extends React.Component {
   };
 
   render() {
-    const { width, height } = Dimensions.get('window');
+    const {width, height} = Dimensions.get('window');
     const {
       isFirstVisit,
       index,
@@ -128,10 +128,10 @@ export default class JournalCover extends React.Component {
     const vWidth = width / 2;
     const vHeight = (vWidth * 480) / 854;
 
-    let items = [];
+    const items = [];
     if (from !== 'todo') {
       tags.forEach((item, _index) => {
-        let option =
+        const option =
           typeof item.option === 'undefined' || item.option === null
             ? -1
             : item.option;
@@ -139,9 +139,9 @@ export default class JournalCover extends React.Component {
         items.push(
           <TouchableWithoutFeedback
             onPress={() => onPress(_index)}
-            style={{ flex: 1, borderWidth: 10, borderColor: 'blue' }}
+            style={{flex: 1, borderWidth: 10, borderColor: 'blue'}}
             key={`journal-cover-${_index}`}>
-            <View style={{ flex: 1 }}>
+            <View style={{flex: 1}}>
               {option >= 0 && (
                 <Video
                   source={coverVideos[option]}
@@ -163,7 +163,7 @@ export default class JournalCover extends React.Component {
               <Image
                 source={
                   this.journalCovers[
-                  typeof item.cover === 'undefined' ? 0 : item.cover
+                    typeof item.cover === 'undefined' ? 0 : item.cover
                   ]
                 }
                 style={{
@@ -213,9 +213,9 @@ export default class JournalCover extends React.Component {
           />
         </View>
         <TouchableOpacity
-          style={{ position: 'absolute', top: 10, right: 10 }}
+          style={{position: 'absolute', top: 10, right: 10}}
           onPress={this.onCloseModal}>
-          <Image source={closeIcon} style={{ tintColor: '#333' }} />
+          <Image source={closeIcon} style={{tintColor: '#333'}} />
         </TouchableOpacity>
       </ModalWrapper>
     );
@@ -271,7 +271,7 @@ export default class JournalCover extends React.Component {
         <LoadingOverlay loading={loading} />
         {from !== 'todo' && (
           <Swiper
-            containerStyle={{ flex: 1 }}
+            containerStyle={{flex: 1}}
             index={index < 0 ? 0 : index}
             loop={false}
             activeDotColor={Colors.scheme.blue}

@@ -54,7 +54,7 @@ class Profile extends React.Component {
     ) {
       type = 'Apple';
     } else {
-      let tmp = userData.sub.split('|');
+      const tmp = userData.sub.split('|');
       type = Utils.capitalize(tmp[0].split('-')[0]);
     }
 

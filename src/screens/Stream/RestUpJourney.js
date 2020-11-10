@@ -24,7 +24,7 @@ import {MongoActions, SettingActions, CommonActions} from '../../actions';
 import Utils from '../../utils';
 import styles from './_styles';
 
-let SELECT_HOW_SLEEP = [];
+const SELECT_HOW_SLEEP = [];
 SettingConstants.HOW_SLEEP.forEach((v, _i) => {
   SELECT_HOW_SLEEP.push({label: v, value: v});
 });
@@ -91,8 +91,8 @@ class RestUpJourney extends React.Component {
 
     const {restUpJourney, location} = this.props;
     if (restUpJourney.lastSavedTime) {
-      let lastDay = Utils.toTimezone(restUpJourney.lastSavedTime, location);
-      let today = Utils.nowTimezone(this.props);
+      const lastDay = Utils.toTimezone(restUpJourney.lastSavedTime, location);
+      const today = Utils.nowTimezone(this.props);
 
       this.setState({
         isNewToday: !(lastDay.substr(0, 10) === today.substr(0, 10)),
@@ -102,7 +102,7 @@ class RestUpJourney extends React.Component {
 
   _getIntroText = () => {
     const {restUpJourney} = this.props;
-    let index = Utils.getRandomInt(
+    const index = Utils.getRandomInt(
       0,
       DummyData.restUp[restUpJourney.guide].introTexts.length - 1,
     );
@@ -118,8 +118,8 @@ class RestUpJourney extends React.Component {
     const {isNewToday} = this.state;
     const {restUpJourney, isOpenedModal, isOpenedOthers} = this.props;
 
-    let now = Utils.nowMoment(this.props);
-    let hour = now.format('H');
+    const now = Utils.nowMoment(this.props);
+    const hour = now.format('H');
     // console.log(
     //   'Rest Up: ',
     //   hour,
@@ -188,9 +188,9 @@ class RestUpJourney extends React.Component {
     const {howSleep, goBedTime, outBedTime} = this.state;
     this.onCloseModal();
 
-    let origText = 'Last night I slept ' + howSleep;
+    const origText = 'Last night I slept ' + howSleep;
 
-    let note = {
+    const note = {
       type: 'sleep',
       wake_time: outBedTime,
       bed_time: goBedTime,
@@ -216,14 +216,14 @@ class RestUpJourney extends React.Component {
       screen_name: this.props.screenName,
       main_tag: 'sleep',
     };
-    let saved = Utils.nowUTC(this.props);
+    const saved = Utils.nowUTC(this.props);
 
-    let lastData = JSON.parse(JSON.stringify(restUpJourney));
+    const lastData = JSON.parse(JSON.stringify(restUpJourney));
     lastData.lastSavedTime = saved;
     this.props.setSettings({type: 'REST_UP_JOURNEY', value: lastData});
 
     if (toneEnabled === true) {
-      let apiData = ApiConstants.getToneAnalyzerApi();
+      const apiData = ApiConstants.getToneAnalyzerApi();
       this.setState(
         {
           loading: true,
@@ -315,7 +315,7 @@ class RestUpJourney extends React.Component {
 
     const {howSleep, goBedTime, outBedTime} = this.state;
     AsyncStorage.getItem('USER_ID', (_err, user_id) => {
-      let arg = JSON.parse(JSON.stringify(note));
+      const arg = JSON.parse(JSON.stringify(note));
       arg.user_id = user_id;
       this.setState(
         {
@@ -335,14 +335,14 @@ class RestUpJourney extends React.Component {
                 'IBM_PERSONALITY',
                 (__err, ibm_personality) => {
                   console.log(ibm_personality);
-                  let user = {
+                  const user = {
                     auth_provider: 'auth0',
                     user_id_auth: user_id,
                   };
                   if (ibm_personality) {
                     user.ibm_personality = JSON.parse(ibm_personality);
                   }
-                  let data = {
+                  const data = {
                     user: user,
                   };
                   console.log('*** Saved ***');
@@ -452,10 +452,10 @@ class RestUpJourney extends React.Component {
     const {introText, loading, howSleep, goBedTime, outBedTime} = this.state;
     const {isOpenedModal, isOpenedOthers, restUpJourney} = this.props;
 
-    let w = Dimensions.get('window').width - 20;
-    let h = (w * 305) / 404;
-    let continueBtnText = 'Continue';
-    let snoozeBtnText = 'Snooze';
+    const w = Dimensions.get('window').width - 20;
+    const h = (w * 305) / 404;
+    const continueBtnText = 'Continue';
+    const snoozeBtnText = 'Snooze';
 
     return (
       <>

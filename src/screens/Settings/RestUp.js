@@ -15,14 +15,14 @@ const DATETIME_STYLE = {
   dateInput: {margin: 0, height: 30, marginTop: -10, paddingHorizontal: 5},
 };
 
-let SELECT_CHECK_INS = [];
+const SELECT_CHECK_INS = [];
 let i = 0;
 for (i = 0; i < 24; i++) {
-  let t = moment().hour(i);
+  const t = moment().hour(i);
   SELECT_CHECK_INS.push({label: t.format('ha'), value: i});
 }
 
-let SELECT_SLEEP_AMOUNTS = [];
+const SELECT_SLEEP_AMOUNTS = [];
 for (i = 6; i <= 10; i++) {
   SELECT_SLEEP_AMOUNTS.push({label: `${i.toString()}h`, value: i});
 }
@@ -37,7 +37,7 @@ class RestUp extends React.Component {
 
   _setValue = (field, value) => {
     const {restUpJourney} = this.props;
-    let data = JSON.parse(JSON.stringify(restUpJourney));
+    const data = JSON.parse(JSON.stringify(restUpJourney));
     data[field] = value;
     this.props.setSettings({type: 'REST_UP_JOURNEY', value: data});
   };

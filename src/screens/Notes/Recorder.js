@@ -56,7 +56,7 @@ class Recorder extends Component {
 
       AudioRecorder.onProgress = (data) => {
         // console.log(data);
-        let timestamp = Math.floor(data.currentTime);
+        const timestamp = Math.floor(data.currentTime);
         if (timestamp === 270) {
           // If recording length reaches 4.5 minutes:
           this._stop();
@@ -105,7 +105,7 @@ class Recorder extends Component {
   };
 
   _playStopSound = () => {
-    let sound = new Sound('stop.mp3', Sound.MAIN_BUNDLE, (error) => {
+    const sound = new Sound('stop.mp3', Sound.MAIN_BUNDLE, (error) => {
       if (error) {
         console.log('failed to load the sound', error);
       }
@@ -118,7 +118,7 @@ class Recorder extends Component {
   };
 
   _playStartSound = () => {
-    let sound = new Sound('start.mp3', Sound.MAIN_BUNDLE, (error) => {
+    const sound = new Sound('start.mp3', Sound.MAIN_BUNDLE, (error) => {
       if (error) {
         console.log('failed to load the sound', error);
       }

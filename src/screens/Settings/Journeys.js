@@ -21,7 +21,7 @@ const flowBgImg = require('../../../assets/images/flow_background_full.jpg');
 class Journeys extends React.Component {
   _setValue = (field, value) => {
     const {restUpJourney} = this.props;
-    let data = JSON.parse(JSON.stringify(restUpJourney));
+    const data = JSON.parse(JSON.stringify(restUpJourney));
     data[field] = value;
     this.props.setSettings({type: 'REST_UP_JOURNEY', value: data});
   };
@@ -86,7 +86,7 @@ class Journeys extends React.Component {
                 value={flowJourney.enabled}
                 style={{transform: [{scaleX: 0.8}, {scaleY: 0.8}]}}
                 onValueChange={(v) => {
-                  let data = JSON.parse(JSON.stringify(flowJourney));
+                  const data = JSON.parse(JSON.stringify(flowJourney));
                   data.enabled = v;
                   if (v === true) {
                     if (flowJourney.timeSinceLastFlowEntry === null) {

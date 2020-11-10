@@ -82,12 +82,14 @@ class ThreeQJourney extends React.Component {
   };
 
   _setNewToday = () => {
-    if (!this.mount) return;
+    if (!this.mount) {
+      return;
+    }
 
     const {lastSavedTime, location} = this.props;
     if (lastSavedTime) {
-      let lastDay = Utils.toTimezone(lastSavedTime, location);
-      let today = Utils.nowTimezone(this.props);
+      const lastDay = Utils.toTimezone(lastSavedTime, location);
+      const today = Utils.nowTimezone(this.props);
 
       this.setState({
         isNewToday: !(lastDay.substr(0, 10) === today.substr(0, 10)),
@@ -124,12 +126,14 @@ class ThreeQJourney extends React.Component {
 
   _getIntroText = (idx) => {
     const {guide} = this.props;
-    let ii = this.state.introIndexes[idx][0];
+    const ii = this.state.introIndexes[idx][0];
     return DummyData.threeThings[guide].introTexts[idx][ii];
   };
 
   _scheduleTask = () => {
-    if (!this.mount) return;
+    if (!this.mount) {
+      return;
+    }
 
     const {isNewToday} = this.state;
     const {
@@ -139,8 +143,8 @@ class ThreeQJourney extends React.Component {
       isOpenedOthers,
     } = this.props;
 
-    let now = Utils.nowMoment(this.props);
-    let hhMM = now.format('HH:mm');
+    const now = Utils.nowMoment(this.props);
+    const hhMM = now.format('HH:mm');
 
     if (/*threeQJourneyEnabled === true*/ false && isOpenedOthers === false) {
       if (isOpenedModal === false) {
@@ -195,9 +199,9 @@ class ThreeQJourney extends React.Component {
   _getQuestionText = () => {
     const {guide} = this.props;
     const {questionIndex, qIndexes} = this.state;
-    let qSet = DummyData.threeThings[guide].questions[questionIndex % 2];
-    let qIndex = qIndexes[questionIndex % 2][parseInt(questionIndex / 2, 10)];
-    let question = qSet[qIndex];
+    const qSet = DummyData.threeThings[guide].questions[questionIndex % 2];
+    const qIndex = qIndexes[questionIndex % 2][parseInt(questionIndex / 2, 10)];
+    const question = qSet[qIndex];
     // let question = qSet[Math.floor(Math.random() * qSet.length)];
     return question;
   };
@@ -220,7 +224,9 @@ class ThreeQJourney extends React.Component {
     this.props.onOpenModal(false, () => {
       setTimeout(() => {
         if (this.state.isNewToday === false) {
-          if (!this.mount) return;
+          if (!this.mount) {
+            return;
+          }
 
           this.setState(
             {
@@ -247,8 +253,8 @@ class ThreeQJourney extends React.Component {
         this.state.question,
         this.state.answer,
       );
-      let entries = this.state.entries.slice(0);
-      let answers = this.state.answers.slice(0);
+      const entries = this.state.entries.slice(0);
+      const answers = this.state.answers.slice(0);
       if (questionIndex % 2 === 0) {
         entries.push({
           q_good: this.state.question,
@@ -292,10 +298,10 @@ class ThreeQJourney extends React.Component {
         if (questionIndex === 5) {
           // final
           console.log('final');
-          let origText = answers.join(' ');
+          const origText = answers.join(' ');
           console.log(origText);
 
-          let note = {
+          const note = {
             type: '3Q',
             '3Q_data': {
               guide: Utils.capitalize(guide),
@@ -318,12 +324,12 @@ class ThreeQJourney extends React.Component {
             main_tag: '3questions',
           };
           console.log(note);
-          let saved = Utils.nowUTC(this.props);
+          const saved = Utils.nowUTC(this.props);
           AsyncStorage.setItem('LAST_3THINGS_SAVED', saved);
           this.props.setSettings({type: 'THREE_THINGS_SAVED', value: saved});
 
           if (toneEnabled === true) {
-            let apiData = ApiConstants.getToneAnalyzerApi();
+            const apiData = ApiConstants.getToneAnalyzerApi();
             this.setState(
               {
                 loading: true,
@@ -420,7 +426,7 @@ class ThreeQJourney extends React.Component {
 
   _saveNote = (note) => {
     AsyncStorage.getItem('USER_ID', (err, user_id) => {
-      let arg = JSON.parse(JSON.stringify(note));
+      const arg = JSON.parse(JSON.stringify(note));
       arg.user_id = user_id;
       console.log(arg);
       this.setState(
@@ -441,14 +447,14 @@ class ThreeQJourney extends React.Component {
                 'IBM_PERSONALITY',
                 (err, ibm_personality) => {
                   console.log(ibm_personality);
-                  let user = {
+                  const user = {
                     auth_provider: 'auth0',
                     user_id_auth: user_id,
                   };
                   if (ibm_personality) {
                     user.ibm_personality = JSON.parse(ibm_personality);
                   }
-                  let data = {
+                  const data = {
                     user: user,
                   };
                   console.log('*** Saved ***');
@@ -563,13 +569,13 @@ class ThreeQJourney extends React.Component {
       guide,
     } = this.props;
 
-    let w = Dimensions.get('window').width - 20;
-    let h = (w * 305) / 404;
+    const w = Dimensions.get('window').width - 20;
+    const h = (w * 305) / 404;
     let continueBtnText = '';
     let snoozeBtnText = '';
 
     if (isOpenedModal === true) {
-      let sIdx = parseInt(questionIndex / 2, 10);
+      const sIdx = parseInt(questionIndex / 2, 10);
       let btnIdx = continueBtnIndexes[sIdx];
       continueBtnText = DummyData.threeThings.continueBtnTexts[btnIdx];
       btnIdx = snoozeBtnIndexes[sIdx];

@@ -27,9 +27,9 @@ export default class Verification extends React.Component {
     });
 
     this.props.verify({
-      cb: res => {
+      cb: (res) => {
         if (res && this.props.accessToken === res.user.verifyTokenString) {
-          let user = JSON.parse(JSON.stringify(this.props.user));
+          const user = JSON.parse(JSON.stringify(this.props.user));
           user.verifyMe = false;
           user.validatedPhone = true;
           this.props.setSettings({type: 'USER', value: user});
@@ -75,7 +75,7 @@ export default class Verification extends React.Component {
                 mask: '999-999',
               }}
               value={code}
-              onChangeText={text => {
+              onChangeText={(text) => {
                 this.setState({
                   code: text,
                 });

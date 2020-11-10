@@ -115,10 +115,10 @@ function SettingReducer(state = initialState, action) {
 
     case SettingConstants.SET_RESTORE:
       console.log('SET_RESPONSE', action.response);
-      let restored = Object.assign({}, initialState, action.response);
+      const restored = Object.assign({}, initialState, action.response);
       if (typeof action.response.restUpJourney.sleepAmount === 'undefined') {
-        restored.restUpJourney['sleepAmount'] = 8;
-        restored.restUpJourney['wakeTime'] = '06:00';
+        restored.restUpJourney.sleepAmount = 8;
+        restored.restUpJourney.wakeTime = '06:00';
       }
       return restored;
 
@@ -208,13 +208,13 @@ function SettingReducer(state = initialState, action) {
       if (!isExist) {
         locs = locs.concat(action.response);
       }
-      let last_timezone = locs[locs.length - 1].time_zone.id;
+      const last_timezone = locs[locs.length - 1].time_zone.id;
 
-      let obj = {
+      const obj = {
         locations: locs.splice(0),
       };
       if (state.location === deviceTimeZone) {
-        obj['location'] = last_timezone;
+        obj.location = last_timezone;
       }
 
       res = Object.assign({}, state, obj);
@@ -409,7 +409,7 @@ function updateSettings(data) {
     }
 
     if (user_id) {
-      let api = ApiConstants.getMongoApi();
+      const api = ApiConstants.getMongoApi();
       let url =
         api.url +
         'service-http-users-settings-update-v1/incoming_webhook/webhook-http-users-settings-update-v1?secret=' +
@@ -430,16 +430,16 @@ function updateSettings(data) {
 }
 
 function _getScreenName() {
-  let adjective = Utils.capitalize(
+  const adjective = Utils.capitalize(
     ScreenNameConstants.adjectives[
       Utils.getRandomInt(0, ScreenNameConstants.adjectives.length - 1)
     ],
   );
-  let color =
+  const color =
     ScreenNameConstants.colors[
       Utils.getRandomInt(0, ScreenNameConstants.colors.length - 1)
     ];
-  let animal =
+  const animal =
     ScreenNameConstants.animals[
       Utils.getRandomInt(0, ScreenNameConstants.animals.length - 1)
     ];

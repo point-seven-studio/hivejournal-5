@@ -109,7 +109,7 @@ export default class FooterTrigger extends React.Component {
 
   toggleFooter = () => {
     console.log(this.props);
-    let currentVal = RootNavigation.getVisibleFooter();
+    const currentVal = RootNavigation.getVisibleFooter();
     Animated.timing(this.rotateValue, {
       toValue: currentVal ? 1 : 0,
       duration: 300,
@@ -156,9 +156,9 @@ export default class FooterTrigger extends React.Component {
       inputRange: [0, 1],
       outputRange: ['0deg', '180deg'],
     });
-    let currentVal = RootNavigation.getVisibleFooter();
+    const currentVal = RootNavigation.getVisibleFooter();
     console.log(currentVal);
-    let isTodoFocus = screen === 'todo';
+    const isTodoFocus = screen === 'todo';
     // screen === 'stream' &&
     // currentNote &&
     // currentNote.note.main_tag === 'todo';

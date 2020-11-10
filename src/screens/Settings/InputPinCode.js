@@ -40,7 +40,7 @@ class InputPinCode extends React.Component {
             onClickButtonLockedPage={() => {}}
             touchIDDisabled={true}
             storePin={(code) => {
-              let data = JSON.parse(JSON.stringify(passcode));
+              const data = JSON.parse(JSON.stringify(passcode));
               data.enabled = true;
               data.number = code;
               this.props.setSettings({type: 'PASSCODE', value: data});

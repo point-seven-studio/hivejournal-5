@@ -47,7 +47,7 @@ class Tags extends React.Component {
 
   toggleCheckBox = (index) => {
     const {tags} = this.props;
-    let data = JSON.parse(JSON.stringify(tags));
+    const data = JSON.parse(JSON.stringify(tags));
     data[index].used = !data[index].used;
     this.props.setSettings({type: 'TAGS', value: data});
   };
@@ -62,7 +62,7 @@ class Tags extends React.Component {
     });
 
     if (!isExistCustom) {
-      let data = JSON.parse(JSON.stringify(tags));
+      const data = JSON.parse(JSON.stringify(tags));
       data.push({
         custom: true,
         category: 'New Custom Category 1',
@@ -94,12 +94,12 @@ class Tags extends React.Component {
 
   getNewCustomCatIndex = (str, isCategory, cat) => {
     const {tags} = this.props;
-    let data = JSON.parse(JSON.stringify(tags));
+    const data = JSON.parse(JSON.stringify(tags));
     let index = 0;
     if (isCategory) {
       data.forEach((t) => {
         if (t.category.indexOf(str) >= 0) {
-          let num = parseInt(t.category.replace(str, ''), 10);
+          const num = parseInt(t.category.replace(str, ''), 10);
           if (num > index) {
             index = num;
           }
@@ -108,7 +108,7 @@ class Tags extends React.Component {
     } else {
       data.forEach((t) => {
         if (t.category === cat && t.type.indexOf(str) >= 0) {
-          let num = parseInt(t.type.replace(str, ''), 10);
+          const num = parseInt(t.type.replace(str, ''), 10);
           if (num > index) {
             index = num;
           }
@@ -120,8 +120,8 @@ class Tags extends React.Component {
 
   onAddCategory = () => {
     const {tags} = this.props;
-    let data = JSON.parse(JSON.stringify(tags));
-    let index = this.getNewCustomCatIndex('New Custom Category', true, null);
+    const data = JSON.parse(JSON.stringify(tags));
+    const index = this.getNewCustomCatIndex('New Custom Category', true, null);
     data.push({
       custom: true,
       category: 'New Custom Category ' + index,
@@ -148,7 +148,7 @@ class Tags extends React.Component {
   onSaveCategory = () => {
     const {tags} = this.props;
     const {prevTitle, title} = this.state;
-    let data = JSON.parse(JSON.stringify(tags));
+    const data = JSON.parse(JSON.stringify(tags));
     data.forEach((c) => {
       if (c.category === prevTitle) {
         c.category = title;
@@ -160,8 +160,8 @@ class Tags extends React.Component {
 
   onAddTags = (cat) => {
     const {tags} = this.props;
-    let data = JSON.parse(JSON.stringify(tags));
-    let index = this.getNewCustomCatIndex('New Custom Type', false, cat);
+    const data = JSON.parse(JSON.stringify(tags));
+    const index = this.getNewCustomCatIndex('New Custom Type', false, cat);
     data.push({
       custom: true,
       category: cat,
@@ -179,7 +179,7 @@ class Tags extends React.Component {
   };
 
   onEditType = (index) => {
-    let editTagPage =
+    const editTagPage =
       this.props.tags[index].type === 'flow' ? 'EditFlow' : 'EditTagType';
 
     this.props.navigation.navigate(editTagPage, {
@@ -201,7 +201,7 @@ class Tags extends React.Component {
           text: 'Yes',
           onPress: () => {
             const {tags} = this.props;
-            let data = JSON.parse(JSON.stringify(tags));
+            const data = JSON.parse(JSON.stringify(tags));
             data.splice(index, 1);
             this.props.setSettings({type: 'TAGS', value: data});
           },
@@ -219,7 +219,7 @@ class Tags extends React.Component {
 
   onSelectCover = (tagIndex, coverIndex) => {
     const {tags} = this.props;
-    let data = JSON.parse(JSON.stringify(tags));
+    const data = JSON.parse(JSON.stringify(tags));
     data[tagIndex].cover = coverIndex;
     data[tagIndex].option = -1;
     this.props.setSettings({type: 'TAGS', value: data});
@@ -227,7 +227,7 @@ class Tags extends React.Component {
 
   onSetValue = (tagIndex, type, value) => {
     const {tags} = this.props;
-    let data = JSON.parse(JSON.stringify(tags));
+    const data = JSON.parse(JSON.stringify(tags));
     data[tagIndex][type] = value;
     this.props.setSettings({type: 'TAGS', value: data});
   };
@@ -235,12 +235,12 @@ class Tags extends React.Component {
   render() {
     const {tags, streamFont, fontSize} = this.props;
     const {isVisibleModal, title} = this.state;
-    let rows = [[], []];
-    let allCats = [{}, {}];
+    const rows = [[], []];
+    const allCats = [{}, {}];
 
     tags.forEach((tag, idx) => {
       // let catType = tag.custom === true ? 1 : 0;
-      let catType = 0;
+      const catType = 0;
       if (typeof allCats[catType][tag.category] === 'undefined') {
         allCats[catType][tag.category] = [];
       }
@@ -252,13 +252,13 @@ class Tags extends React.Component {
 
     // for (let i = 0; i < 2; i++) {
     for (let i = 0; i < 1; i++) {
-      let categories = allCats[i];
+      const categories = allCats[i];
       Object.keys(categories).forEach((cat, idx) => {
-        let allTags = [];
+        const allTags = [];
         categories[cat].forEach((r, rIdx) => {
-          let cols = [];
-          let t = r.tag;
-          let index = r.index;
+          const cols = [];
+          const t = r.tag;
+          const index = r.index;
 
           if (typeof t.tags !== 'string' && t.tags.length > 0) {
             t.tags.forEach((tag, tIdx) => {

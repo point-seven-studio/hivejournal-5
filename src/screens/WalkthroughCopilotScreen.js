@@ -11,7 +11,7 @@ const WalkthroughableText = walkthroughable(Text);
 const WalkthroughableImage = walkthroughable(Image);
 
 /* const styles = ... */
-const App = props => (
+const App = (props) => (
   <View style={styles.container}>
     <CopilotStep
       text="Hey! This is the first step of the tour!"

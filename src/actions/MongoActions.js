@@ -4,7 +4,7 @@ import MongoConstants from '../constants/MongoConstants';
 import ApiConstants from '../constants/ApiConstants';
 import axios from 'axios';
 
-let MongoActions = {
+const MongoActions = {
   reset: function () {
     return {
       type: MongoConstants.RESET,
@@ -30,7 +30,7 @@ let MongoActions = {
   },
   createUser: function (data, cb) {
     return (dispatch) => {
-      let api = ApiConstants.getMongoApi();
+      const api = ApiConstants.getMongoApi();
       axios({
         method: 'POST',
         // url: api.url + 'service-http-users-create-v2/incoming_webhook/webhook-users-create-v2-1?secret=' + api.secret,
@@ -50,7 +50,7 @@ let MongoActions = {
         })
         .catch((error) => {
           dispatch(this.createUserError(error));
-          cb({ error: error });
+          cb({error: error});
         });
     };
   },
@@ -70,12 +70,12 @@ let MongoActions = {
   createNote: function (data, cb) {
     console.log('***** Create Note');
     return (dispatch) => {
-      let api = ApiConstants.getMongoApi();
+      const api = ApiConstants.getMongoApi();
       NetInfo.fetch().then((state) => {
         if (state.isConnected === false) {
           //offline
           dispatch(this.createNoteError(true));
-          cb({ error: true });
+          cb({error: true});
         } else {
           console.log(data);
           axios({
@@ -96,7 +96,7 @@ let MongoActions = {
             .catch((error) => {
               console.log(error);
               dispatch(this.createNoteError(error));
-              cb({ error: error });
+              cb({error: error});
             });
         }
       });
@@ -126,10 +126,10 @@ let MongoActions = {
         if (state.isConnected === false) {
           //offline
           dispatch(this.getNotesError(true));
-          cb({ error: true });
+          cb({error: true});
         } else {
           AsyncStorage.getItem('USER_ID', (_err, user_id) => {
-            let api = ApiConstants.getMongoApi();
+            const api = ApiConstants.getMongoApi();
             let url =
               api.url +
               // 'service-http-notes-get-by-user/incoming_webhook/webhook-getUserNotes-v1?secret=' +
@@ -164,7 +164,7 @@ let MongoActions = {
               })
               .catch((error) => {
                 dispatch(this.getNotesError(error));
-                cb({ error: error });
+                cb({error: error});
               });
           });
         }
@@ -186,7 +186,7 @@ let MongoActions = {
   },
   archiveNote: function (note, cb) {
     return (dispatch) => {
-      let api = ApiConstants.getMongoApi();
+      const api = ApiConstants.getMongoApi();
       let url =
         api.url +
         'service-http-notes-archive-v1/incoming_webhook/webhook-http-notes-archive-v1?secret=' +
@@ -207,7 +207,7 @@ let MongoActions = {
         })
         .catch((error) => {
           dispatch(this.archiveNoteError(error));
-          cb({ error: error });
+          cb({error: error});
         });
     };
   },
@@ -226,7 +226,7 @@ let MongoActions = {
   },
   unArchiveNote: function (note_id, cb) {
     return (dispatch) => {
-      let api = ApiConstants.getMongoApi();
+      const api = ApiConstants.getMongoApi();
       let url =
         api.url +
         'service-http-notes-archive-v1/incoming_webhook/webhook_http_notes_archive_v2?secret=' +
@@ -248,7 +248,7 @@ let MongoActions = {
         })
         .catch((error) => {
           dispatch(this.unArchiveNoteError(error));
-          cb({ error: error });
+          cb({error: error});
         });
     };
   },
@@ -268,7 +268,7 @@ let MongoActions = {
   },
   updateNotePermissions: function (note, permissions, cb) {
     return (dispatch) => {
-      let api = ApiConstants.getMongoApi();
+      const api = ApiConstants.getMongoApi();
       let url =
         api.url +
         'service-http-notes-permissions-update-v1/incoming_webhook/webhook_http_notes_permissions_update_v2?secret=' +
@@ -290,7 +290,7 @@ let MongoActions = {
         })
         .catch((error) => {
           dispatch(this.updateNotePermissionsError(error));
-          cb({ error: error });
+          cb({error: error});
         });
     };
   },
@@ -311,7 +311,7 @@ let MongoActions = {
   getExceptNotes: function (page_num, cb) {
     return (dispatch) => {
       AsyncStorage.getItem('USER_ID', (_err, user_id) => {
-        let api = ApiConstants.getMongoApi();
+        const api = ApiConstants.getMongoApi();
         let url =
           api.url +
           'service-http-notes-get-except-for-user/incoming_webhook/webhook_getNotesOthers_v3?secret=' +
@@ -338,7 +338,7 @@ let MongoActions = {
           })
           .catch((error) => {
             dispatch(this.getExceptNotesError(error));
-            cb({ error: error });
+            cb({error: error});
           });
       });
     };
@@ -360,7 +360,7 @@ let MongoActions = {
   getNotesOtherSingle: function (note_userid, page_num, cb) {
     return (dispatch) => {
       AsyncStorage.getItem('USER_ID', (_err, user_id) => {
-        let api = ApiConstants.getMongoApi();
+        const api = ApiConstants.getMongoApi();
         let url =
           api.url +
           'service-http-notes-other-user-single-v1/incoming_webhook/webhook-getNotesOtherSingle-v1?secret=' +
@@ -390,7 +390,7 @@ let MongoActions = {
           })
           .catch((error) => {
             dispatch(this.getNotesOtherSingleError(error));
-            cb({ error: error });
+            cb({error: error});
           });
       });
     };
@@ -411,7 +411,7 @@ let MongoActions = {
   },
   updateNoteImage: function (note_id, image_url, cb) {
     return (dispatch) => {
-      let api = ApiConstants.getMongoApi();
+      const api = ApiConstants.getMongoApi();
       let url =
         api.url +
         'service-http-notes-update-image-v1/incoming_webhook/webhook_v1?secret=' +
@@ -428,7 +428,7 @@ let MongoActions = {
         })
         .catch((error) => {
           dispatch(this.updateNoteImageError(error));
-          cb({ error: error });
+          cb({error: error});
         });
     };
   },
@@ -442,11 +442,11 @@ let MongoActions = {
         if (state.isConnected === false) {
           //offline
           dispatch(this.getNotesError(true));
-          cb({ error: true });
+          cb({error: true});
         } else {
           AsyncStorage.getItem('USER_ID', (_err, user_id) => {
-            let api = ApiConstants.getMongoApi();
-            let url =
+            const api = ApiConstants.getMongoApi();
+            const url =
               api.url +
               'service-http-notes-get-by-user/incoming_webhook/webhook_getUserNotes_filterByMainTags_v1?secret=' +
               api.secret +
@@ -476,7 +476,7 @@ let MongoActions = {
               })
               .catch((error) => {
                 dispatch(this.getNotesError(error));
-                cb({ error: error });
+                cb({error: error});
               });
           });
         }
@@ -490,11 +490,11 @@ let MongoActions = {
         if (state.isConnected === false) {
           //offline
           dispatch(this.getNotesError(true));
-          cb({ error: true });
+          cb({error: true});
         } else {
           AsyncStorage.getItem('USER_ID', (_err, user_id) => {
-            let api = ApiConstants.getMongoApi();
-            let url =
+            const api = ApiConstants.getMongoApi();
+            const url =
               api.url +
               'service-http-notes-get-by-user/incoming_webhook/webhook_getUserNotes_filterByMainTags_v1?secret=' +
               api.secret +
@@ -524,7 +524,7 @@ let MongoActions = {
               })
               .catch((error) => {
                 dispatch(this.getNotesError(error));
-                cb({ error: error });
+                cb({error: error});
               });
           });
         }
@@ -547,8 +547,8 @@ let MongoActions = {
   getUnencryptedNotes: function (cb) {
     return (dispatch) => {
       AsyncStorage.getItem('USER_ID', (_err, user_id) => {
-        let api = ApiConstants.getMongoApi();
-        let url =
+        const api = ApiConstants.getMongoApi();
+        const url =
           api.url +
           'service-http-notes-get-by-user/incoming_webhook/webhook_getNotesByUserId_unencrypted_v1?secret=' +
           api.secret +
@@ -574,7 +574,7 @@ let MongoActions = {
           })
           .catch((error) => {
             dispatch(this.getUnencryptedNotesError(error));
-            cb({ error: error });
+            cb({error: error});
           });
       });
     };
@@ -595,7 +595,7 @@ let MongoActions = {
   },
   updateNoteVideoURL: function (note_id, videoURL, cb) {
     return (dispatch) => {
-      let api = ApiConstants.getMongoApi();
+      const api = ApiConstants.getMongoApi();
       let url =
         api.url +
         'service-http-notes-video-update-v1/incoming_webhook/webhook-http-notes-video-update-v1?secret=' +
@@ -617,7 +617,7 @@ let MongoActions = {
         })
         .catch((error) => {
           dispatch(this.updateNoteVideoError(error));
-          cb({ error: error });
+          cb({error: error});
         });
     };
   },
@@ -637,7 +637,7 @@ let MongoActions = {
   },
   updateNoteParam: function (note_id, data, cb) {
     return (dispatch) => {
-      let api = ApiConstants.getMongoApi();
+      const api = ApiConstants.getMongoApi();
       let url =
         api.url +
         'service-htpp-notes-params-update/incoming_webhook/webhook-http-notes-params-update-v1?secret=' +
@@ -667,7 +667,7 @@ let MongoActions = {
         })
         .catch((error) => {
           dispatch(this.updateNoteParamError(error));
-          cb({ error: error });
+          cb({error: error});
         });
     };
   },
@@ -687,7 +687,7 @@ let MongoActions = {
   updateTodoSort: function (data, cb) {
     return (dispatch) => {
       AsyncStorage.getItem('DB_USER_ID', (_err, user_id) => {
-        let api = ApiConstants.getMongoApi();
+        const api = ApiConstants.getMongoApi();
         let url =
           api.url +
           'service-http-todo-sort-update-v1/incoming_webhook/webhook-http-todo-sort-update-v1?secret=' +
@@ -709,7 +709,7 @@ let MongoActions = {
           })
           .catch((error) => {
             dispatch(this.updateTodoSortError(error));
-            cb({ error: error });
+            cb({error: error});
           });
       });
     };

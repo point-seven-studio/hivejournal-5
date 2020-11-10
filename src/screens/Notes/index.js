@@ -64,7 +64,7 @@ class NotesScreen extends React.Component {
   constructor(props) {
     super(props);
 
-    let cloudIndexes = Utils.shuffle(ImageConstants.clouds.length - 1);
+    const cloudIndexes = Utils.shuffle(ImageConstants.clouds.length - 1);
     this.defaultPermissions = {
       see: this.props.noteVisibility.standard[0],
       read: this.props.noteVisibility.standard[1],
@@ -246,7 +246,7 @@ class NotesScreen extends React.Component {
       return;
    }
 
-    let newCloudsOpacity = Utils.getFlowCloudsOpacity(this.props.flowJourney);
+    const newCloudsOpacity = Utils.getFlowCloudsOpacity(this.props.flowJourney);
     if (
       this.state.cloudOpacity !== newCloudsOpacity &&
       newCloudsOpacity === 1
@@ -270,13 +270,13 @@ class NotesScreen extends React.Component {
   syncFailedQueue = () => {
     NetInfo.fetch().then((state) => {
       if (state.isConnected === true) {
-        let queue = JSON.parse(JSON.stringify(this.props.failedQueue));
+        const queue = JSON.parse(JSON.stringify(this.props.failedQueue));
         if (queue && queue.length > 0) {
-          let note = queue[0].note;
+          const note = queue[0].note;
           delete note.failed;
 
           if (note.main_tag !== 'todo' && this.props.toneEnabled === true) {
-            let apiData = ApiConstants.getToneAnalyzerApi();
+            const apiData = ApiConstants.getToneAnalyzerApi();
             const note_orig = Utils.decrypt(note.note_orig);
             if (note_orig) {
               axios({
@@ -366,11 +366,11 @@ class NotesScreen extends React.Component {
             console.log(`.:.Found ${res.length} unencrypted notes to save`);
             res.forEach((item, index) => {
               console.log(`.:.Reading unencrypted note index ${index}`);
-              let origText = item.note.note_unencrypted;
+              const origText = item.note.note_unencrypted;
               // console.debug(`.:.Unencrypted note object: ${JSON.stringify(item)}`)
 
               let text = origText;
-              let tags = Utils.getTags(origText);
+              const tags = Utils.getTags(origText);
               if (tags) {
                 tags.forEach((tag, i) => {
                   tags[i] = tag.substr(1);
@@ -407,7 +407,7 @@ class NotesScreen extends React.Component {
              }
               // console.debug(`.:.Unencrypted note: About to assemble new note for index ${index}`)
 
-              let note = {
+              const note = {
                 note_orig: Utils.encrypt(origText),
                 note_text: Utils.encrypt(text),
                 note_tags: tags,
@@ -481,7 +481,7 @@ class NotesScreen extends React.Component {
     Utils.trackEvent('Action', 'User saves any note');
 
     AsyncStorage.getItem('USER_ID', (_err, user_id) => {
-      let arg = JSON.parse(JSON.stringify(note));
+      const arg = JSON.parse(JSON.stringify(note));
       arg.user_id = user_id;
       this.setState(
         {
@@ -507,7 +507,7 @@ class NotesScreen extends React.Component {
               cb: (_res) => {
                 // create a new entry that is the same as the one that was just archived,
                 // except that the "note" will be set to the contents of this new note that was just saved.
-                let copiedNote = JSON.parse(JSON.stringify(lastNote.note));
+                const copiedNote = JSON.parse(JSON.stringify(lastNote.note));
                 copiedNote.note_orig = arg.note_orig;
                 copiedNote.note_tags = arg.note_tags;
                 copiedNote.word_count = arg.word_count;
@@ -549,14 +549,14 @@ class NotesScreen extends React.Component {
   _callDone = (res, user_id, note) => {
     AsyncStorage.getItem('IBM_PERSONALITY', (_err, ibm_personality) => {
       console.log(ibm_personality);
-      let user = {
+      const user = {
         auth_provider: 'auth0',
         user_id_auth: user_id,
      };
       if (ibm_personality) {
         user.ibm_personality = JSON.parse(ibm_personality);
      }
-      let data = {
+      const data = {
         user: user,
      };
       console.log('*** Saved ***');
@@ -570,7 +570,7 @@ class NotesScreen extends React.Component {
         );
 
         audioNoteUploadList.forEach((file) => {
-          let index = file.indexOf('note-audio-recording_');
+          const index = file.indexOf('note-audio-recording_');
           const filename = file.substring(index);
           storage()
             .ref(`audio-transcribe-uploads/${filename}`)
@@ -725,7 +725,7 @@ class NotesScreen extends React.Component {
             text: 'Yes',
             onPress: () => {
               const {tags} = this.props;
-              let data = JSON.parse(JSON.stringify(tags));
+              const data = JSON.parse(JSON.stringify(tags));
               newTags.forEach((t) => {
                 data[selectedTagIndex].tags.push(t);
              });
@@ -760,7 +760,7 @@ class NotesScreen extends React.Component {
    }
 
     let text = origText;
-    let tags = Utils.getTags(origText);
+    const tags = Utils.getTags(origText);
     if (tags) {
       tags.forEach((tag, i) => {
         tags[i] = tag.substr(1);
@@ -771,7 +771,7 @@ class NotesScreen extends React.Component {
 
     Keyboard.dismiss();
 
-    let note = {
+    const note = {
       note_orig: Utils.encrypt(origText),
       note_text: Utils.encrypt(text),
       note_tags: tags,
@@ -796,7 +796,7 @@ class NotesScreen extends React.Component {
       // note['audio-upload-filename'] =
       note.audioDoneProcessing = false;
       const audioList = audioNoteUploadList.map((audio) => {
-        let index = audio.indexOf('note-audio-recording_');
+        const index = audio.indexOf('note-audio-recording_');
         return audio.substring(index);
      });
       note.audioNoteUploadList = audioList;
@@ -810,7 +810,7 @@ class NotesScreen extends React.Component {
    });
 
     if (note.main_tag !== 'todo' && this.props.toneEnabled === true) {
-      let apiData = ApiConstants.getToneAnalyzerApi();
+      const apiData = ApiConstants.getToneAnalyzerApi();
       this.setState(
         {
           loading: true,
@@ -870,8 +870,8 @@ class NotesScreen extends React.Component {
 
   onChangeText = (text) => {
     const {generalPreferences} = this.props;
-    let chr = text.substr(this.state.selection.start - 1, 1);
-    let code = chr.charCodeAt(0);
+    const chr = text.substr(this.state.selection.start - 1, 1);
+    const code = chr.charCodeAt(0);
     if (generalPreferences.convertTagEnabled === true && code === 32) {
       // white space
       text = text.replace('  ', ' #');
@@ -898,9 +898,9 @@ class NotesScreen extends React.Component {
   updateNewTags = (cb) => {
     const {tags} = this.props;
     const {body, newTags, selectedTagIndex, insertedTags} = this.state;
-    let data = JSON.parse(JSON.stringify(newTags));
-    let insertedTagsData = JSON.parse(JSON.stringify(insertedTags));
-    let curTags = Utils.getTags(body);
+    const data = JSON.parse(JSON.stringify(newTags));
+    const insertedTagsData = JSON.parse(JSON.stringify(insertedTags));
+    const curTags = Utils.getTags(body);
     let updatedBody = body;
 
     if (curTags) {
@@ -913,7 +913,7 @@ class NotesScreen extends React.Component {
           insertedTagsData.push(t.substr(1));
        }
 
-        let from = t + (cb ? '' : ' ');
+        const from = t + (cb ? '' : ' ');
         updatedBody = updatedBody.replace(from, '');
      });
       this.setState(
@@ -1030,8 +1030,8 @@ class NotesScreen extends React.Component {
       body: lText + '#' + tag + rText
    });
     */
-    let insertedTags = JSON.parse(JSON.stringify(this.state.insertedTags));
-    let found = insertedTags.indexOf(tag);
+    const insertedTags = JSON.parse(JSON.stringify(this.state.insertedTags));
+    const found = insertedTags.indexOf(tag);
     if (found > -1) {
       insertedTags.splice(found, 1);
    } else {
@@ -1182,7 +1182,7 @@ class NotesScreen extends React.Component {
      }
 
       global.lockerTimer = setTimeout(() => {
-        let data = JSON.parse(JSON.stringify(passcode));
+        const data = JSON.parse(JSON.stringify(passcode));
         data.journalLocked = true;
         this.props.setSettings({type: 'PASSCODE', value: data});
      }, passcode.after * 60 * 1000);
@@ -1249,7 +1249,7 @@ class NotesScreen extends React.Component {
  };
 
   onStopRecording = (audioPath) => {
-    let audioNoteUploadList = this.state.audioNoteUploadList;
+    const audioNoteUploadList = this.state.audioNoteUploadList;
     console.log(audioNoteUploadList);
     audioNoteUploadList.push(audioPath);
     this.setState({
@@ -1313,8 +1313,8 @@ class NotesScreen extends React.Component {
 
     const w = Dimensions.get('window').width;
     const h = Dimensions.get('window').height; //- (Utils.nativeBaseDoesHeaderCorrectlyAlready() ? 60 : 0)
-    let ht = h - 100 - 70;
-    let isVisibleFooter = RootNavigation.getVisibleFooter();
+    const ht = h - 100 - 70;
+    const isVisibleFooter = RootNavigation.getVisibleFooter();
     let verticalOffset = isVisibleFooter ? 68 : 20;
     if (Utils.getInsetBottom() > 0) {
       verticalOffset = isVisibleFooter ? 90 : 42;

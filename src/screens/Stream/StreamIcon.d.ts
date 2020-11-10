@@ -1,5 +1,5 @@
 export default class StreamIcon extends React.Component<any, any, any> {
-    constructor(props: Readonly<any>);
-    constructor(props: any, context?: any);
+  constructor(props: Readonly<any>);
+  constructor(props: any, context?: any);
 }
-import React from "react";
+import React from 'react';

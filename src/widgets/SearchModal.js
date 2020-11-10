@@ -29,9 +29,9 @@ export default class SearchModal extends React.Component {
     };
   }
 
-  onInsertTag = tag => {
-    let insertedTags = JSON.parse(JSON.stringify(this.state.insertedTags));
-    let found = insertedTags.indexOf(tag);
+  onInsertTag = (tag) => {
+    const insertedTags = JSON.parse(JSON.stringify(this.state.insertedTags));
+    const found = insertedTags.indexOf(tag);
     if (found > -1) {
       insertedTags.splice(found, 1);
     } else {
@@ -74,8 +74,8 @@ export default class SearchModal extends React.Component {
     const {visible, tags} = this.props;
     const {insertedTags, journal, selectedIndex, searchText} = this.state;
 
-    let items = [{label: 'All', value: 'All'}];
-    tags.forEach(t => {
+    const items = [{label: 'All', value: 'All'}];
+    tags.forEach((t) => {
       const label = t.type === '3questions' ? 'three questions' : t.type;
       items.push({
         label,
@@ -115,7 +115,7 @@ export default class SearchModal extends React.Component {
               padding: 15,
             }}
             value={searchText}
-            onChangeText={v => this.setState({searchText: v})}
+            onChangeText={(v) => this.setState({searchText: v})}
             autoCapitalize={'none'}
             enablesReturnKeyAutomatically={true}
             multiline={true}
@@ -135,8 +135,8 @@ export default class SearchModal extends React.Component {
               <RNPickerSelect
                 placeholder={{}}
                 items={items}
-                onValueChange={v => {
-                  const index = this.props.tags.findIndex(_item => {
+                onValueChange={(v) => {
+                  const index = this.props.tags.findIndex((_item) => {
                     return _item.type === v;
                   });
                   console.log(v, index);

@@ -34,7 +34,7 @@ export default class VerticalStream extends React.Component {
       require('../../../../assets/images/vertical_bg/71708919_m-overlay_white-text_mine_blue-other_black.jpg'),
     ];
 
-    let index = Utils.getRandomInt(0, this.verticalBackgrounds.length - 1);
+    const index = Utils.getRandomInt(0, this.verticalBackgrounds.length - 1);
     this.state = {
       backgroundIndex: index,
     };
@@ -175,7 +175,7 @@ export default class VerticalStream extends React.Component {
                 renderItem={this._renderTextItem}
                 onEndReachedThreshold={0.05}
                 onEndReached={onEndReached}
-                onScrollToIndexFailed={error => {
+                onScrollToIndexFailed={(error) => {
                   console.log('******************', error, this.flatListRef);
                   if (
                     typeof this.flatListRef !== 'undefined' &&

@@ -30,7 +30,7 @@ class Visibility extends React.Component {
 
   _setValue = (field, index, value) => {
     const {noteVisibility} = this.props;
-    let data = JSON.parse(JSON.stringify(noteVisibility));
+    const data = JSON.parse(JSON.stringify(noteVisibility));
     data[field][index] = value;
     this.props.setSettings({type: 'NOTE_VISIBILITY', value: data});
   };
@@ -173,7 +173,7 @@ class Visibility extends React.Component {
                 this._setValue('rating', 0, v);
               }}
               style={selectStyle}
-              value={noteVisibility['rating'][0]}
+              value={noteVisibility.rating[0]}
               useNativeAndroidPickerStyle={false}
               textInputProps={selectTextInputStyle}
               Icon={() => {
@@ -194,7 +194,7 @@ class Visibility extends React.Component {
                 this._setValue('rating', 1, v);
               }}
               style={selectStyle}
-              value={noteVisibility['rating'][1]}
+              value={noteVisibility.rating[1]}
               useNativeAndroidPickerStyle={false}
               textInputProps={selectTextInputStyle}
               Icon={() => {
@@ -221,7 +221,7 @@ class Visibility extends React.Component {
                 this._setValue('sleep', 0, v);
               }}
               style={selectStyle}
-              value={noteVisibility['sleep'][0]}
+              value={noteVisibility.sleep[0]}
               useNativeAndroidPickerStyle={false}
               textInputProps={selectTextInputStyle}
               Icon={() => {
@@ -242,7 +242,7 @@ class Visibility extends React.Component {
                 this._setValue('sleep', 1, v);
               }}
               style={selectStyle}
-              value={noteVisibility['sleep'][1]}
+              value={noteVisibility.sleep[1]}
               useNativeAndroidPickerStyle={false}
               textInputProps={selectTextInputStyle}
               Icon={() => {

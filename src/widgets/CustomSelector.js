@@ -37,13 +37,13 @@ export default class CustomSelector extends React.Component {
           value={selectedItem}
           placeholder={'Please select a guide...'}
           options={options}
-          getLabel={item => item.label}
+          getLabel={(item) => item.label}
           fieldTemplate={this.renderField}
           optionTemplate={this.renderOption}
           headerTemplate={this.renderHeader}
           footerTemplate={this.renderFooter}
           modalStyle={styles.modalWrapper}
-          onValueChange={value => {
+          onValueChange={(value) => {
             this.setState({
               selectedItem: value,
             });

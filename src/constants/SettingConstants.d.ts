@@ -46,58 +46,58 @@ export const VERIFY_ERROR: string;
 export const MIN_WORDS: number;
 export const MAX_WORDS: number;
 export const TONE_PACKS: {
-    'animals-1': {
-        anger: any;
-        joy: any;
-        tentative: any;
-        sadness: any;
-        confident: any;
-        analytical: any;
-        fear: any;
-    };
-    'origami-1': {
-        anger: any;
-        joy: any;
-        tentative: any;
-        sadness: any;
-        confident: any;
-        analytical: any;
-        fear: any;
-    };
+  'animals-1': {
+    anger: any;
+    joy: any;
+    tentative: any;
+    sadness: any;
+    confident: any;
+    analytical: any;
+    fear: any;
+  };
+  'origami-1': {
+    anger: any;
+    joy: any;
+    tentative: any;
+    sadness: any;
+    confident: any;
+    analytical: any;
+    fear: any;
+  };
 };
 export const JIMMY_SCHEDULER_INTERVAL: number;
 export const THREE_QUESTIONS_DUE_END_TIME: string;
 export namespace Q3_SAVE_PERIOD {
-    const start: string;
-    const end: string;
+  const start: string;
+  const end: string;
 }
 export const SNOOZE_TIME: string;
 export const CLOUDS_START_TIME: string;
 export const CLOUDS_MULTIPLIER: number;
 export const SELECT_TONE_PACKS: {
-    label: string;
-    value: string;
+  label: string;
+  value: string;
 }[];
 export const FLOW_DESCRIPTION_PACKS: {
-    energy: {
-        name: string;
-        ratingMin: number;
-        ratingMax: number;
-        descriptionText: string;
-    }[];
-    hope: {
-        name: string;
-        ratingMin: number;
-        ratingMax: number;
-        descriptionText: string;
-    }[];
+  energy: {
+    name: string;
+    ratingMin: number;
+    ratingMax: number;
+    descriptionText: string;
+  }[];
+  hope: {
+    name: string;
+    ratingMin: number;
+    ratingMax: number;
+    descriptionText: string;
+  }[];
 }[];
 export const HOPE_LABELS: string[];
 export const ENERGY_LABELS: string[];
 export const HOW_SLEEP: string[];
 export const SELECT_VISIBLE_USERS: {
-    label: string;
-    value: string;
+  label: string;
+  value: string;
 }[];
 export const spacingHorizontalMin: number;
 export const spacingHorizontalMax: number;
@@ -106,17 +106,17 @@ export const verticalPositionMax: number;
 export const sizeAtVerticalMin: number;
 export const sizeAtVerticalMax: number;
 export namespace defaultDepthSize {
-    const enabled: boolean;
-    const hSpace: number[];
-    const vPosition: number[];
-    const vSize: number[];
+  const enabled: boolean;
+  const hSpace: number[];
+  const vPosition: number[];
+  const vSize: number[];
 }
 export namespace defaultFlowJourney {
-    const cloudsStartAfterHours: number;
-    const cloudsFullAfterHours: number;
+  const cloudsStartAfterHours: number;
+  const cloudsFullAfterHours: number;
 }
 export const MOON_PHASE: string[];
 export const SELECT_DOORWAYS: {
-    label: string;
-    value: number;
+  label: string;
+  value: number;
 }[];

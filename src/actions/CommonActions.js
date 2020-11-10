@@ -1,13 +1,13 @@
 import CommonConstants from '../constants/CommonConstants';
 import AsyncStorage from '@react-native-community/async-storage';
 
-let CommonActions = {
-  reset: function() {
+const CommonActions = {
+  reset: function () {
     return {
       type: CommonConstants.RESET,
     };
   },
-  setAccessToken: function(value) {
+  setAccessToken: function (value) {
     if (value === null) {
       AsyncStorage.removeItem('ACCESS_TOKEN');
     } else {
@@ -18,7 +18,7 @@ let CommonActions = {
       type: CommonConstants.SET_ACCESS_TOKEN,
     };
   },
-  setUser: function(value) {
+  setUser: function (value) {
     if (value === null) {
       AsyncStorage.removeItem('USER');
     } else {
@@ -29,7 +29,7 @@ let CommonActions = {
       type: CommonConstants.SET_USER,
     };
   },
-  setLastNote: function(value, id) {
+  setLastNote: function (value, id) {
     return {
       id: id,
       response: value,

@@ -15,22 +15,22 @@ const chars =
   'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=';
 const dt_format = 'YYYY-MM-DD HH:mm ZZ';
 
-let tracker = new GoogleAnalyticsTracker('UA-151682243-1');
-let Utils = {
+const tracker = new GoogleAnalyticsTracker('UA-151682243-1');
+const Utils = {
   encrypt: (str) => {
-    let cipherText = CryptoJS.AES.encrypt(
+    const cipherText = CryptoJS.AES.encrypt(
       str,
       SettingConstants.SECRET_KEY,
     ).toString();
     return cipherText;
   },
   decrypt: (str) => {
-    let bytes = CryptoJS.AES.decrypt(str, SettingConstants.SECRET_KEY);
-    let originalText = bytes.toString(CryptoJS.enc.Utf8);
+    const bytes = CryptoJS.AES.decrypt(str, SettingConstants.SECRET_KEY);
+    const originalText = bytes.toString(CryptoJS.enc.Utf8);
     return originalText;
   },
   btoa: (input) => {
-    let str = input;
+    const str = input;
     let output = '';
 
     for (
@@ -52,7 +52,7 @@ let Utils = {
     return output;
   },
   shuffle: (len) => {
-    let o = Utils.arrayRange(0, len);
+    const o = Utils.arrayRange(0, len);
     for (
       let j, x, i = o.length;
       i;
@@ -61,8 +61,8 @@ let Utils = {
     return o;
   },
   arrayRange: (start, len) => {
-    var arr = new Array(len);
-    for (var i = 0; i < len; i++, start++) {
+    const arr = new Array(len);
+    for (let i = 0; i < len; i++, start++) {
       arr[i] = start;
     }
     return arr;
@@ -110,11 +110,11 @@ let Utils = {
   },
   getTags: (text) => {
     // eslint-disable-next-line prettier/prettier
-    let exp = new RegExp('#[0-9a-z][-s0-9a-z]+s?', 'gi');
+    const exp = new RegExp('#[0-9a-z][-s0-9a-z]+s?', 'gi');
     return text.match(exp);
   },
   getWords: (text) => {
-    let new_words = text.split(' ');
+    const new_words = text.split(' ');
     return new_words.length;
   },
   async initSpotify(cb) {
@@ -150,7 +150,7 @@ let Utils = {
   },
   moveInArray: (arr, oldIndex, newIndex) => {
     if (newIndex >= arr.length) {
-      var k = newIndex - arr.length + 1;
+      let k = newIndex - arr.length + 1;
       while (k--) {
         arr.push(undefined);
       }
@@ -164,17 +164,17 @@ let Utils = {
     return Math.floor(Math.random() * (max - min + 1)) + min;
   },
   getTimes: () => {
-    var x = 15; //minutes interval
-    var times = []; // time array
-    var tt = 0; // start time
-    var ap = ['am', 'pm']; // AM-PM
+    const x = 15; //minutes interval
+    let times = []; // time array
+    let tt = 0; // start time
+    const ap = ['am', 'pm']; // AM-PM
 
     //loop to increment the time and push results in array
-    for (var i = 0; tt < 24 * 60; i++) {
-      var hh = Math.floor(tt / 60); // getting hours of day in 0-24 format
-      var mm = tt % 60; // getting minutes of the hour in 0-55 format
-      var hh_str = ('0' + (hh % 12)).slice(-2);
-      var mm_str = ('0' + mm).slice(-2);
+    for (let i = 0; tt < 24 * 60; i++) {
+      const hh = Math.floor(tt / 60); // getting hours of day in 0-24 format
+      const mm = tt % 60; // getting minutes of the hour in 0-55 format
+      const hh_str = ('0' + (hh % 12)).slice(-2);
+      const mm_str = ('0' + mm).slice(-2);
       times[i] = {
         label:
           (hh_str === '00' ? '12' : hh_str) +
@@ -186,23 +186,25 @@ let Utils = {
       tt = tt + x;
     }
 
-    let times1 = times.slice();
-    let times2 = times.slice();
+    const times1 = times.slice();
+    const times2 = times.slice();
     times = times2.splice(48).concat(times1.splice(0, 48));
     return times;
   },
   getIdealBedTime: (wakeTime, sleepAmount) => {
-    let formattedWaked = moment(`${moment().format('YYYY-MM-DD')} ${wakeTime}`);
-    let bedTime = formattedWaked
+    const formattedWaked = moment(
+      `${moment().format('YYYY-MM-DD')} ${wakeTime}`,
+    );
+    const bedTime = formattedWaked
       .subtract(parseInt(sleepAmount, 10), 'hours')
       .format('HH:mm');
     return bedTime;
   },
   getMoonPhase: (year, month, day) => {
-    var c = 0;
-    var e = 0;
-    var jd = 0;
-    var b = 0;
+    let c = 0;
+    let e = 0;
+    let jd = 0;
+    let b = 0;
     if (month < 3) {
       year--;
       month += 12;

@@ -201,7 +201,7 @@ export default class Front extends React.Component {
     } = this.state;
     const {item, insertedTags} = this.props;
 
-    let selectedNote = JSON.parse(JSON.stringify(item.note));
+    const selectedNote = JSON.parse(JSON.stringify(item.note));
     let text = inputNoteText;
     if (insertedTags && insertedTags.length > 0) {
       insertedTags.forEach((tag, i) => {
@@ -342,7 +342,7 @@ export default class Front extends React.Component {
       selectedFontSize = item.note.font_size;
     }
 
-    let isVisibleFooter = RootNavigation.getVisibleFooter();
+    const isVisibleFooter = RootNavigation.getVisibleFooter();
 
     let verticalOffset = isVisibleFooter ? 68 : 20;
     if (Utils.getInsetBottom() > 0) {

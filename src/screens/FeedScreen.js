@@ -97,7 +97,7 @@ class FeedScreen extends React.Component {
             (success) => {
               if (success) {
                 // If the modal is displayed, save today's date, ( user new key of ratings.ios.lastRequestDate = today )
-                let o = {...ratings};
+                const o = {...ratings};
                 o.ios.lastRequestDate = today;
                 this.props.setSettings({
                   type: 'RATINGS',
@@ -169,10 +169,10 @@ class FeedScreen extends React.Component {
             console.log('No Data');
             IntentModule.clearNotes();
           } else {
-            let notes = JSON.parse(res);
+            const notes = JSON.parse(res);
             if (notes.length > 0) {
               console.log('******** All of notes ******', notes);
-              let items = JSON.parse(JSON.stringify(notes));
+              const items = JSON.parse(JSON.stringify(notes));
               const selectedFont = 'PremiumUltra5';
               const selectedFontSize = 24;
               const fontColor = Colors.scheme.blue;
@@ -185,9 +185,9 @@ class FeedScreen extends React.Component {
                   : -1;
 
               notes.forEach((item) => {
-                let origText = item.body;
+                const origText = item.body;
                 let text = origText;
-                let noteTags = Utils.getTags(origText);
+                const noteTags = Utils.getTags(origText);
                 if (noteTags) {
                   noteTags.forEach((tag, i) => {
                     noteTags[i] = tag.substr(1);
@@ -196,7 +196,7 @@ class FeedScreen extends React.Component {
                   text = text.replace('#' + noteTags[noteTags.length - 1], '');
                 }
 
-                let note = {
+                const note = {
                   note_orig: Utils.encrypt(origText),
                   note_text: Utils.encrypt(text),
                   note_tags: noteTags,
@@ -224,7 +224,7 @@ class FeedScreen extends React.Component {
                   cb: () => {
                     console.log(item);
                     global.eventEmitter.emit('NOTE_CREATED', {});
-                    let index = items.findIndex((n) => {
+                    const index = items.findIndex((n) => {
                       return n.timestamp === item.timestamp;
                     });
                     items.splice(index, 1);
@@ -251,7 +251,7 @@ class FeedScreen extends React.Component {
       return <EmptyView />;
     }
 
-    let loggedIn = accessToken === null ? false : true;
+    const loggedIn = accessToken === null ? false : true;
 
     if (loggedIn) {
       if (showFont === 'none') {

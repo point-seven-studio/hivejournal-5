@@ -307,7 +307,7 @@ class SortableFlatList extends Component {
     return spacerIndex > activeRow ? spacerIndex + 1 : spacerIndex;
   };
 
-  measureItem = index => {
+  measureItem = (index) => {
     const {activeRow} = this.state;
     const {horizontal} = this.props;
     // setTimeout required or else dimensions reported as 0
@@ -367,7 +367,7 @@ class SortableFlatList extends Component {
     }
   };
 
-  setRef = index => ref => {
+  setRef = (index) => (ref) => {
     if (ref) {
       this._refs[index] = ref;
       this.measureItem(index);
@@ -434,7 +434,7 @@ class SortableFlatList extends Component {
     );
   };
 
-  measureContainer = ref => {
+  measureContainer = (ref) => {
     if (ref && this._containerOffset === undefined) {
       // setTimeout required or else dimensions reported as 0
       setTimeout(() => {
@@ -460,7 +460,7 @@ class SortableFlatList extends Component {
 
     return (
       <View
-        onLayout={e => {
+        onLayout={(e) => {
           // console.log('layout', e.nativeEvent)
         }}
         ref={this.measureContainer}
@@ -471,7 +471,7 @@ class SortableFlatList extends Component {
           // scrollEnabled={this.state.activeRow === -1}
           style={{overflow: 'visible'}}
           scrollEnabled={false}
-          ref={ref => (this._flatList = ref)}
+          ref={(ref) => (this._flatList = ref)}
           renderItem={this.renderItem}
           extraData={this.state}
           keyExtractor={keyExtractor || this.keyExtractor}

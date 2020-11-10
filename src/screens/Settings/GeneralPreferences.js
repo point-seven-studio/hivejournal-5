@@ -5,7 +5,7 @@ import {styles} from './_styles';
 export default class GeneralPreferences extends React.Component {
   _setValue = (field, value) => {
     const {generalPreferences} = this.props;
-    let data = JSON.parse(JSON.stringify(generalPreferences));
+    const data = JSON.parse(JSON.stringify(generalPreferences));
     data[field] = value;
     this.props.setSettings({type: 'GENERAL_PREFERENCES', value: data});
   };
@@ -25,7 +25,7 @@ export default class GeneralPreferences extends React.Component {
           </View>
           <Switch
             value={generalPreferences.convertTagEnabled}
-            onValueChange={value => {
+            onValueChange={(value) => {
               this._setValue('convertTagEnabled', value);
             }}
           />
@@ -39,7 +39,7 @@ export default class GeneralPreferences extends React.Component {
           </View>
           <Switch
             value={generalPreferences.autoSaveEnabled}
-            onValueChange={value => {
+            onValueChange={(value) => {
               this._setValue('autoSaveEnabled', value);
             }}
           />
@@ -53,7 +53,7 @@ export default class GeneralPreferences extends React.Component {
           </View>
           <Switch
             value={generalPreferences.showBackgroundImg}
-            onValueChange={value => {
+            onValueChange={(value) => {
               this._setValue('showBackgroundImg', value);
             }}
           />

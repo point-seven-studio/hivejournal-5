@@ -163,7 +163,7 @@ const mapDispatchToProps = (dispatch) => {
 
 export default connect(mapStateToProps, mapDispatchToProps)(FontEdit);
 
-let sliderStyle = StyleSheet.create({
+const sliderStyle = StyleSheet.create({
   track: {
     height: 4,
     borderRadius: 2,

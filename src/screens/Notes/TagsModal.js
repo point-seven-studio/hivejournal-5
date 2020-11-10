@@ -21,8 +21,8 @@ const topPadding = Utils.getInsetTop();
 export default class TagsModal extends React.Component {
   render() {
     const {visible, onCloseModal, onSelectTag, allTags, fontSize} = this.props;
-    let categories = {};
-    let rows = [];
+    const categories = {};
+    const rows = [];
     let cols = [];
 
     allTags?.forEach((tag, idx) => {
@@ -40,8 +40,8 @@ export default class TagsModal extends React.Component {
     Object.keys(categories).forEach((cat, idx) => {
       cols = [];
       categories[cat].forEach((r, _idx) => {
-        let tags = r.tag;
-        let prefix = tags.type.substring(0, tags.short.length);
+        const tags = r.tag;
+        const prefix = tags.type.substring(0, tags.short.length);
         cols.push(
           <TouchableOpacity
             key={`tags-modal-cat-${idx}-${_idx}`}

@@ -17,7 +17,7 @@ export default class OtherNotes extends React.Component {
   }
 
   get initialState() {
-    let newSizes = this._generateSizes();
+    const newSizes = this._generateSizes();
     return {
       sizes: newSizes[0],
       hSpaces: newSizes[1],
@@ -44,15 +44,15 @@ export default class OtherNotes extends React.Component {
 
   _generateSizes = () => {
     const {depthAndSize} = this.props;
-    let sizes = [];
-    let hSpaces = [];
+    const sizes = [];
+    const hSpaces = [];
 
     for (let i = 0; i < 10; i++) {
-      let size = Utils.getRandomInt(
+      const size = Utils.getRandomInt(
         depthAndSize.vSize[0],
         depthAndSize.vSize[1],
       );
-      let hSpace = Utils.getRandomInt(
+      const hSpace = Utils.getRandomInt(
         depthAndSize.hSpace[0],
         depthAndSize.hSpace[1],
       );
@@ -68,7 +68,7 @@ export default class OtherNotes extends React.Component {
     }
 
     let {sizes, hSpaces, pageNum} = this.state;
-    let newSizes = this._generateSizes();
+    const newSizes = this._generateSizes();
     sizes = sizes.concat(newSizes[0]);
     hSpaces = hSpaces.concat(newSizes[1]);
 
@@ -134,11 +134,11 @@ export default class OtherNotes extends React.Component {
   _renderItem = ({item, index}) => {
     const {sizes, hSpaces} = this.state;
     const {note, toneEnabled, tonePack} = this.props;
-    let rows = [];
+    const rows = [];
     let size = sizes[index];
 
     if (toneEnabled && item.note.ibm_tone && item.note.ibm_tone.document_tone) {
-      let tones = item.note.ibm_tone.document_tone.tones;
+      const tones = item.note.ibm_tone.document_tone.tones;
       if (tones.length > 1) {
         if (size < 90) {
           size = 90;
@@ -146,7 +146,7 @@ export default class OtherNotes extends React.Component {
       }
     }
 
-    let horizontalSpace = hSpaces[index];
+    const horizontalSpace = hSpaces[index];
 
     if (item.archived === true) {
       return null;
@@ -154,7 +154,7 @@ export default class OtherNotes extends React.Component {
 
     rows.push(<DevNoteDetails note_id={item._id} note={item.note} />);
 
-    let hexIconStyle = [styles.hexIcon, {width: size, height: size}];
+    const hexIconStyle = [styles.hexIcon, {width: size, height: size}];
     if (item.note.type === '3Q') {
       let img = (
         <Image
@@ -170,7 +170,7 @@ export default class OtherNotes extends React.Component {
         item.note.ibm_tone &&
         item.note.ibm_tone.document_tone
       ) {
-        let tones = item.note.ibm_tone.document_tone.tones;
+        const tones = item.note.ibm_tone.document_tone.tones;
         if (tones.length > 0) {
           if (tones.filter((e) => e.tone_id === 'joy').length > 0) {
             if (
@@ -221,7 +221,7 @@ export default class OtherNotes extends React.Component {
         item.note.ibm_tone &&
         item.note.ibm_tone.document_tone
       ) {
-        let tones = item.note.ibm_tone.document_tone.tones;
+        const tones = item.note.ibm_tone.document_tone.tones;
         if (tones.length > 0) {
           if (tones.filter((e) => e.tone_id === 'joy').length > 0) {
             // if contains joy
@@ -235,9 +235,9 @@ export default class OtherNotes extends React.Component {
             );
 
             if (tones.length > 1) {
-              let stack = [];
+              const stack = [];
               let updated = tones.slice(0);
-              let joy = [];
+              const joy = [];
               updated.forEach((tone, i) => {
                 if (tone.tone_id === 'joy') {
                   joy.push(JSON.parse(JSON.stringify(tone)));
@@ -246,9 +246,9 @@ export default class OtherNotes extends React.Component {
               });
               updated = joy.concat(updated).slice(0);
               for (let ii = updated.length - 1; ii >= 0; ii--) {
-                let initR =
+                const initR =
                   (size - 20 * (updated.length - 1) - (size * 50) / 140) / 2;
-                let tone = updated[ii];
+                const tone = updated[ii];
                 stack.push(
                   <Image
                     key={`tone-${index}-${ii}`}
@@ -274,7 +274,7 @@ export default class OtherNotes extends React.Component {
               return b.score - a.score;
             });
 
-            let tone_id = tones[0].tone_id;
+            const tone_id = tones[0].tone_id;
             rows.push(
               <Image
                 key={`bottle-${tones[0].tone_id}-${index}`}

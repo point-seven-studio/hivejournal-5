@@ -32,13 +32,13 @@ export default class Grids extends React.Component {
     let y = 0;
     let ret = false;
     do {
-      let from = 10 - position.max;
-      let to = 10 - position.min;
+      const from = 10 - position.max;
+      const to = 10 - position.min;
 
       x = Utils.getRandomInt(from, to - 1);
       y = Utils.getRandomInt(0, 2);
 
-      let isExist = arrPos.filter(pos => pos.x === x && pos.y === y);
+      const isExist = arrPos.filter((pos) => pos.x === x && pos.y === y);
       ret = isExist.length === 0;
       i++;
     } while (ret === false || i < 10);
@@ -47,19 +47,19 @@ export default class Grids extends React.Component {
 
   _updateTags = () => {
     const {tags, satisfaction, energy, positions} = this.props.tags[5];
-    let satisfactionPos = [];
-    let energyPos = [];
+    const satisfactionPos = [];
+    const energyPos = [];
 
     if (satisfaction.length > 0) {
       satisfaction.forEach((item, i) => {
-        let index = tags.indexOf(item);
+        const index = tags.indexOf(item);
         satisfactionPos.push(this._getXY(satisfactionPos, positions[index]));
       });
     }
 
     if (energy.length > 0) {
       energy.forEach((item, i) => {
-        let index = tags.indexOf(item);
+        const index = tags.indexOf(item);
         energyPos.push(this._getXY(energyPos, positions[index]));
       });
     }
@@ -77,8 +77,8 @@ export default class Grids extends React.Component {
     const scaleHeight = this.props.height / 10;
     const scaleWidth = (width / 2 - 60) / 3;
 
-    let leftTags = [];
-    let rightTags = [];
+    const leftTags = [];
+    const rightTags = [];
     if (satisfactionPos.length > 0) {
       satisfactionPos.forEach((item, i) => {
         leftTags.push(

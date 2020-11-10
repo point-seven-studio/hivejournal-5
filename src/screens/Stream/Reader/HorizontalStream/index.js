@@ -68,7 +68,7 @@ export default class HorizontalStream extends React.Component {
   };
 
   _setDimension = (index, width, height) => {
-    let dimensions = [...this.state.dimensions];
+    const dimensions = [...this.state.dimensions];
     dimensions[index] = {
       width: width,
       height: height,
@@ -90,12 +90,12 @@ export default class HorizontalStream extends React.Component {
     const {slides, profiles} = this.props;
     const {width, height} = Dimensions.get('window');
 
-    let isFirst =
+    const isFirst =
       slides.findIndex((_item) => {
         return _item._id === item._id;
       }) === 0;
 
-    let isLast =
+    const isLast =
       slides.findIndex((_item) => {
         return _item._id === item._id;
       }) ===
@@ -283,7 +283,7 @@ export default class HorizontalStream extends React.Component {
     const {index, processing} = this.state;
     const {slides, loading} = this.props;
 
-    let items = [];
+    const items = [];
     slides.forEach((item, _index) => {
       items.push(this._renderItem(item, _index));
     });

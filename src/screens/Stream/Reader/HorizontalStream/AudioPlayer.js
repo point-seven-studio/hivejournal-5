@@ -80,7 +80,7 @@ export default class AudioPlayer extends React.Component {
   onSliderEditEnd = () => {
     this.sliderEditing = false;
   };
-  onSliderEditing = value => {
+  onSliderEditing = (value) => {
     if (this.sound) {
       this.sound.setCurrentTime(value);
       this.setState({playSeconds: value});
@@ -95,7 +95,7 @@ export default class AudioPlayer extends React.Component {
       const filepath = this.props.filepath;
       console.log('[Play]', filepath);
 
-      this.sound = new Sound(filepath, '', error => {
+      this.sound = new Sound(filepath, '', (error) => {
         if (error) {
           console.log('failed to load the sound', error);
           Alert.alert('Notice', 'audio file error. (Error code : 1)');
@@ -110,7 +110,7 @@ export default class AudioPlayer extends React.Component {
       });
     }
   };
-  playComplete = success => {
+  playComplete = (success) => {
     if (this.sound) {
       if (success) {
         console.log('successfully finished playing');

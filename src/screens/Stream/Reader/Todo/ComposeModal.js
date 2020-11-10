@@ -87,8 +87,8 @@ export default class TodoComposeModal extends React.Component {
 
   onInsertTag = (tag) => {
     console.log(tag);
-    let insertedTags = JSON.parse(JSON.stringify(this.state.insertedTags));
-    let found = insertedTags.indexOf(tag);
+    const insertedTags = JSON.parse(JSON.stringify(this.state.insertedTags));
+    const found = insertedTags.indexOf(tag);
     if (found > -1) {
       insertedTags.splice(found, 1);
     } else {
@@ -101,8 +101,8 @@ export default class TodoComposeModal extends React.Component {
 
   onChangeText = (text) => {
     const {generalPreferences} = this.props;
-    let chr = text.substr(this.state.selection.start - 1, 1);
-    let code = chr.charCodeAt(0);
+    const chr = text.substr(this.state.selection.start - 1, 1);
+    const code = chr.charCodeAt(0);
     if (generalPreferences.convertTagEnabled === true && code === 32) {
       // white space
       text = text.replace('  ', ' #');
@@ -126,9 +126,9 @@ export default class TodoComposeModal extends React.Component {
   updateNewTags = () => {
     const {tags} = this.props;
     const {body, newTags, insertedTags} = this.state;
-    let data = JSON.parse(JSON.stringify(newTags));
-    let insertedTagsData = JSON.parse(JSON.stringify(insertedTags));
-    let curTags = Utils.getTags(body);
+    const data = JSON.parse(JSON.stringify(newTags));
+    const insertedTagsData = JSON.parse(JSON.stringify(insertedTags));
+    const curTags = Utils.getTags(body);
     let updatedBody = body;
 
     if (curTags) {
@@ -141,7 +141,7 @@ export default class TodoComposeModal extends React.Component {
           insertedTagsData.push(t.substr(1));
         }
 
-        let from = t + ' ';
+        const from = t + ' ';
         updatedBody = updatedBody.replace(from, '');
 
         this.setState({
@@ -200,7 +200,7 @@ export default class TodoComposeModal extends React.Component {
         });
       }
       let text = origText;
-      let tags = Utils.getTags(origText);
+      const tags = Utils.getTags(origText);
       if (tags) {
         tags.forEach((tag, i) => {
           tags[i] = tag.substr(1);
@@ -211,7 +211,7 @@ export default class TodoComposeModal extends React.Component {
       // Keyboard.dismiss();
 
       AsyncStorage.getItem('USER_ID', (_err, user_id) => {
-        let note = {
+        const note = {
           note_orig: Utils.encrypt(origText),
           note_text: Utils.encrypt(text),
           note_tags: tags,
@@ -254,7 +254,7 @@ export default class TodoComposeModal extends React.Component {
     const {newTags} = this.state;
     if (newTags.length > 0) {
       const {tags} = this.props;
-      let data = JSON.parse(JSON.stringify(tags));
+      const data = JSON.parse(JSON.stringify(tags));
       newTags.forEach((t) => {
         data[2].tags.push(t);
       });
@@ -269,7 +269,7 @@ export default class TodoComposeModal extends React.Component {
     const {body, insertedTags, isStarred} = this.state;
     const {item} = this.props;
 
-    let selectedNote = JSON.parse(JSON.stringify(item.note));
+    const selectedNote = JSON.parse(JSON.stringify(item.note));
     let text = body;
     if (insertedTags && insertedTags.length > 0) {
       insertedTags.forEach((tag, i) => {

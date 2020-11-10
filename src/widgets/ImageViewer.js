@@ -53,7 +53,7 @@ export default class ImageViewer extends React.Component {
             );
           },
         }}
-        renderFooter={currentImage => (
+        renderFooter={(currentImage) => (
           <TouchableOpacity
             style={styles.removeImgBtn}
             onPress={this.onDeleteImage}>

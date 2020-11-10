@@ -226,7 +226,7 @@ export default class FeatureButtons extends React.Component {
   };
 
   handleDelete = () => {
-    let {failedQueue, item} = this.props;
+    const {failedQueue, item} = this.props;
     failedQueue.forEach((element, index) => {
       if (element._id === item._id) {
         failedQueue.splice(index, 1);

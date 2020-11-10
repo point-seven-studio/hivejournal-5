@@ -1,5 +1,5 @@
 /* esversion: 6 */
-let _inv = {
+const _inv = {
   DEV: {
     auth0: {
       domain: 'hive-point-seven.auth0.com',
@@ -69,27 +69,27 @@ let _inv = {
 
 module.exports = {
   getToneAnalyzerApi: () => {
-    let data = _inv[_inv.ENVIRONMENT].tone_analyzer;
+    const data = _inv[_inv.ENVIRONMENT].tone_analyzer;
     return data;
   },
   getPersonalityInsightsApi: () => {
-    let data = _inv[_inv.ENVIRONMENT].personality_insights;
+    const data = _inv[_inv.ENVIRONMENT].personality_insights;
     return data;
   },
   getSpotifyApi: () => {
-    let data = _inv[_inv.ENVIRONMENT].spotify;
+    const data = _inv[_inv.ENVIRONMENT].spotify;
     return data;
   },
   getAuthApi: () => {
-    let data = _inv[_inv.ENVIRONMENT].auth0;
+    const data = _inv[_inv.ENVIRONMENT].auth0;
     return data;
   },
   getMongoApi: () => {
-    let data = _inv[_inv.ENVIRONMENT].mongo;
+    const data = _inv[_inv.ENVIRONMENT].mongo;
     return data;
   },
   getIpStackApi: () => {
-    let data = _inv[_inv.ENVIRONMENT].ipstack;
+    const data = _inv[_inv.ENVIRONMENT].ipstack;
     return data;
   },
 };

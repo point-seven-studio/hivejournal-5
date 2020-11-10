@@ -47,9 +47,9 @@ import * as RootNavigation from '../../navigation/RootNavigation';
 
 const avatarIcon = require('../../../assets/icons/avatar.png');
 // const auth0 = new Auth0(ApiConstants.getAuthApi());
-let SELECT_SCREEN_NAMES1 = [];
-let SELECT_SCREEN_NAMES2 = [];
-let SELECT_SCREEN_NAMES3 = [];
+const SELECT_SCREEN_NAMES1 = [];
+const SELECT_SCREEN_NAMES2 = [];
+const SELECT_SCREEN_NAMES3 = [];
 ScreenNameConstants.adjectives.forEach((item, i) => {
   SELECT_SCREEN_NAMES1.push({label: Utils.capitalize(item), value: item});
 });
@@ -77,7 +77,7 @@ class SettingsScreen extends React.Component {
   constructor(props) {
     super(props);
 
-    let screenNames = props.screenName.split(' ');
+    const screenNames = props.screenName.split(' ');
     this.state = {
       loading: false,
       isAdmin: false,
@@ -106,12 +106,12 @@ class SettingsScreen extends React.Component {
   };
 
   handleAnalyze = () => {
-    let notes = this.props.notes.slice(0);
-    let items = [];
+    const notes = this.props.notes.slice(0);
+    const items = [];
     let total_wordsCnt = 0;
     let used_notes_cnt = 0;
     notes.forEach((n, i) => {
-      let cnt = n.split(' ').length;
+      const cnt = n.split(' ').length;
       if (total_wordsCnt + cnt <= SettingConstants.MAX_WORDS) {
         used_notes_cnt++;
         total_wordsCnt += cnt;
@@ -126,7 +126,7 @@ class SettingsScreen extends React.Component {
         loading: true,
       },
       () => {
-        let apiData = ApiConstants.getPersonalityInsightsApi();
+        const apiData = ApiConstants.getPersonalityInsightsApi();
 
         axios({
           method: 'POST',
@@ -154,7 +154,7 @@ class SettingsScreen extends React.Component {
                     JSON.stringify(response.data.personality),
                   );
 
-                  let updated_notes = this.props.notes.slice(used_notes_cnt);
+                  const updated_notes = this.props.notes.slice(used_notes_cnt);
                   this.props.setSettings({
                     type: 'NOTES',
                     value: updated_notes,
@@ -241,7 +241,7 @@ class SettingsScreen extends React.Component {
   }
 
   _updateScreenNames = (nextProps) => {
-    let screenNames = nextProps.screenName.split(' ');
+    const screenNames = nextProps.screenName.split(' ');
     this.setState({
       adjective: screenNames[0].toLowerCase(),
       color: screenNames[1],
@@ -334,7 +334,7 @@ class SettingsScreen extends React.Component {
       return <Login />;
     }
 
-    let allLocs = [];
+    const allLocs = [];
     if (locations && locations.length > 0) {
       locations.forEach((loc, i) => {
         allLocs.push({

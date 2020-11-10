@@ -3,7 +3,7 @@ export default {
     blue: '#4fc7ff',
     gray: '#252525',
     black: '#111111',
-    red: '#FF0000'
+    red: '#FF0000',
   },
 
   tones: {

@@ -42,7 +42,7 @@ export default class QuestionNote extends React.Component {
   constructor(props) {
     super(props);
 
-    let selectedNote = props.note;
+    const selectedNote = props.note;
     console.log(selectedNote.imageURL);
     this.state = {
       loading: false,
@@ -131,7 +131,7 @@ export default class QuestionNote extends React.Component {
   };
 
   handleDelete = () => {
-    let {failedQueue, note} = this.props;
+    const {failedQueue, note} = this.props;
     failedQueue.forEach((element, index) => {
       if (element._id === note._id) {
         failedQueue.splice(index, 1);
@@ -293,11 +293,11 @@ export default class QuestionNote extends React.Component {
     console.log('text=', inputNoteText);
 
     this.props.setLoading(true);
-    let selectedNote = JSON.parse(JSON.stringify(note.note));
+    const selectedNote = JSON.parse(JSON.stringify(note.note));
 
-    let origText = inputNoteText;
+    const origText = inputNoteText;
     let text = origText;
-    let tags = Utils.getTags(origText);
+    const tags = Utils.getTags(origText);
     if (tags) {
       tags.forEach((tag, i) => {
         tags[i] = tag.substr(1);
@@ -358,7 +358,7 @@ export default class QuestionNote extends React.Component {
       selectedNote = note.note;
     }
 
-    let isFailed = selectedNote.failed === true;
+    const isFailed = selectedNote.failed === true;
     let selectedFont = 'PremiumUltra5';
     let selectedColor = Colors.scheme.blue;
     if (selectedNote) {

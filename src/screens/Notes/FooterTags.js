@@ -22,7 +22,7 @@ export default class FooterTags extends React.Component {
       vertical,
       isFullHeight,
     } = this.props;
-    let cols = [];
+    const cols = [];
     let data = [];
     let journalTags = [];
     if (selectedIndex >= 0) {

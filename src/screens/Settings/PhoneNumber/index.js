@@ -54,14 +54,14 @@ export default class PhoneNumber extends React.Component {
     );
   };
 
-  onDateChange = date => {
+  onDateChange = (date) => {
     this.setState({
       visibleDatePicker: false,
     });
 
-    let dt = moment(date);
-    let age = moment().diff(dt, 'years');
-    let user = JSON.parse(JSON.stringify(this.props.user));
+    const dt = moment(date);
+    const age = moment().diff(dt, 'years');
+    const user = JSON.parse(JSON.stringify(this.props.user));
     user.birthdate = dt.format('YYYY-MM-DD');
     user.over13 = age >= 13;
     this.props.setSettings({type: 'USER', value: user});
@@ -97,7 +97,7 @@ export default class PhoneNumber extends React.Component {
       return;
     }
 
-    let user = JSON.parse(JSON.stringify(this.props.user));
+    const user = JSON.parse(JSON.stringify(this.props.user));
     user.phone = this.state.digits;
     user.verifyMe = true;
     user.verifyTokenSent = false;
@@ -131,16 +131,9 @@ export default class PhoneNumber extends React.Component {
     if (user.birthdate) {
       age = moment().diff(user.birthdate, 'years');
     } else {
-      min = moment()
-        .subtract(100, 'years')
-        .toDate();
-      max = moment()
-        .subtract(12, 'years')
-        .toDate();
-      date = moment()
-        .subtract(25, 'years')
-        .set({month: 0, date: 1})
-        .toDate();
+      min = moment().subtract(100, 'years').toDate();
+      max = moment().subtract(12, 'years').toDate();
+      date = moment().subtract(25, 'years').set({month: 0, date: 1}).toDate();
     }
 
     return (
@@ -198,7 +191,7 @@ export default class PhoneNumber extends React.Component {
                           mask: '+99999999999',
                         }}
                         value={digits}
-                        onChangeText={text => {
+                        onChangeText={(text) => {
                           this.setState({
                             digits: text,
                           });

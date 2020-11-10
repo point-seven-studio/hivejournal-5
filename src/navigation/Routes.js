@@ -55,7 +55,7 @@ YellowBox.ignoreWarnings(['Class RCTCxxModule']);
 
 const onTabClick = (navigation, route) => {
   console.log(route);
-  let routeName = route.name;
+  const routeName = route.name;
   console.log('NEW TAB = ', route.name);
   global.eventEmitter.emit('NEW_TAB', routeName);
   AsyncStorage.setItem('CURRENT_TAB', routeName);

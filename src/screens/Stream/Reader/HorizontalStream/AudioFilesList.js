@@ -35,7 +35,7 @@ export default class AudioFilesList extends React.Component {
         <ScrollView style={{flex: 1}}>
           {files &&
             files.map((file, index) => {
-              let tmp = file.split('_');
+              const tmp = file.split('_');
               return (
                 <TouchableOpacity
                   style={styles.audioFileRow}

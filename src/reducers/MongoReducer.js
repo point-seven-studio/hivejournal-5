@@ -66,7 +66,7 @@ function MongoReducer(state = initialState, action) {
         let noMore = false;
         if (mongoNotes.length > 0) {
           if (
-            mongoNotes.findIndex(_item => {
+            mongoNotes.findIndex((_item) => {
               return _item._id === action.response[0]._id;
             }) >= 0
           ) {
@@ -93,7 +93,7 @@ function MongoReducer(state = initialState, action) {
         let noMore = false;
         if (todoNotes.length > 0) {
           if (
-            todoNotes.findIndex(_item => {
+            todoNotes.findIndex((_item) => {
               return _item._id === action.response[0]._id;
             }) >= 0
           ) {
@@ -128,7 +128,7 @@ function MongoReducer(state = initialState, action) {
         let noMore = false;
         if (otherSingleUserNotes.length > 0) {
           if (
-            otherSingleUserNotes.findIndex(_item => {
+            otherSingleUserNotes.findIndex((_item) => {
               return _item._id === action.response[0]._id;
             }) >= 0
           ) {
@@ -155,7 +155,7 @@ function MongoReducer(state = initialState, action) {
         let noMore = false;
         if (mongoOtherNotes.length > 0) {
           if (
-            mongoOtherNotes.findIndex(_item => {
+            mongoOtherNotes.findIndex((_item) => {
               return _item._id === action.response[0]._id;
             }) >= 0
           ) {

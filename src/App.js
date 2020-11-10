@@ -1,12 +1,14 @@
 /* eslint-disable react-native/no-inline-styles */
 if (__DEV__) {
-  import('../ReactotronConfig').then(() => console.log('Reactotron Configured'))
+  import('../ReactotronConfig').then(() =>
+    console.log('Reactotron Configured'),
+  );
 }
 import React from 'react';
-import { Provider } from 'react-redux';
-import { Alert, ScrollView, Text, TouchableOpacity } from 'react-native';
+import {Provider} from 'react-redux';
+import {Alert, ScrollView, Text, TouchableOpacity} from 'react-native';
 import Colors from './constants/Colors';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {SafeAreaView} from 'react-native-safe-area-context';
 // import firebase from 'react-native-firebase';
 import AsyncStorage from '@react-native-community/async-storage';
 import EventEmitter from '../node_modules/react-native/Libraries/vendor/emitter/EventEmitter';
@@ -18,9 +20,9 @@ import store from './store';
 
 const CustomFallback = (props) => (
   <SafeAreaView>
-    <ScrollView style={{ paddingHorizontal: 20, marginVertical: 20 }}>
-      <Text style={{ fontSize: 42 }}>Oops!</Text>
-      <Text style={{ fontSize: 32, fontWeight: 'bold', marginBottom: 10 }}>
+    <ScrollView style={{paddingHorizontal: 20, marginVertical: 20}}>
+      <Text style={{fontSize: 42}}>Oops!</Text>
+      <Text style={{fontSize: 32, fontWeight: 'bold', marginBottom: 10}}>
         There's an error
       </Text>
       <Text>{props.error.toString()}</Text>
@@ -31,7 +33,7 @@ const CustomFallback = (props) => (
           padding: 8,
           marginTop: 10,
         }}>
-        <Text style={{ color: 'white', fontSize: 16, textAlign: 'center' }}>
+        <Text style={{color: 'white', fontSize: 16, textAlign: 'center'}}>
           Try again!
         </Text>
       </TouchableOpacity>
@@ -108,12 +110,12 @@ export default class Root extends React.Component {
   };
 
   showAlert(remoteMessage) {
-    const { title, body } = remoteMessage.notification;
+    const {title, body} = remoteMessage.notification;
     Alert.alert(
       title,
       body,
-      [{ text: 'OK', onPress: () => console.log('OK Pressed') }],
-      { cancelable: false },
+      [{text: 'OK', onPress: () => console.log('OK Pressed')}],
+      {cancelable: false},
     );
   }
 

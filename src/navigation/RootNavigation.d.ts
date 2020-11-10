@@ -5,4 +5,4 @@ export function getParams(): any;
 export function setVisibleFooter(footer: any): void;
 export function getVisibleFooter(): any;
 export const navigationRef: React.RefObject<any>;
-import * as React from "react";
+import * as React from 'react';

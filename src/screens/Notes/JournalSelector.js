@@ -24,8 +24,8 @@ export default class JournalSelector extends React.Component {
 
   render() {
     const {selected, isOpened, allTags, onSelect, from} = this.props;
-    let categories = {};
-    let rows = [];
+    const categories = {};
+    const rows = [];
     let cols = [];
 
     allTags?.forEach((tag, idx) => {
@@ -43,7 +43,7 @@ export default class JournalSelector extends React.Component {
     Object.keys(categories).forEach((cat, idx) => {
       cols = [];
       categories[cat].forEach((r, _idx) => {
-        let tags = r.tag;
+        const tags = r.tag;
         cols.push(
           <View
             key={`tags-modal-cat-${_idx}`}

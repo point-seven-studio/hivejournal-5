@@ -130,7 +130,7 @@ class Locker extends React.Component {
       return;
     }
 
-    let data = JSON.parse(JSON.stringify(this.props.passcode));
+    const data = JSON.parse(JSON.stringify(this.props.passcode));
     data.locked = v;
     this.props.setSettings({type: 'PASSCODE', value: data});
 

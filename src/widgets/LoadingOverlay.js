@@ -4,7 +4,7 @@ import GifLoader from './GifLoader';
 import Colors from '../constants/Colors';
 
 // eslint-disable-next-line no-undef
-export default (LoadingOverlay = props => {
+export default LoadingOverlay = (props) => {
   const {loading, message, containerStyle} = props;
 
   return loading ? (
@@ -13,7 +13,7 @@ export default (LoadingOverlay = props => {
       {message && <Text style={styles.message}>{message}</Text>}
     </View>
   ) : null;
-});
+};
 
 const styles = StyleSheet.create({
   loading: {

@@ -148,9 +148,9 @@ export default class ToDoReader extends React.Component {
   };
 
   _setupLists = (props) => {
-    let starredItems = [];
-    let notStarredItems = [];
-    let slides = [...props.todoNotes];
+    const starredItems = [];
+    const notStarredItems = [];
+    const slides = [...props.todoNotes];
     if (slides.length === 0) {
       return [[], []];
     }
@@ -159,7 +159,7 @@ export default class ToDoReader extends React.Component {
     if (typeof tags[2].sort !== 'undefined') {
       if (tags[2].sort.sortedStarred.length > 0) {
         tags[2].sort.sortedStarred.map((id, index) => {
-          let found = slides.find((n) => n._id === id);
+          const found = slides.find((n) => n._id === id);
           if (found) {
             found.sort = index;
           }
@@ -167,7 +167,7 @@ export default class ToDoReader extends React.Component {
       }
       if (tags[2].sort.sortedUnStarred.length > 0) {
         tags[2].sort.sortedUnStarred.map((id, index) => {
-          let found = slides.find((n) => n._id === id);
+          const found = slides.find((n) => n._id === id);
           if (found) {
             found.sort = index;
           }
@@ -253,7 +253,7 @@ export default class ToDoReader extends React.Component {
     this.setState({
       reload: !this.state.reload,
     });
-    let param = this._getParam(item.note);
+    const param = this._getParam(item.note);
     param.starred = value;
     this.props.updateNoteParam({
       note_id: item._id,
@@ -275,7 +275,7 @@ export default class ToDoReader extends React.Component {
       reload: !this.state.reload,
     });
 
-    let param = this._getParam(item.note);
+    const param = this._getParam(item.note);
     param.completed = slides[index].note.completed;
     this.props.updateNoteParam({
       note_id: item._id,
@@ -471,7 +471,7 @@ export default class ToDoReader extends React.Component {
     // });
 
     const {tags} = this.props;
-    let data = JSON.parse(JSON.stringify(tags));
+    const data = JSON.parse(JSON.stringify(tags));
     data[2].sort = {
       sortedStarred,
       sortedUnStarred,

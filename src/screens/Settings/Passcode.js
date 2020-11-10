@@ -57,7 +57,7 @@ class Postcode extends React.Component {
 
   _setValue = (field, value) => {
     const {passcode} = this.props;
-    let data = JSON.parse(JSON.stringify(passcode));
+    const data = JSON.parse(JSON.stringify(passcode));
     data[field] = value;
     this.props.setSettings({type: 'PASSCODE', value: data});
   };

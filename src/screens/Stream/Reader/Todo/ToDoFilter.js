@@ -54,8 +54,8 @@ export default class ToDoFilter extends React.Component {
   };
 
   onSelectTag = (tag) => {
-    let tags = [...this.state.selectedTags];
-    let index = tags.indexOf(tag);
+    const tags = [...this.state.selectedTags];
+    const index = tags.indexOf(tag);
     console.log(index);
     if (index >= 0) {
       tags.splice(index, 1);

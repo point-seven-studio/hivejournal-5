@@ -22,10 +22,10 @@ import {styles, selectStyle, selectTextInputStyle} from './_styles';
 import Utils from '../../utils';
 import * as RootNavigation from '../../navigation/RootNavigation';
 
-let SELECT_HOPE_LABELS = [];
-let SELECT_ENERGY_LABELS = [];
-let SELECT_DESCRIPTION_PACKS = [];
-let SELECT_CLOUDS_MULTIPLIER = [];
+const SELECT_HOPE_LABELS = [];
+const SELECT_ENERGY_LABELS = [];
+const SELECT_DESCRIPTION_PACKS = [];
+const SELECT_CLOUDS_MULTIPLIER = [];
 for (let i = 1; i <= 10; i++) {
   SELECT_CLOUDS_MULTIPLIER.push({label: i.toString(), value: i});
 }
@@ -128,7 +128,7 @@ class FlowJourney extends React.Component {
   initRealOverrides = () => {
     // use real values
     AsyncStorage.getItem('LAST_FLOW_ENTRY_SAVED', (_err, lastSavedTime) => {
-      let flowJourney = JSON.parse(JSON.stringify(this.props.flowJourney));
+      const flowJourney = JSON.parse(JSON.stringify(this.props.flowJourney));
       flowJourney.timeSinceLastFlowEntry = lastSavedTime ? lastSavedTime : null;
       flowJourney.cloudsMultiplier = 1;
       flowJourney.cloudsStartAfterHours =
@@ -142,7 +142,7 @@ class FlowJourney extends React.Component {
   _setValue = (field, value) => {
     const {flowJourney} = this.props;
     this.saveLastOverrides();
-    let data = JSON.parse(JSON.stringify(flowJourney));
+    const data = JSON.parse(JSON.stringify(flowJourney));
     data[field] = value;
 
     if (field === 'enabled' && value === true) {
@@ -178,7 +178,7 @@ class FlowJourney extends React.Component {
     const {flowJourney, location, flowLabels, flowDescriptionPack} = this.props;
     const {isAdmin, isOpenedInfo} = this.state;
 
-    let overridesEnabled = isAdmin && flowJourney.override;
+    const overridesEnabled = isAdmin && flowJourney.override;
 
     return (
       <ScrollView style={{flex: 1}}>

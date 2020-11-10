@@ -8,7 +8,7 @@ import DevNoteDetails from '../../widgets/DevNoteDetails';
 export default class StreamIcon extends React.Component {
   render() {
     const {toneEnabled, tonePack, item, index} = this.props;
-    let rows = [];
+    const rows = [];
 
     if (item.note.failed === true) {
       rows.push(
@@ -38,7 +38,7 @@ export default class StreamIcon extends React.Component {
         item.note.ibm_tone &&
         item.note.ibm_tone.document_tone
       ) {
-        let tones = item.note.ibm_tone.document_tone.tones;
+        const tones = item.note.ibm_tone.document_tone.tones;
         if (tones.length > 0) {
           if (tones.filter((e) => e.tone_id === 'joy').length > 0) {
             if (
@@ -89,7 +89,7 @@ export default class StreamIcon extends React.Component {
         item.note.ibm_tone &&
         item.note.ibm_tone.document_tone
       ) {
-        let tones = item.note.ibm_tone.document_tone.tones;
+        const tones = item.note.ibm_tone.document_tone.tones;
         if (tones.length > 0) {
           if (tones.filter((e) => e.tone_id === 'joy').length > 0) {
             // if contains joy
@@ -103,9 +103,9 @@ export default class StreamIcon extends React.Component {
             );
 
             if (tones.length > 1) {
-              let stack = [];
+              const stack = [];
               let updated = tones.slice(0);
-              let joy = [];
+              const joy = [];
               updated.forEach((tone, i) => {
                 if (tone.tone_id === 'joy') {
                   joy.push(JSON.parse(JSON.stringify(tone)));
@@ -115,8 +115,8 @@ export default class StreamIcon extends React.Component {
 
               updated = joy.concat(updated).slice(0);
               for (let ii = updated.length - 1; ii >= 0; ii--) {
-                let initR = (140 - 20 * (updated.length - 1) - 50) / 2;
-                let tone = updated[ii];
+                const initR = (140 - 20 * (updated.length - 1) - 50) / 2;
+                const tone = updated[ii];
                 stack.push(
                   <Image
                     key={`tone-${index}-${ii}`}
@@ -137,7 +137,7 @@ export default class StreamIcon extends React.Component {
               return b.score - a.score;
             });
 
-            let tone_id = tones[0].tone_id;
+            const tone_id = tones[0].tone_id;
             rows.push(
               <Image
                 key={`bottle-${tones[0].tone_id}-${index}`}

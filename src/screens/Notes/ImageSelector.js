@@ -10,7 +10,7 @@ export default class ImageSelector extends React.Component {
   handleSelect = (index) => {
     const {tag, isModal} = this.props;
     if (isModal === true) {
-      let value =
+      const value =
         tag && typeof tag.background !== 'undefined' ? tag.background : [];
       const found = value.indexOf(index);
       if (found >= 0) {
@@ -27,9 +27,9 @@ export default class ImageSelector extends React.Component {
 
   render() {
     const {tag, value, isModal, vertical} = this.props;
-    let values =
+    const values =
       tag && typeof tag.background !== 'undefined' ? tag.background : [];
-    let rows = [];
+    const rows = [];
     let cols = [];
 
     const blackCol =

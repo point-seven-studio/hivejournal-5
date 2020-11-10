@@ -48,7 +48,7 @@ export default class MoonCloud extends React.Component {
     let idealWakeTime = '06:00';
 
     let idealBedTime = Utils.getIdealBedTime(idealWakeTime, idealSleepAmount);
-    let selectedNote = note.note;
+    const selectedNote = note.note;
 
     if (typeof selectedNote.ideal_sleep_amount !== 'undefined') {
       idealSleepAmount = selectedNote.ideal_sleep_amount;
@@ -56,22 +56,25 @@ export default class MoonCloud extends React.Component {
       idealBedTime = selectedNote.ideal_bed_time;
     }
 
-    let unit = MOON_SIZE / idealSleepAmount;
-    let oneDayAgo = moment(selectedNote.creation_timestamp).subtract(1, 'days');
-    let moonPhase = Utils.getMoonPhase(
+    const unit = MOON_SIZE / idealSleepAmount;
+    const oneDayAgo = moment(selectedNote.creation_timestamp).subtract(
+      1,
+      'days',
+    );
+    const moonPhase = Utils.getMoonPhase(
       parseInt(oneDayAgo.format('YYYY'), 10),
       parseInt(oneDayAgo.format('M'), 10),
       parseInt(oneDayAgo.format('D'), 10),
     );
 
-    let lCouldRight =
+    const lCouldRight =
       Utils.getDiffHours(idealBedTime, selectedNote.bed_time) * unit;
-    let rCloudLeft =
+    const rCloudLeft =
       Utils.getDiffHours(idealWakeTime, selectedNote.wake_time) * unit;
-    let lCloudTop = Utils.getRandomInt(0, MOON_SIZE / 2);
-    let rCloudTop = Utils.getRandomInt(0, MOON_SIZE / 2);
+    const lCloudTop = Utils.getRandomInt(0, MOON_SIZE / 2);
+    const rCloudTop = Utils.getRandomInt(0, MOON_SIZE / 2);
 
-    let howSleep = Utils.decrypt(selectedNote.note_orig).replace(
+    const howSleep = Utils.decrypt(selectedNote.note_orig).replace(
       'Last night I slept ',
       '',
     );
@@ -208,7 +211,7 @@ export default class MoonCloud extends React.Component {
               style={[
                 {top: Utils.nativeBaseDoesHeaderCorrectlyAlready() ? -45 : 0},
                 styles.otherNoteModal,
-                isOther === true && {width: WIDTH, left: (WIDTH / 2) * -1 + 55}
+                isOther === true && {width: WIDTH, left: (WIDTH / 2) * -1 + 55},
               ]}
             />
           )}

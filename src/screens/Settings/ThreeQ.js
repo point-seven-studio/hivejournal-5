@@ -15,7 +15,7 @@ import CustomSelector from '../../widgets/CustomSelector';
 import {styles, selectStyle, selectTextInputStyle} from './_styles';
 import Utils from '../../utils';
 
-let SELECT_CLOUDS_MULTIPLIER = [];
+const SELECT_CLOUDS_MULTIPLIER = [];
 for (let i = 1; i < 15; i++) {
   SELECT_CLOUDS_MULTIPLIER.push({label: i.toString(), value: i});
 }
@@ -52,7 +52,7 @@ class ThreeQ extends React.Component {
 
   onToggle3QOverrides = (value) => {
     if (value === true) {
-      let saved = moment().tz(this.props.location).subtract(1, 'days').set({
+      const saved = moment().tz(this.props.location).subtract(1, 'days').set({
         hour: 22,
         minute: 0,
         second: 0,

@@ -49,9 +49,9 @@ class Personality extends React.Component {
   }
 
   toggleCheckBox = (index) => {
-    let data =
+    const data =
       ProfileSelectors.type[0].mbti.source[0].categories[0].profileTypes[index];
-    let found = this._findSaved(data.mainTypeShortName);
+    const found = this._findSaved(data.mainTypeShortName);
     data.subType = found ? found.subType : '';
 
     this.setState({
@@ -61,7 +61,7 @@ class Personality extends React.Component {
   };
 
   onChangeValue = (type, value) => {
-    let selectedData = JSON.parse(JSON.stringify(this.state.selectedData));
+    const selectedData = JSON.parse(JSON.stringify(this.state.selectedData));
     selectedData[type] = value;
     this.setState({selectedData});
   };
@@ -75,7 +75,7 @@ class Personality extends React.Component {
   };
 
   onToggleChecked = (index) => {
-    let state = {...this.state};
+    const state = {...this.state};
     state[`isChecked${index}`] = !state[`isChecked${index}`];
     this.setState(state);
   };
@@ -84,7 +84,7 @@ class Personality extends React.Component {
     const {selectedData} = this.state;
     const profiles = {...this.props.profiles};
 
-    let found = this._findSaved(selectedData.mainTypeShortName);
+    const found = this._findSaved(selectedData.mainTypeShortName);
     if (found) {
       profiles.type[0].mbti.map((item) => {
         if (item.mainType === selectedData.mainTypeShortName) {
@@ -137,7 +137,7 @@ class Personality extends React.Component {
       <SafeAreaView style={{flex: 1}}>
         <ScrollView style={{flex: 1}}>
           {profileTypes.map((type, index) => {
-            let SELECT_SUBTYPES = [{label: 'None', value: ''}];
+            const SELECT_SUBTYPES = [{label: 'None', value: ''}];
             const disabled = index !== selectedIndex;
             type.subTypes.forEach((item) => {
               SELECT_SUBTYPES.push({
