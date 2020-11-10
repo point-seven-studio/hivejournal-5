@@ -30,6 +30,7 @@
     "@react-navigation/stack": "^5.7.0",
     "@sideway/address": "^4.1.0",
     "axios": "^0.19.2",
+    "core-js": "^3.7.0",
     "crypto-js": "3.1.9-1",
     "graceful-fs": "^4.2.4",
     "install": "^0.13.0",
@@ -41,7 +42,7 @@
     "prop-types": "^15.7.2",
     "react": "16.13.1",
     "react-devtools": "^4.8.2",
-    "react-native": "^0.21.0",
+    "react-native": "^0.63.3",
     "react-native-app-intro-slider": "^4.0.4",
     "react-native-audio": "^4.3.0",
     "react-native-auth0": "^2.5.0",
@@ -100,7 +101,8 @@
     "redux-logger": "^3.0.6",
     "redux-promise-middleware": "^6.1.2",
     "redux-thunk": "^2.3.0",
-    "suncalc": "^1.8.0"
+    "suncalc": "^1.8.0",
+    "typescript-eslint": "^0.0.1-alpha.0"
   },
   "devDependencies": {
     "@babel/core": "^7.8.4",
@@ -119,6 +121,7 @@
     "eslint-plugin-import": "^2.22.1",
     "eslint-plugin-node": "^11.1.0",
     "eslint-plugin-promise": "^4.2.1",
+    "eslint-plugin-react": "^7.19.0",
     "eslint-plugin-standard": "^4.0.2",
     "jest": "^25.1.0",
     "metro-react-native-babel-preset": "^0.59.0",
