@@ -40,7 +40,7 @@ export default class TermsModal extends React.Component {
           <View style={styles.termsTextRow}>
             <Text>-- </Text>
             <Text>
-              but can still receive and process incoming SMS (user --> system),
+              but can still receive and process incoming SMS (user to system),
             </Text>
           </View>
           <View style={styles.termsTextRow}>
