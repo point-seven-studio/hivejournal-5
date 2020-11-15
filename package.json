@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "clean": "react-native-clean-project",
+    "clean": "react-native-clean-project;cd ios;pod install;cd ..;echo 'Finished Cleaning with Pod Install';",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "start": "react-native start",
