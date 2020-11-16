@@ -143,7 +143,7 @@ class StreamScreen extends React.Component {
       const {note} = this.state;
       this.setState({
         editMode: data.mode,
-        background: note && note.note ? note.note.background_image : -1,
+        background: note?.note ? note.note.background_image : -1,
       });
       if (data && data.mode === true) {
         this.updateNewTags();
