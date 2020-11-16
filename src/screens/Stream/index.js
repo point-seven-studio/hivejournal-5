@@ -809,7 +809,7 @@ class StreamScreen extends React.Component {
 
               <LoadingOverlay loading={loading} />
 
-              <View style={{flex: 1, zIndex: 9999}}>
+              <View style={{flex: 1, zIndex: 9997}}>
                 {!isOpenedThreeQ && !isOpenedResetUp && selectedNote && (
                   <NoteModal
                     ref={(ref) => (this.noteModalRef = ref)}
@@ -933,7 +933,7 @@ class StreamScreen extends React.Component {
                 onPickColor={this.onPickColor}
               />
               {isVisibleFooter && note && editMode && (
-                <View style={{zIndex: 999999}}>
+                <View style={{zIndex: 9997}}>
                   <FooterTags
                     fontSize={fontSize}
                     selectedIndex={this._getTagIndex()}
@@ -956,7 +956,7 @@ class StreamScreen extends React.Component {
           <View
             style={{
               position: 'absolute',
-              zIndex: 9999,
+              zIndex: 9997,
               width: '100%',
               height: '100%',
             }}>
