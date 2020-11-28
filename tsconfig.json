@@ -7,11 +7,13 @@
     "emitDecoratorMetadata": true,
     "isolatedModules": true,
     "jsx": "react",
-    "lib": ["es6"],
+    "lib": [
+      "es6"
+    ],
     "module": "commonjs",
     "moduleResolution": "node",
     "noEmit": false,
-    "strict": true,
+    "strict": false,
     "target": "es2018",
     "noImplicitAny": false,
     "sourceMap": true,
