@@ -320,9 +320,9 @@ PODS:
     - React
   - react-native-image-picker (2.3.4):
     - React-Core
-  - react-native-netinfo (5.9.7):
+  - react-native-netinfo (5.9.9):
     - React-Core
-  - react-native-safe-area-context (3.1.8):
+  - react-native-safe-area-context (3.1.9):
     - React-Core
   - react-native-version-number (0.3.6):
     - React
@@ -401,14 +401,14 @@ PODS:
     - React-Core
   - RNCMaskedView (0.1.10):
     - React
-  - RNDateTimePicker (3.0.4):
+  - RNDateTimePicker (3.0.6):
     - React-Core
   - RNDeviceInfo (5.6.5):
     - React
   - RNFBApp (8.4.7):
     - Firebase/CoreOnly (~> 6.34.0)
     - React-Core
-  - RNFBCrashlytics (8.5.0):
+  - RNFBCrashlytics (8.5.2):
     - Firebase/Crashlytics (~> 6.34.0)
     - React-Core
     - RNFBApp
@@ -416,25 +416,25 @@ PODS:
     - Firebase/Messaging (~> 6.34.0)
     - React-Core
     - RNFBApp
-  - RNFBStorage (7.4.12):
+  - RNFBStorage (7.4.14):
     - Firebase/Storage (~> 6.34.0)
     - React-Core
     - RNFBApp
-  - RNGestureHandler (1.8.0):
-    - React
+  - RNGestureHandler (1.9.0):
+    - React-Core
   - RNKeychain (6.2.0):
     - React
   - RNLocalize (1.4.3):
     - React-Core
   - RNRate (1.2.4):
     - React
-  - RNReanimated (1.13.1):
+  - RNReanimated (1.7.0):
     - React
-  - RNScreens (2.14.0):
+  - RNScreens (2.15.0):
     - React-Core
   - RNShare (3.8.5):
     - React-Core
-  - RNSiriShortcuts (1.9.2):
+  - RNSiriShortcuts (1.9.3):
     - React
   - RNSound (0.11.0):
     - React
@@ -731,8 +731,8 @@ SPEC CHECKSUMS:
   React-jsinspector: 8e68ffbfe23880d3ee9bafa8be2777f60b25cbe2
   react-native-google-analytics-bridge: fac6becc9475cae635bff51382be089ea97bddda
   react-native-image-picker: c6d75c4ab2cf46f9289f341242b219cb3c1180d3
-  react-native-netinfo: 250dc0ca126512f618a8a2ca6a936577e1f66586
-  react-native-safe-area-context: 79fea126c6830c85f65947c223a5e3058a666937
+  react-native-netinfo: 0212ce8604e88edf686f1481b925b17a42a52449
+  react-native-safe-area-context: b6e0e284002381d2ff29fa4fff42b4d8282e3c94
   react-native-version-number: b415bbec6a13f2df62bf978e85bc0d699462f37f
   react-native-video: eee541262ada11bc7ffe8ec5508e6a877937c462
   React-RCTActionSheet: 53ea72699698b0b47a6421cb1c8b4ab215a774aa
@@ -750,20 +750,20 @@ SPEC CHECKSUMS:
   RNAudio: cae2991f2dccb75163f260b60da8051717b959fa
   RNCAsyncStorage: b03032fdbdb725bea0bd9e5ec5a7272865ae7398
   RNCMaskedView: 5a8ec07677aa885546a0d98da336457e2bea557f
-  RNDateTimePicker: 3d1931e387248cb8f1d1d33740d4a1a82dfe622a
+  RNDateTimePicker: 120f8d08b19dd50c0308d30a07c1982e4618e9ad
   RNDeviceInfo: c5f8f3a456adcbba405ace475254b08febc4c095
   RNFBApp: 804b98033f45c3a3e35b56de8c894f85ef5e4388
-  RNFBCrashlytics: f7370237cc954f15dc8b1483b1b632bc1d4f40f7
+  RNFBCrashlytics: 501d01e5dd0cd6affedba60762b9b8d7d579cea8
   RNFBMessaging: 9287cbf850ed3524c9f915f5b3daaf1cfaabbf06
-  RNFBStorage: f8b1d174b4c0a1cbcaa8a1c3881abeac2a14bf31
-  RNGestureHandler: 7a5833d0f788dbd107fbb913e09aa0c1ff333c39
+  RNFBStorage: 7423ed0e1973aadf255780f7f6624d32c81c2377
+  RNGestureHandler: 9b7e605a741412e20e13c512738a31bd1611759b
   RNKeychain: b8e0711b959a19c5b057d1e970d3c83d159b6da5
   RNLocalize: 7c7aeda16c01db7a0918981c14875c0a53be9b79
   RNRate: 15b861025a7821730761fce7f44561ce7e0b2de0
-  RNReanimated: dd8c286ab5dd4ba36d3a7fef8bff7e08711b5476
-  RNScreens: 2e278a90eb15092ed261d4f2271e3fc9b60d08d4
+  RNReanimated: 031fe8d9ea93c2bd689a40f05320ef9d96f74d7f
+  RNScreens: 2ad555d4d9fa10b91bb765ca07fe9b29d59573f0
   RNShare: 7e22ba3bf66294ff7c122a1f2da8a8ec642091a0
-  RNSiriShortcuts: 74f828938f424d5a276c647114c25b18bf0e79a9
+  RNSiriShortcuts: 268a276c39600ac54c624360e7ee44c837a7ff37
   RNSound: da030221e6ac7e8290c6b43f2b5f2133a8e225b0
   RNStaticSafeAreaInsets: 6103cf09647fa427186d30f67b0f5163c1ae8252
   RNSVG: ce9d996113475209013317e48b05c21ee988d42e

@@ -3,5 +3,13 @@
         {
             "path": "."
         }
-    ]
+    ],
+    "settings": {
+        "cSpell.words": [
+            "flatlist",
+            "haskkor",
+            "okgrow",
+            "suncalc"
+        ]
+    }
 }
