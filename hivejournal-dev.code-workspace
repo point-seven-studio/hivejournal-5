@@ -6,7 +6,11 @@
     ],
     "settings": {
         "cSpell.words": [
-            "Exts"
+            "Exts",
+            "flatlist",
+            "haskkor",
+            "okgrow",
+            "suncalc"
         ]
     }
 }

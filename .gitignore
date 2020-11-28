@@ -2,6 +2,7 @@
 .DS_Store
 
 # Xcode
+artifacts/
 build/
 *.pbxuser
 !default.pbxuser

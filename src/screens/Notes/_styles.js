@@ -189,7 +189,7 @@ export default StyleSheet.create({
     alignSelf: 'flex-end',
   },
   footerWrapper: {
-    zIndex: 99999,
+    zIndex: 9997,
     position: 'absolute',
     bottom: 0,
     width: '100%',

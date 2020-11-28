@@ -450,6 +450,9 @@ export default class Front extends React.Component {
                     padding: 0,
                     borderColor: 'white',
                     paddingHorizontal: 10,
+                    // TODO: Remove this annotation. This code section applies to viewing a single saved note.
+                    // paddingLeft: 20,
+                    // width: '100%',
                   }}>
                   <TextInput
                     ref={(ref) => {
@@ -461,7 +464,10 @@ export default class Front extends React.Component {
                       fontFamily: selectedFont,
                       fontSize: selectedFontSize,
                       color: selectedColor,
-                      height: '100%',
+                      // TODO: Remove this annotation. This code section applies to editing a single saved note.
+                      // height: '95%',
+                      // width: '100%',
+                      // marginLeft: 50,
                     }}
                     onChangeText={(v) => {
                       this.setState({inputNoteText: v});
@@ -472,7 +478,11 @@ export default class Front extends React.Component {
               {(isEditMode === false || isClickedEllipses === true) && (
                 <ScrollView
                   style={[
-                    {flex: 1, paddingHorizontal: 10, paddingTop: 5},
+                    {
+                      flex: 1,
+                      paddingHorizontal: 10,
+                      paddingTop: 5,
+                    },
                     isClickedEllipses === true && {opacity: 0.3},
                   ]}>
                   <View>

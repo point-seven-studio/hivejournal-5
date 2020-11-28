@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0, 0, 0, 0.8)',
     width: Dimensions.get('window').width,
     height: Dimensions.get('window').height,
-    zIndex: 99999,
+    zIndex: 9999,
   },
   message: {
     color: Colors.scheme.blue,

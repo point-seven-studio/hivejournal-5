@@ -169,7 +169,7 @@ export default class FooterTrigger extends React.Component {
         {!isTodoFocus && screen !== 'settings' && (
           <View
             style={{
-              zIndex: 9999,
+              zIndex: 9997,
               backfaceVisibility: 'hidden',
               flexDirection: 'row',
               alignItems: 'center',
@@ -355,7 +355,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     width: '100%',
-    zIndex: 9999,
+    zIndex: 9997,
   },
   footerToggleBtn: {
     width: 40,
