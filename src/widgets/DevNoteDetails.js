@@ -16,7 +16,7 @@ export default class DevNoteDetails extends React.Component {
           marginVertical: 50,
           backgroundColor: '#ffffff',
           position: 'absolute',
-          zIndex: 9998,
+          zIndex: 998,
           minWidth: 60,
           maxWidth: 70,
           paddingLeft: 4,

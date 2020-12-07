@@ -189,14 +189,14 @@ export default StyleSheet.create({
     alignSelf: 'flex-end',
   },
   footerWrapper: {
-    zIndex: 9997,
+    zIndex: 997,
     position: 'absolute',
     bottom: 0,
     width: '100%',
   },
   footerPadding: {
     height: 50,
-    zIndex: 0,
+    zIndex: 1,
   },
   audioSaved: {
     flexDirection: 'row',

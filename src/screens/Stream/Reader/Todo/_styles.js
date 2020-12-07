@@ -75,7 +75,7 @@ export default StyleSheet.create({
     height: 30,
     alignItems: 'flex-start',
     justifyContent: 'flex-start',
-    zIndex: 9997,
+    zIndex: 997,
   },
   circleButtonLater: {
     position: 'absolute',
@@ -187,7 +187,7 @@ export default StyleSheet.create({
   },
   filterWrapper: {
     position: 'absolute',
-    zIndex: 9997,
+    zIndex: 997,
     height: Utils.getClientHeight() - 80,
     width: 170,
     marginTop: 40,

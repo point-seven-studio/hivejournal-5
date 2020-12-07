@@ -15,6 +15,6 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
     opacity: 1,
     tintColor: 'rgba(255,255,255,0.4)',
-    zIndex: 9998,
+    zIndex: 998,
   },
 });
