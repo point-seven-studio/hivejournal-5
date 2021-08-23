@@ -42,7 +42,7 @@
     "react-native": "^0.63.3",
     "react-native-app-intro-slider": "^4.0.4",
     "react-native-audio": "^4.3.0",
-    "react-native-auth0": "^2.5.0",
+    "react-native-auth0": "^2.9.0",
     "react-native-clean-project": "^3.4.0",
     "react-native-custom-picker": "^0.4.0",
     "react-native-datepicker": "^1.7.2",
