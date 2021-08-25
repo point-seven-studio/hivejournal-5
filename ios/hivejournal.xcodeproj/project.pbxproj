@@ -598,6 +598,7 @@
 				00E356EB1AD99517003FC87E /* Frameworks */,
 				00E356EC1AD99517003FC87E /* Resources */,
 				0739E5093E0FCA0ACF1778CF /* [CP] Copy Pods Resources */,
+				6FC76F92CFA4C1A0997642AA /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -623,6 +624,7 @@
 				D7995AC524BC9A5400F20BE9 /* Embed App Extensions */,
 				0D42803E1D178E6812C333CE /* [CP-User] [RNFB] Core Configuration */,
 				3FC025EB8573B50BD69F0152 /* [CP-User] [RNFB] Crashlytics Configuration */,
+				5D8BC796D324B654898E3170 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -715,7 +717,7 @@
 			isa = PBXProject;
 			attributes = {
 				LastSwiftUpdateCheck = 1140;
-				LastUpgradeCheck = 1210;
+				LastUpgradeCheck = 1220;
 				TargetAttributes = {
 					00E356ED1AD99517003FC87E = {
 						CreatedOnToolsVersion = 6.2;
@@ -1010,6 +1012,42 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-hivejournal/Pods-hivejournal-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		5D8BC796D324B654898E3170 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-hivejournal/Pods-hivejournal-frameworks.sh",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/OpenSSL/OpenSSL.framework/OpenSSL",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/OpenSSL.framework",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-hivejournal/Pods-hivejournal-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		6FC76F92CFA4C1A0997642AA /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-hivejournal-hivejournalTests/Pods-hivejournal-hivejournalTests-frameworks.sh",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/OpenSSL/OpenSSL.framework/OpenSSL",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/OpenSSL.framework",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-hivejournal-hivejournalTests/Pods-hivejournal-hivejournalTests-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		92943BB0D58C0C92E7A71244 /* [CP] Check Pods Manifest.lock */ = {
@@ -1308,7 +1346,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.41039;
+				MARKETING_VERSION = 1.41044;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -1341,7 +1379,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.41039;
+				MARKETING_VERSION = 1.41044;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",

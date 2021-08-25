@@ -181,7 +181,7 @@ export default StyleSheet.create({
     // backgroundColor: '#00000090',
     alignItems: 'center',
     justifyContent: 'center',
-    zIndex: 9998,
+    zIndex: 999,
   },
   restUpRow: {
     marginTop: 10,
@@ -287,7 +287,7 @@ export default StyleSheet.create({
     position: 'absolute',
     height: '100%',
     resizeMode: 'stretch',
-    zIndex: 9999,
+    zIndex: 997,
   },
   otherNoteModal: {
     position: 'absolute',

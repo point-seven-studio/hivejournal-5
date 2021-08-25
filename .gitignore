@@ -2,6 +2,7 @@
 .DS_Store
 
 # Xcode
+artifacts/
 build/
 *.pbxuser
 !default.pbxuser
@@ -53,3 +54,4 @@ buck-out/
 
 # CocoaPods
 /ios/Pods/
+mobile

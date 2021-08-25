@@ -285,10 +285,12 @@ export default class Front extends React.Component {
   };
 
   onTryEdit = () => {
-    this.onToggleEdit();
-    setTimeout(() => {
-      this.noteTextInput.focus();
-    }, 50);
+    if (this.props.isOwn) {
+      this.onToggleEdit();
+      setTimeout(() => {
+        this.noteTextInput.focus();
+      }, 50);
+    }
   };
 
   onToggleFontModal = () => {
@@ -379,7 +381,7 @@ export default class Front extends React.Component {
             height: '100%',
             backgroundColor: 'black',
           }}>
-          <View
+          {/* <View
             style={{
               position: 'absolute',
               marginTop: 250,
@@ -390,7 +392,7 @@ export default class Front extends React.Component {
               note={item.note}
               consoleLogNote={true}
             />
-          </View>
+          </View> */}
           <ImageBackground
             style={{
               width: '100%',
@@ -450,6 +452,9 @@ export default class Front extends React.Component {
                     padding: 0,
                     borderColor: 'white',
                     paddingHorizontal: 10,
+                    // TODO: Remove this annotation. This code section applies to viewing a single saved note.
+                    // paddingLeft: 20,
+                    // width: '100%',
                   }}>
                   <TextInput
                     ref={(ref) => {
@@ -461,7 +466,10 @@ export default class Front extends React.Component {
                       fontFamily: selectedFont,
                       fontSize: selectedFontSize,
                       color: selectedColor,
-                      height: '100%',
+                      // TODO: Remove this annotation. This code section applies to editing a single saved note.
+                      // height: '95%',
+                      // width: '100%',
+                      // marginLeft: 50,
                     }}
                     onChangeText={(v) => {
                       this.setState({inputNoteText: v});
@@ -472,7 +480,11 @@ export default class Front extends React.Component {
               {(isEditMode === false || isClickedEllipses === true) && (
                 <ScrollView
                   style={[
-                    {flex: 1, paddingHorizontal: 10, paddingTop: 5},
+                    {
+                      flex: 1,
+                      paddingHorizontal: 10,
+                      paddingTop: 5,
+                    },
                     isClickedEllipses === true && {opacity: 0.3},
                   ]}>
                   <View>

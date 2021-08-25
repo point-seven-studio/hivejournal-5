@@ -233,7 +233,7 @@ export default class JournalCover extends React.Component {
                   translateX: this.animatedRightMargin,
                 },
               ],
-              zIndex: 9999,
+              zIndex: 997,
               marginTop: 20,
               paddingBottom: 40,
             },
@@ -262,7 +262,7 @@ export default class JournalCover extends React.Component {
             width: '100%',
             height: '100%',
             backgroundColor: 'rgba(0, 0, 0, .8)',
-            zIndex: 9999,
+            zIndex: 997,
           },
           this.props.style,
         ]}>

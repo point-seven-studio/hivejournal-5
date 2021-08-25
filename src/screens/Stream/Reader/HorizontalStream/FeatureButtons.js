@@ -299,7 +299,7 @@ export default class FeatureButtons extends React.Component {
                   iconRight
                   textStyle={[fStyles.saveOnEnterText, {marginRight: 10}]}
                   size={28}
-                  checked={generalPreferences.autoSaveEnabled}
+                  checked={generalPreferences?.autoSaveEnabled || false}
                   checkedColor="white"
                   uncheckedColor="white"
                   containerStyle={{

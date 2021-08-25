@@ -885,7 +885,7 @@ class NotesScreen extends React.Component {
          },
         );
      }, 1);
-   } else if (generalPreferences.autoSaveEnabled === true && code === 10) {
+   } else if (generalPreferences?.autoSaveEnabled && code === 10) {
       // Enter
       this.updateNewTags(this.onSaveNote);
    } else {
