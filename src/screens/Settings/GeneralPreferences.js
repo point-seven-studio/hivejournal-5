@@ -25,7 +25,7 @@ export default class GeneralPreferences extends React.Component {
           </View>
           <Switch
             value={generalPreferences.convertTagEnabled}
-            onValueChange={value => {
+            onValueChange={(value) => {
               this._setValue('convertTagEnabled', value);
             }}
           />
@@ -38,8 +38,8 @@ export default class GeneralPreferences extends React.Component {
             </Text>
           </View>
           <Switch
-            value={generalPreferences.autoSaveEnabled}
-            onValueChange={value => {
+            value={generalPreferences?.autoSaveEnabled}
+            onValueChange={(value) => {
               this._setValue('autoSaveEnabled', value);
             }}
           />
@@ -53,7 +53,7 @@ export default class GeneralPreferences extends React.Component {
           </View>
           <Switch
             value={generalPreferences.showBackgroundImg}
-            onValueChange={value => {
+            onValueChange={(value) => {
               this._setValue('showBackgroundImg', value);
             }}
           />

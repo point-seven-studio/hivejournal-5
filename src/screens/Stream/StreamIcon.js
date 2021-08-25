@@ -21,7 +21,7 @@ export default class StreamIcon extends React.Component {
       );
     }
 
-    rows.push(<DevNoteDetails note_id={item._id} note={item.note} />);
+    // rows.push(<DevNoteDetails note_id={item._id} note={item.note} />);
 
     if (item.note.type === '3Q') {
       let img = (

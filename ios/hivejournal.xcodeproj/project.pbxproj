@@ -1346,7 +1346,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.41042;
+				MARKETING_VERSION = 1.41043;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -1379,7 +1379,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.41042;
+				MARKETING_VERSION = 1.41043;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",

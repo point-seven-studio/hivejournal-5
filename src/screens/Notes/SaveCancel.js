@@ -77,7 +77,7 @@ class SaveCancel extends React.Component {
             alignItems: 'flex-end',
             justifyContent: 'flex-end',
           }}>
-          {generalPreferences.autoSaveEnabled === false && (
+          {generalPreferences?.autoSaveEnabled === false && (
             <TouchableOpacity
               style={[styles.actionBtn, styles.saveBtn]}
               onPress={this.props.onSave}>

@@ -285,10 +285,12 @@ export default class Front extends React.Component {
   };
 
   onTryEdit = () => {
-    this.onToggleEdit();
-    setTimeout(() => {
-      this.noteTextInput.focus();
-    }, 50);
+    if (this.props.isOwn) {
+      this.onToggleEdit();
+      setTimeout(() => {
+        this.noteTextInput.focus();
+      }, 50);
+    }
   };
 
   onToggleFontModal = () => {
@@ -379,7 +381,7 @@ export default class Front extends React.Component {
             height: '100%',
             backgroundColor: 'black',
           }}>
-          <View
+          {/* <View
             style={{
               position: 'absolute',
               marginTop: 250,
@@ -390,7 +392,7 @@ export default class Front extends React.Component {
               note={item.note}
               consoleLogNote={true}
             />
-          </View>
+          </View> */}
           <ImageBackground
             style={{
               width: '100%',
