@@ -44,7 +44,8 @@ export default class FooterTags extends React.Component {
       journalTags = journalTags.concat(newTags);
     }
 
-    journalTags.forEach((t, idx) => {
+    for (var idx = 0, len = journalTags.length; idx < len; idx++) {
+      let t = journalTags[idx];
       if (t.trim() !== '') {
         cols.push(
           <TouchableOpacity
@@ -66,7 +67,7 @@ export default class FooterTags extends React.Component {
           </TouchableOpacity>,
         );
       }
-    });
+    }
 
     if (isTodo === true) {
       return (
