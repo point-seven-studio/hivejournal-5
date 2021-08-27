@@ -24,14 +24,14 @@ export default class VerticalStream extends React.Component {
     super(props);
 
     this.verticalBackgrounds = [
-      require('../../../../assets/images/vertical_bg/24503958_m-overlay_white-text_mine_blue-other_black.jpg'),
-      require('../../../../assets/images/vertical_bg/47912739_m-overlay_white-text_mine_blue-other_black.jpg'),
+      // require('../../../../assets/images/vertical_bg/24503958_m-overlay_white-text_mine_blue-other_black.jpg'),
+      // require('../../../../assets/images/vertical_bg/47912739_m-overlay_white-text_mine_blue-other_black.jpg'),
       require('../../../../assets/images/vertical_bg/65798600_m-overlay_black-text_mine_blue-other_white.jpg'),
-      require('../../../../assets/images/vertical_bg/65798600_m-overlay_white-text_mine_blue-other_white.jpg'),
-      require('../../../../assets/images/vertical_bg/69583522_m-overlay_black-text_mine_blue-other_white.jpg'),
-      require('../../../../assets/images/vertical_bg/69583522_m-overlay_white-text_mine_blue-other_white.jpg'),
-      require('../../../../assets/images/vertical_bg/71708919_m-overlay_black-text_mine_blue-other_white.jpg'),
-      require('../../../../assets/images/vertical_bg/71708919_m-overlay_white-text_mine_blue-other_black.jpg'),
+      // require('../../../../assets/images/vertical_bg/65798600_m-overlay_white-text_mine_blue-other_white.jpg'),
+      // require('../../../../assets/images/vertical_bg/69583522_m-overlay_black-text_mine_blue-other_white.jpg'),
+      // require('../../../../assets/images/vertical_bg/69583522_m-overlay_white-text_mine_blue-other_white.jpg'),
+      // require('../../../../assets/images/vertical_bg/71708919_m-overlay_black-text_mine_blue-other_white.jpg'),
+      // require('../../../../assets/images/vertical_bg/71708919_m-overlay_white-text_mine_blue-other_black.jpg'),
     ];
 
     let index = Utils.getRandomInt(0, this.verticalBackgrounds.length - 1);
@@ -175,7 +175,7 @@ export default class VerticalStream extends React.Component {
                 renderItem={this._renderTextItem}
                 onEndReachedThreshold={0.05}
                 onEndReached={onEndReached}
-                onScrollToIndexFailed={error => {
+                onScrollToIndexFailed={(error) => {
                   console.log('******************', error, this.flatListRef);
                   if (
                     typeof this.flatListRef !== 'undefined' &&
