@@ -132,7 +132,8 @@ export default class TodoComposeModal extends React.Component {
     let updatedBody = body;
 
     if (curTags) {
-      curTags.forEach((t) => {
+      for (var i = 0, len = curTags.length; i < len; i++) {
+        let t = curTags[i];
         if (
           newTags.indexOf(t.substr(1)) === -1 &&
           tags[2].tags.indexOf(t.substr(1)) === -1
@@ -149,7 +150,7 @@ export default class TodoComposeModal extends React.Component {
           newTags: data,
           insertedTags: insertedTagsData,
         });
-      });
+      }
     }
   };
 

@@ -655,7 +655,8 @@ class StreamScreen extends React.Component {
     let updatedBody = body;
 
     if (curTags) {
-      curTags.forEach((t, i) => {
+      for (var i = 0, len = curTags.length; i < len; i++) {
+        let t = curTags[i];
         if (
           newTags.indexOf(t.substr(1)) === -1 &&
           tags[selectedTagIndex].tags.indexOf(t.substr(1)) === -1
@@ -663,10 +664,9 @@ class StreamScreen extends React.Component {
           data.push(t.substr(1));
           insertedTagsData.push(t.substr(1));
         }
-
         let from = t + ' ';
         updatedBody = updatedBody.replace(from, '');
-      });
+      }
       this.setState({
         // body: updatedBody,
         newTags: data,
