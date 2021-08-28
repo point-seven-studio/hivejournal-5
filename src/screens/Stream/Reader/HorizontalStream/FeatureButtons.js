@@ -265,6 +265,16 @@ export default class FeatureButtons extends React.Component {
             fStyles.wrapper,
             position === 'top' && {justifyContent: 'flex-end'},
           ]}>
+          {/* <TouchableOpacity
+            style={[styles.trashButton, {marginTop: 15}]}
+            onPress={this.onPressLock}>
+            <Text style={fStyles.saveOnEnterText}>PERMISSIONS</Text>
+            <Image
+              source={lockIcon}
+              style={[styles.trashIcon, fStyles.featureIcon]}
+            />
+          </TouchableOpacity> */}
+
           {position === 'top' && (
             <View style={{paddingBottom: 15}}>
               {item && (

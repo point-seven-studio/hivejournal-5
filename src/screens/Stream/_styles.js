@@ -270,7 +270,7 @@ export default StyleSheet.create({
     width: 24,
     height: 24,
     alignSelf: 'center',
-    resizeMode: 'contain',
+    // resizeMode: 'contain',
   },
   moonCloudModal: {
     flex: 1,

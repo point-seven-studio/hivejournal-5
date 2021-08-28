@@ -152,7 +152,7 @@ export default class OtherNotes extends React.Component {
       return null;
     }
 
-    // rows.push(<DevNoteDetails note_id={item._id} note={item.note} />);
+    rows.push(<DevNoteDetails note_id={item._id} note={item.note} />);
 
     let hexIconStyle = [styles.hexIcon, {width: size, height: size}];
     if (item.note.type === '3Q') {

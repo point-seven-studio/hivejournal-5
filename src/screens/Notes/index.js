@@ -60,6 +60,11 @@ const ellipsesIcon = require('../../../assets/icons/dots3.png');
 const closeIcon = require('../../../assets/icons/circle-plus.png');
 const soundFileIcon = require('../../../assets/icons/sound-file_icon.png');
 
+// const lockIcon = require('../../../assets/icons/lock_new.png');
+// const lockIcon = require('../../../assets/icons/lock_white.png');
+const lockIcon = require('../../../assets/icons/lock_locked_gray_v1.png');
+const lockUnlockedIcon = require('../../../assets/icons/lock_unlocked_white_v1.png');
+
 class NotesScreen extends React.Component {
   constructor(props) {
     super(props);
@@ -1176,6 +1181,123 @@ class NotesScreen extends React.Component {
     }
   };
 
+  // _setPermission = (item) => {
+  //   if (item) {
+  //     const {noteVisibility} = this.props;
+  //     let type = 'standard';
+  //     if (item.note.type) {
+  //       type = item.note.type;
+  //     }
+
+  //     this.setState({
+  //       canSee: item.note.permissions
+  //         ? item.note.permissions.see
+  //         : noteVisibility[type][0],
+  //       canRead: item.note.permissions
+  //         ? item.note.permissions.read
+  //         : noteVisibility[type][1],
+  //     });
+  //   } else {
+  //     const {permissions} = this.props;
+  //     this.setState({
+  //       canSee: permissions.see,
+  //       canRead: permissions.read,
+  //     });
+  //   }
+  // };
+
+  // _setPermission = (item) => {
+  // _setNotePrivate = (item) => {
+  _setNotePublic = () => {
+    // this.setState({
+    //   canSee: 'any',
+    //   canRead: 'any',
+    // });
+    // handleLock = () => {
+    // const {item, onSelectPermissions} = this.props;
+    // const {item} = this.props;
+
+    this.setState({
+      canSee: 'any',
+      canRead: 'any',
+      selectedPermissions: {
+        permissions: {
+          see: 'any',
+          read: 'any',
+        },
+      },
+    });
+
+    // this.setState(() => {
+    //   // this.props.setLoading(true);
+    //   this.props.updateNotePermissions({
+    //     data: item,
+    //     permissions: {
+    //       see: 'any',
+    //       read: 'any',
+    //     },
+    //     // cb: () => {
+    //     //   this.props.setLoading(false);
+    //     // },
+    //   });
+    // });
+    // this.setState({
+    //   canSee: 'any',
+    //   canRead: 'any',
+    // });
+    // };
+  };
+
+  _setNotePrivate = () => {
+    this.setState({
+      canSee: 'me',
+      canRead: 'me',
+      selectedPermissions: {
+        permissions: {
+          see: 'me',
+          read: 'me',
+        },
+      },
+    });
+
+    // this.setState({
+    //   canSee: 'any',
+    //   canRead: 'any',
+    // });
+    // handleLock = () => {
+    // const {item, onSelectPermissions} = this.props;
+    // const {item} = this.props;
+    // this.setState(() => {
+    //   // this.props.setLoading(true);
+    //   this.props.updateNotePermissions({
+    //     data: item,
+    //     permissions: {
+    //       see: 'me',
+    //       read: 'me',
+    //     },
+    //     // cb: () => {
+    //     //   this.props.setLoading(false);
+    //     // },
+    //   });
+    // });
+    // this.setState({
+    //   canSee: 'me',
+    //   canRead: 'me',
+    // });
+  };
+
+  onPressUnlockMe = () => {
+    // this._setPermission(this.props.item);
+    this._setNotePublic();
+    // this.onTogglePermissionModal();
+  };
+
+  onPressLockMe = () => {
+    // this._setPermission(this.props.item);
+    this._setNotePrivate();
+    // this.onTogglePermissionModal();
+  };
+
   _doLock = () => {
     const {passcode} = this.props;
     if (passcode.journalLocked !== true) {
@@ -1572,6 +1694,30 @@ class NotesScreen extends React.Component {
                     />
                   )}
 
+                  {/* *************   LOCK ICON ******************* */}
+                  <TouchableOpacity
+                    onPress={
+                      selectedPermissions?.permissions?.read
+                        ? this.onPressLockMe
+                        : this.onPressUnlockMe
+                    }>
+                    <Image
+                      source={
+                        selectedPermissions?.permissions?.read
+                          ? lockUnlockedIcon
+                          : lockIcon
+                      }
+                      style={[
+                        {
+                          height: 40,
+                          zIndex: 999,
+                          resizeMode: 'contain',
+                        },
+                      ]}
+                    />
+                  </TouchableOpacity>
+                  {/* *************   END LOCK ICON ******************* */}
+
                   <TouchableOpacity
                     onPress={this.toggleEllipses}
                     style={styles.toggleButton}>
@@ -1706,6 +1852,10 @@ const mapDispatchToProps = (dispatch) => {
     setFailedQueue: (req) => dispatch(MongoActions.setFailedQueue(req.data)),
     getUnencryptedNotes: (req) =>
       dispatch(MongoActions.getUnencryptedNotes(req.cb)),
+    updateNotePermissions: (req) =>
+      dispatch(
+        MongoActions.updateNotePermissions(req.data, req.permissions, req.cb),
+      ),
   };
 };
 

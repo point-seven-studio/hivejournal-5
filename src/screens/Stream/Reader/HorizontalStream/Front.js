@@ -193,12 +193,8 @@ export default class Front extends React.Component {
   };
 
   onSaveNote = () => {
-    const {
-      inputNoteText,
-      selectedColor,
-      selectedBackground,
-      selectedMainTag,
-    } = this.state;
+    const {inputNoteText, selectedColor, selectedBackground, selectedMainTag} =
+      this.state;
     const {item, insertedTags} = this.props;
 
     let selectedNote = JSON.parse(JSON.stringify(item.note));
@@ -381,7 +377,7 @@ export default class Front extends React.Component {
             height: '100%',
             backgroundColor: 'black',
           }}>
-          {/* <View
+          <View
             style={{
               position: 'absolute',
               marginTop: 250,
@@ -392,7 +388,7 @@ export default class Front extends React.Component {
               note={item.note}
               consoleLogNote={true}
             />
-          </View> */}
+          </View>
           <ImageBackground
             style={{
               width: '100%',
