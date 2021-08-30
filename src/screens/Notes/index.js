@@ -46,6 +46,7 @@ import FooterTags from './FooterTags';
 import ImageSelector from './ImageSelector';
 import FooterTrigger from '../../widgets/FooterTrigger';
 import FeatureButtons from '../Stream/Reader/HorizontalStream/FeatureButtons';
+import NotePermissions from '../Stream/Reader/HorizontalStream/NotePermissions';
 import ImageViewer from '../../widgets/ImageViewer';
 import Locker from '../../widgets/Locker';
 import SaveCancel from './SaveCancel';
@@ -1685,6 +1686,17 @@ class NotesScreen extends React.Component {
                       </ModalWrapper>
                     </View>
                   )}
+                  <View style={{flex: 1, zIndex: 999999}}>
+                    <NotePermissions
+                      position={'bottom'}
+                      item={null}
+                      {...this.props}
+                      permissions={selectedPermissions}
+                      onSelectImage={this.onSelectPhoto}
+                      onSelectPermissions={this.onSelectPermissions}
+                      onUpdate={this.onUploading}
+                    />
+                  </View>
                   {selectedPhoto !== '' && (
                     <ImageViewer
                       url={selectedPhoto}
