@@ -46,7 +46,7 @@ import FooterTags from './FooterTags';
 import ImageSelector from './ImageSelector';
 import FooterTrigger from '../../widgets/FooterTrigger';
 import FeatureButtons from '../Stream/Reader/HorizontalStream/FeatureButtons';
-import NotePermissions from '../Stream/Reader/HorizontalStream/NotePermissions';
+// import NotePermissions from '../Stream/Reader/HorizontalStream/NotePermissions';
 import ImageViewer from '../../widgets/ImageViewer';
 import Locker from '../../widgets/Locker';
 import SaveCancel from './SaveCancel';
@@ -56,6 +56,7 @@ import JournalLocker from './JournalLocker';
 import frontStyles from '../Stream/Reader/HorizontalStream/_styles';
 import FontEdit from '../../screens/Settings/FontEdit';
 import * as RootNavigation from '../../navigation/RootNavigation';
+import NotePrivacy from '../Stream/Reader/HorizontalStream/NotePrivacy';
 
 const ellipsesIcon = require('../../../assets/icons/dots3.png');
 const closeIcon = require('../../../assets/icons/circle-plus.png');
@@ -1687,7 +1688,7 @@ class NotesScreen extends React.Component {
                     </View>
                   )}
                   <View style={{flex: 1, zIndex: 999999}}>
-                    <NotePermissions
+                    <NotePrivacy
                       position={'bottom'}
                       item={null}
                       {...this.props}
