@@ -41,6 +41,7 @@ import Utils from '../../utils';
 import CheckBox from '../../widgets/CheckBox';
 import ImageConstants from '../../constants/ImageConstants';
 import styles from './_styles';
+import fStyles from './_styles';
 import TagsModal from './TagsModal';
 import FooterTags from './FooterTags';
 import ImageSelector from './ImageSelector';
@@ -56,7 +57,7 @@ import JournalLocker from './JournalLocker';
 import frontStyles from '../Stream/Reader/HorizontalStream/_styles';
 import FontEdit from '../../screens/Settings/FontEdit';
 import * as RootNavigation from '../../navigation/RootNavigation';
-import NotePrivacy from '../Stream/Reader/HorizontalStream/NotePrivacy';
+// import NotePrivacy from '../Stream/Reader/HorizontalStream/NotePrivacy';
 
 const ellipsesIcon = require('../../../assets/icons/dots3.png');
 const closeIcon = require('../../../assets/icons/circle-plus.png');
@@ -64,7 +65,8 @@ const soundFileIcon = require('../../../assets/icons/sound-file_icon.png');
 
 // const lockIcon = require('../../../assets/icons/lock_new.png');
 // const lockIcon = require('../../../assets/icons/lock_white.png');
-const lockIcon = require('../../../assets/icons/lock_locked_gray_v1.png');
+// const lockIcon = require('../../../assets/icons/lock_locked_gray_v1.png');
+const lockLockedIcon = require('../../../assets/icons/lock_locked_gray_v1.png');
 const lockUnlockedIcon = require('../../../assets/icons/lock_unlocked_white_v1.png');
 
 class NotesScreen extends React.Component {
@@ -791,9 +793,16 @@ class NotesScreen extends React.Component {
       font: selectedFont,
       font_size: selectedFontSize,
       color: fontColor,
-      permissions: selectedPermissions
-        ? selectedPermissions
-        : this.defaultPermissions,
+      permissions: this.state.selectedPermissions?.permissions?.see === 'any' ? 
+        {
+          see:'any',
+          read:'any'
+        }
+        :
+        {
+          see:'me',
+          read:'me'
+        },
       background_image: this.state.background,
       screen_name: this.props.screenName,
       main_tag: this.props.tags[this.state.selectedTagIndex].type,
@@ -1182,110 +1191,34 @@ class NotesScreen extends React.Component {
       );
     }
   };
-
-  // _setPermission = (item) => {
-  //   if (item) {
-  //     const {noteVisibility} = this.props;
-  //     let type = 'standard';
-  //     if (item.note.type) {
-  //       type = item.note.type;
-  //     }
-
-  //     this.setState({
-  //       canSee: item.note.permissions
-  //         ? item.note.permissions.see
-  //         : noteVisibility[type][0],
-  //       canRead: item.note.permissions
-  //         ? item.note.permissions.read
-  //         : noteVisibility[type][1],
-  //     });
-  //   } else {
-  //     const {permissions} = this.props;
-  //     this.setState({
-  //       canSee: permissions.see,
-  //       canRead: permissions.read,
-  //     });
-  //   }
-  // };
-
-  // _setPermission = (item) => {
-  // _setNotePrivate = (item) => {
   _setNotePublic = () => {
-    // this.setState({
-    //   canSee: 'any',
-    //   canRead: 'any',
-    // });
-    // handleLock = () => {
-    // const {item, onSelectPermissions} = this.props;
-    // const {item} = this.props;
-
     this.setState({
-      canSee: 'any',
-      canRead: 'any',
       selectedPermissions: {
         permissions: {
           see: 'any',
           read: 'any',
-        },
+        }
       },
     });
-
-    // this.setState(() => {
-    //   // this.props.setLoading(true);
-    //   this.props.updateNotePermissions({
-    //     data: item,
-    //     permissions: {
-    //       see: 'any',
-    //       read: 'any',
-    //     },
-    //     // cb: () => {
-    //     //   this.props.setLoading(false);
-    //     // },
-    //   });
-    // });
-    // this.setState({
-    //   canSee: 'any',
-    //   canRead: 'any',
-    // });
-    // };
   };
 
   _setNotePrivate = () => {
     this.setState({
-      canSee: 'me',
-      canRead: 'me',
       selectedPermissions: {
         permissions: {
           see: 'me',
           read: 'me',
-        },
+        }
       },
     });
+  };
 
-    // this.setState({
-    //   canSee: 'any',
-    //   canRead: 'any',
-    // });
-    // handleLock = () => {
-    // const {item, onSelectPermissions} = this.props;
-    // const {item} = this.props;
-    // this.setState(() => {
-    //   // this.props.setLoading(true);
-    //   this.props.updateNotePermissions({
-    //     data: item,
-    //     permissions: {
-    //       see: 'me',
-    //       read: 'me',
-    //     },
-    //     // cb: () => {
-    //     //   this.props.setLoading(false);
-    //     // },
-    //   });
-    // });
-    // this.setState({
-    //   canSee: 'me',
-    //   canRead: 'me',
-    // });
+  onTogglePrivacy = () => {
+    if (this.state.selectedPermissions.permissions?.read === 'any') {
+      this._setNotePrivate();
+    } else {
+      this._setNotePublic();
+    }
   };
 
   onPressUnlockMe = () => {
@@ -1444,6 +1377,11 @@ class NotesScreen extends React.Component {
     let verticalOffset = isVisibleFooter ? 68 : 20;
     if (Utils.getInsetBottom() > 0) {
       verticalOffset = isVisibleFooter ? 90 : 42;
+    }
+
+    let currentLockIcon = lockLockedIcon;
+    if (selectedPermissions.permissions?.read === 'any') {
+      currentLockIcon = lockUnlockedIcon;
     }
 
     return (
@@ -1687,17 +1625,6 @@ class NotesScreen extends React.Component {
                       </ModalWrapper>
                     </View>
                   )}
-                  <View style={{flex: 1, zIndex: 999999}}>
-                    <NotePrivacy
-                      position={'bottom'}
-                      item={null}
-                      {...this.props}
-                      permissions={selectedPermissions}
-                      onSelectImage={this.onSelectPhoto}
-                      onSelectPermissions={this.onSelectPermissions}
-                      onUpdate={this.onUploading}
-                    />
-                  </View>
                   {selectedPhoto !== '' && (
                     <ImageViewer
                       url={selectedPhoto}
@@ -1707,29 +1634,34 @@ class NotesScreen extends React.Component {
                     />
                   )}
 
-                  {/* *************   LOCK ICON ******************* */}
-                  <TouchableOpacity
-                    onPress={
-                      selectedPermissions?.permissions?.read
-                        ? this.onPressLockMe
-                        : this.onPressUnlockMe
-                    }>
-                    <Image
-                      source={
-                        selectedPermissions?.permissions?.read
-                          ? lockUnlockedIcon
-                          : lockIcon
-                      }
-                      style={[
-                        {
-                          height: 40,
-                          zIndex: 999,
-                          resizeMode: 'contain',
-                        },
-                      ]}
-                    />
-                  </TouchableOpacity>
-                  {/* *************   END LOCK ICON ******************* */}
+
+                  {/* <View style={fStyles.container}> */}
+                    <View style={{
+                      paddingTop: 15,
+                      }}
+                    >
+                      <TouchableOpacity 
+                      onPress={() => this.onTogglePrivacy()}
+                      >
+                          <Image
+                            source={currentLockIcon}
+                            style={[
+                              {
+                                height: 40,
+                                paddingLeft: 0,
+                                marginLeft: -60,
+                                // marginTop: -50,
+                                zIndex: 9999,
+                                resizeMode: 'contain',
+                              },
+                            ]}
+                          />
+                      </TouchableOpacity>
+                      {/* <Text>
+                      this.state.selectedPermissions.permissions: { JSON.stringify(this.state.selectedPermissions.permissions)}
+                      </Text> */}
+                    </View>
+                  {/* </View> */}
 
                   <TouchableOpacity
                     onPress={this.toggleEllipses}

@@ -65,7 +65,7 @@ const initialState = {
     flowLock: false,
   },
   noteVisibility: {
-    standard: ['any', 'invites'],
+    standard: ['me', 'me'],
     '3Q': ['any', 'any'],
     rating: ['team', 'me'],
     sleep: ['me', 'guides-mine'],
@@ -117,8 +117,8 @@ function SettingReducer(state = initialState, action) {
       console.log('SET_RESPONSE', action.response);
       let restored = Object.assign({}, initialState, action.response);
       if (typeof action.response.restUpJourney.sleepAmount === 'undefined') {
-        restored.restUpJourney['sleepAmount'] = 8;
-        restored.restUpJourney['wakeTime'] = '06:00';
+        restored.restUpJourney.sleepAmount = 8;
+        restored.restUpJourney.wakeTime = '06:00';
       }
       return restored;
 
@@ -214,7 +214,7 @@ function SettingReducer(state = initialState, action) {
         locations: locs.splice(0),
       };
       if (state.location === deviceTimeZone) {
-        obj['location'] = last_timezone;
+        obj.location = last_timezone;
       }
 
       res = Object.assign({}, state, obj);
