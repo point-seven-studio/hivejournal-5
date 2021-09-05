@@ -1652,7 +1652,6 @@ class NotesScreen extends React.Component {
                         ]}
                       />
                     </TouchableOpacity>
-                    \{' '}
                   </View>
                   {/* </View> */}
 
