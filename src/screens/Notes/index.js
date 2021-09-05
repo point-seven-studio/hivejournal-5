@@ -1382,6 +1382,11 @@ class NotesScreen extends React.Component {
       currentLockIcon = lockUnlockedIcon;
     }
 
+    let visibilityBorderColor =
+      selectedPermissions.permissions?.read === 'any'
+        ? Colors.scheme.white
+        : Colors.scheme.blue;
+
     return (
       <Locker {...this.props} currentJournal={tags[selectedTagIndex]}>
         <JournalLocker
@@ -1499,7 +1504,14 @@ class NotesScreen extends React.Component {
                       isComposed={true}
                     />
                   </View>
-                  <View style={[styles.mainTagView, {marginTop: 5}]}>
+                  <View
+                    style={[
+                      styles.mainTagView,
+                      {
+                        marginTop: 5,
+                        borderLeftColor: visibilityBorderColor,
+                      },
+                    ]}>
                     <TouchableOpacity
                       onPress={this.onShowTagsModal}
                       style={styles.mainTagButton}>
@@ -1533,7 +1545,7 @@ class NotesScreen extends React.Component {
                         styles.textArea,
                         {fontFamily: selectedFont, fontSize: selectedFontSize},
                         {color: fontColor},
-                        // {borderWidth: 1, borderColor: 'white'},
+                        {borderLeftColor: visibilityBorderColor},
                       ]}
                       autoCapitalize={'none'}
                       enablesReturnKeyAutomatically={true}
@@ -1545,7 +1557,6 @@ class NotesScreen extends React.Component {
                   {isClickedEllipses && (
                     <View style={frontStyles.mainNoteOptions}>
                       <View style={{flex: 1}}>
-                        {/* <View style={{height: 50}} /> */}
                         <View style={{flex: 1}}>
                           <FeatureButtons
                             position={'top'}
