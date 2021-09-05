@@ -17,7 +17,7 @@
 	<key>CFBundlePackageType</key>
 	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.0</string>
+	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>1</string>
 	<key>NSExtension</key>
@@ -27,12 +27,12 @@
 		<key>NSExtensionPointIdentifier</key>
 		<string>com.apple.widget-extension</string>
 	</dict>
-  <key>UIAppFonts</key>
-  <array>
-    <string>PremiumUltra26.ttf</string>
-    <string>PremiumUltra5.ttf</string>
-  </array>
-  <key>UIUserInterfaceStyle</key>
-  <string>Dark</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>PremiumUltra26.ttf</string>
+		<string>PremiumUltra5.ttf</string>
+	</array>
+	<key>UIUserInterfaceStyle</key>
+	<string>Dark</string>
 </dict>
 </plist>

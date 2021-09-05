@@ -63,9 +63,6 @@ const ellipsesIcon = require('../../../assets/icons/dots3.png');
 const closeIcon = require('../../../assets/icons/circle-plus.png');
 const soundFileIcon = require('../../../assets/icons/sound-file_icon.png');
 
-// const lockIcon = require('../../../assets/icons/lock_new.png');
-// const lockIcon = require('../../../assets/icons/lock_white.png');
-// const lockIcon = require('../../../assets/icons/lock_locked_gray_v1.png');
 const lockLockedIcon = require('../../../assets/icons/lock_locked_gray_v1.png');
 const lockUnlockedIcon = require('../../../assets/icons/lock_unlocked_white_v1.png');
 
@@ -605,7 +602,8 @@ class NotesScreen extends React.Component {
           loading: false,
           isCheckedLast: true,
           body: '',
-          selectedPermissions: this.defaultPermissions,
+          selectedPermissions:
+            this.state.selectedPermissions || this.defaultPermissions,
           isClickedEllipses: false,
           audioNoteUploadList: [],
         },
@@ -793,16 +791,16 @@ class NotesScreen extends React.Component {
       font: selectedFont,
       font_size: selectedFontSize,
       color: fontColor,
-      permissions: this.state.selectedPermissions?.permissions?.see === 'any' ? 
-        {
-          see:'any',
-          read:'any'
-        }
-        :
-        {
-          see:'me',
-          read:'me'
-        },
+      permissions:
+        this.state.selectedPermissions?.permissions?.see === 'any'
+          ? {
+              see: 'any',
+              read: 'any',
+            }
+          : {
+              see: 'me',
+              read: 'me',
+            },
       background_image: this.state.background,
       screen_name: this.props.screenName,
       main_tag: this.props.tags[this.state.selectedTagIndex].type,
@@ -1197,7 +1195,7 @@ class NotesScreen extends React.Component {
         permissions: {
           see: 'any',
           read: 'any',
-        }
+        },
       },
     });
   };
@@ -1208,7 +1206,7 @@ class NotesScreen extends React.Component {
         permissions: {
           see: 'me',
           read: 'me',
-        }
+        },
       },
     });
   };
@@ -1634,33 +1632,28 @@ class NotesScreen extends React.Component {
                     />
                   )}
 
-
                   {/* <View style={fStyles.container}> */}
-                    <View style={{
+                  <View
+                    style={{
                       paddingTop: 15,
-                      }}
-                    >
-                      <TouchableOpacity 
-                      onPress={() => this.onTogglePrivacy()}
-                      >
-                          <Image
-                            source={currentLockIcon}
-                            style={[
-                              {
-                                height: 40,
-                                paddingLeft: 0,
-                                marginLeft: -60,
-                                // marginTop: -50,
-                                zIndex: 9999,
-                                resizeMode: 'contain',
-                              },
-                            ]}
-                          />
-                      </TouchableOpacity>
-                      {/* <Text>
-                      this.state.selectedPermissions.permissions: { JSON.stringify(this.state.selectedPermissions.permissions)}
-                      </Text> */}
-                    </View>
+                    }}>
+                    <TouchableOpacity onPress={() => this.onTogglePrivacy()}>
+                      <Image
+                        source={currentLockIcon}
+                        style={[
+                          {
+                            height: 40,
+                            paddingLeft: 0,
+                            marginLeft: -60,
+                            // marginTop: -50,
+                            zIndex: 9999,
+                            resizeMode: 'contain',
+                          },
+                        ]}
+                      />
+                    </TouchableOpacity>
+                    \{' '}
+                  </View>
                   {/* </View> */}
 
                   <TouchableOpacity
