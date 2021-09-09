@@ -663,6 +663,18 @@ class SettingsScreen extends React.Component {
                     <Icon name="right" size={18} color="#666" />
                   </TouchableOpacity>
 
+                  <TouchableOpacity
+                    style={[styles.row, {height: 50}]}
+                    onPress={() => {
+                      // AsyncStorage.setItem('FROM_SETTINGS', 'YES');
+                      navigation.navigate('Walkthrough');
+                    }}>
+                    <View style={styles.switchLabel}>
+                      <Text style={styles.labelText}>Walkthrough</Text>
+                    </View>
+                    <Icon name="right" size={18} color="#666" />
+                  </TouchableOpacity>
+
                   <View style={styles.sepLine} />
                   <GeneralPreferences {...this.props} />
 

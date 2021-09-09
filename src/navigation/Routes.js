@@ -193,6 +193,11 @@ function SettingsStackScreen() {
         options={{headerShown: false}}
       />
       <Stack.Screen
+        name="Walkthrough"
+        component={WalkthroughScreen}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
         name="Profile"
         component={Profile}
         options={({navigation, route}) => ({
@@ -356,10 +361,23 @@ function TabScreen() {
   );
 }
 
+// If you remove this, it will always show the walkthrough
+// AsyncStorage.removeItem('WT_DONE');
+
+let showWalkthrough = true;
+AsyncStorage.getItem('WT_DONE', (_err, done) => {
+  if (done) {
+    showWalkthrough = false;
+  }
+});
+
 export default function Routes() {
   return (
     <NavigationContainer ref={navigationRef}>
       <Stack.Navigator>
+        {showWalkthrough && (
+          <Stack.Screen name="Walkthrough" component={WalkthroughScreen} />
+        )}
         <Stack.Screen
           name="TabScreen"
           component={TabScreen}
