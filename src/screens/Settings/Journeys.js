@@ -37,7 +37,7 @@ class Journeys extends React.Component {
     return (
       <SafeAreaView style={{flex: 1}}>
         <ScrollView style={styles.journeysContainer}>
-          <View style={[styles.journeyImgRow, {marginTop: 10}]}>
+          {/* <View style={[styles.journeyImgRow, {marginTop: 10}]}>
             <TouchableOpacity onPress={() => navigation.navigate('RestUp')}>
               <Image
                 source={ImageConstants.periods.sunrise[1]}
@@ -54,9 +54,9 @@ class Journeys extends React.Component {
                 }}
               />
             </View>
-          </View>
+          </View> */}
 
-          <View style={styles.journeyImgRow}>
+          {/* <View style={styles.journeyImgRow}>
             <Image
               source={ImageConstants.periods.night[2]}
               style={styles.journeyImg}
@@ -73,9 +73,9 @@ class Journeys extends React.Component {
                 }}
               />
             </View>
-          </View>
+          </View> */}
 
-          <View style={styles.journeyImgRow}>
+          {/* <View style={styles.journeyImgRow}>
             <TouchableOpacity
               onPress={() => navigation.navigate('FlowJourney')}>
               <Image source={flowBgImg} style={styles.journeyImg} />
@@ -104,7 +104,7 @@ class Journeys extends React.Component {
                 }}
               />
             </View>
-          </View>
+          </View> */}
 
           <View style={styles.journeyImgRow}>
             <TouchableOpacity onPress={() => navigation.navigate('ThreeQ')}>

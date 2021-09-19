@@ -400,7 +400,7 @@ class SettingsScreen extends React.Component {
                     </TouchableOpacity>
                   </View> */}
 
-                  {/* <View style={styles.sepLine} />
+                  <View style={styles.sepLine} />
                   <TouchableOpacity
                     style={[styles.row, {height: 50}]}
                     onPress={() => navigation.navigate('Journeys')}>
@@ -411,7 +411,7 @@ class SettingsScreen extends React.Component {
                       </Text>
                     </View>
                     <Icon name="right" size={18} color="#666" />
-                  </TouchableOpacity> */}
+                  </TouchableOpacity>
 
                   {/* <View style={styles.sepLine} /> */}
                   <TouchableOpacity
