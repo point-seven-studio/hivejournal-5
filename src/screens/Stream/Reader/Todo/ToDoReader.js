@@ -23,6 +23,8 @@ import tdrStyles from './_styles';
 import TodoComposeModal from './ComposeModal';
 import LoadingOverlay from '../../../../widgets/LoadingOverlay';
 
+import * as emoticons from 'react-native-emoticons';
+
 const plusIcon = require('../../../../../assets/icons/circle-plus.png');
 const starFilledIcon = require('../../../../../assets/icons/star-filled.png');
 const starIcon = require('../../../../../assets/icons/star.png');
@@ -368,6 +370,10 @@ export default class ToDoReader extends React.Component {
   };
 
   renderNotItem = ({item, drag}) => {
+    // const emoji = emoticons.parse('This is source emoji [GRIMACING FACE]');
+    // console.log(emoji);
+    const emoji = 'hi';
+
     return (
       <TouchableOpacity
         style={[tdrStyles.todoTodayRow, tdrStyles.todoLaterRow]}
@@ -397,7 +403,12 @@ export default class ToDoReader extends React.Component {
             <Text style={tdrStyles.tagText}>
               {item.note.note_tags &&
                 item.note.note_tags.map((entry, i) => {
-                  return <Text key={`${item._id}-entry-${i}`}> #{entry}</Text>;
+                  return (
+                    <Text key={`${item._id}-entry-${i}`}>
+                      {' '}
+                      {emoji} #{entry}
+                    </Text>
+                  );
                 })}
             </Text>
           </View>
